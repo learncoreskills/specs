@@ -91,7 +91,7 @@ packages/
   core/
     competency-model/            # Spec 001 (dependency, unchanged)
     plugin-engine/                # This feature
-      package.json                # depends on @learncoreskills/competency-model (workspace:*)
+      package.json                # depends on @learncoreskills/competency-model (npm workspace, "*")
       src/
         types.ts                  # Question, PrintableQuestion, Plugin, MasterySignal
         tier.ts                   # isValidTier(competency, tier) shared guard

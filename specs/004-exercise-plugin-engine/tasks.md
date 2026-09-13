@@ -34,14 +34,15 @@ already-implemented `packages/core/competency-model` (spec 001).
 
 **Purpose**: Scaffold the new workspace package.
 
-- [ ] T001 Create `packages/core/plugin-engine/package.json` (name
+- [x] T001 Create `packages/core/plugin-engine/package.json` (name
   `@learncoreskills/plugin-engine`, `private: true`, one runtime dependency —
-  `@learncoreskills/competency-model` as a `workspace:*` dependency — plus `vitest` +
+  `@learncoreskills/competency-model` as a workspace dependency (npm workspaces resolve this via
+  a plain `"*"` version range, not the pnpm/yarn `workspace:*` protocol) — plus `vitest` +
   `@vitest/coverage-v8` as devDependencies, `test`/`coverage` npm scripts) and
   `packages/core/plugin-engine/tsconfig.json` extending the workspace root's strict TS config
   (`strict: true`, no implicit `any`, per ADR-0001/0004). No change to the root `package.json`
   `workspaces` array is needed — `packages/core/*` already matches this path.
-- [ ] T002 [P] Add a `vitest.config.ts` in `packages/core/plugin-engine/` with a coverage
+- [x] T002 [P] Add a `vitest.config.ts` in `packages/core/plugin-engine/` with a coverage
   threshold of 95% lines/branches (`coverage.thresholds.lines = 95`, `branches = 95`), per
   ADR-0004's hard gate for core packages
 
@@ -56,7 +57,7 @@ already-implemented `packages/core/competency-model` (spec 001).
 
 **⚠️ CRITICAL**: Both user stories add behavior around these same types — they must exist first.
 
-- [ ] T003 Define `Question` (`id: string`), `PrintableQuestion` (`questionId: string`),
+- [x] T003 Define `Question` (`id: string`), `PrintableQuestion` (`questionId: string`),
   `MasterySignal` (`competencyId: string`, `tier: number`, `correct: boolean`, `timeMs: number`,
   `timestamp: number`, `questionId: string`), and `Plugin<TQuestion extends Question = Question,
   TAnswer = unknown>` (`id: string`, `competencyIds: string[]`, `generateQuestion(tier: number,
@@ -64,7 +65,7 @@ already-implemented `packages/core/competency-model` (spec 001).
   boolean }`, optional `toPrintable?(question: TQuestion): PrintableQuestion`) interfaces in
   `packages/core/plugin-engine/src/types.ts`, exactly per `data-model.md`'s field tables and
   `contracts/plugin-engine.api.md`
-- [ ] T004 Create empty `packages/core/plugin-engine/src/tier.ts` and
+- [x] T004 Create empty `packages/core/plugin-engine/src/tier.ts` and
   `packages/core/plugin-engine/src/registry.ts` (module scaffolds, no logic yet) and
   `packages/core/plugin-engine/src/index.ts` barrel file re-exporting `./types` (US1/US2 add
   exports to it incrementally)
@@ -89,21 +90,21 @@ edge cases.
 
 ### Tests for User Story 1
 
-- [ ] T005 [P] [US1] Write unit tests in `packages/core/plugin-engine/tests/registry.test.ts` for:
+- [x] T005 [P] [US1] Write unit tests in `packages/core/plugin-engine/tests/registry.test.ts` for:
   `validatePluginRegistry` returning `valid: true, errors: []` for a set of plugins with unique
   ids and known `competencyIds` references, and `createRegistry` returning a `PluginRegistry`
   whose `getPlugin(id)`, `getPluginsForCompetency(competencyId)`, and `all()` behave per
   `data-model.md`'s `PluginRegistry` member table (never throwing on a missing id, returning `[]`
   for a competency no plugin trains)
-- [ ] T006 [P] [US1] Write unit tests in `packages/core/plugin-engine/tests/registry.test.ts` for:
+- [x] T006 [P] [US1] Write unit tests in `packages/core/plugin-engine/tests/registry.test.ts` for:
   two plugins sharing the same `id` producing a `duplicate-plugin-id` error from
   `validatePluginRegistry`, and `createRegistry` throwing on the same input (spec edge case 1 —
   "must fail loudly, not silently keep one and drop the other")
-- [ ] T007 [P] [US1] Write unit tests in `packages/core/plugin-engine/tests/registry.test.ts` for:
+- [x] T007 [P] [US1] Write unit tests in `packages/core/plugin-engine/tests/registry.test.ts` for:
   a plugin's `competencyIds` entry with no matching `Competency.id` producing an
   `unknown-competency-reference` error (naming both `pluginId` and `competencyId`) from
   `validatePluginRegistry`, and `createRegistry` throwing on the same input (spec edge case 3)
-- [ ] T008 [P] [US1] Write a unit test in `packages/core/plugin-engine/tests/index.test.ts`
+- [x] T008 [P] [US1] Write a unit test in `packages/core/plugin-engine/tests/index.test.ts`
   implementing a trivial no-op/echo `Plugin` (per `quickstart.md` Scenario 1), registering it via
   `createRegistry` with the one V1 competency (`math.addition.mental`, `tierCount: 5`), and
   asserting: it is retrievable via `getPlugin`/`getPluginsForCompetency`/`all()`, and a
@@ -114,18 +115,18 @@ edge cases.
 
 ### Implementation for User Story 1
 
-- [ ] T009 [US1] Implement `validatePluginRegistry(plugins: Plugin[], competencies: Competency[]):
+- [x] T009 [US1] Implement `validatePluginRegistry(plugins: Plugin[], competencies: Competency[]):
   ValidationResult` in `packages/core/plugin-engine/src/registry.ts` (import `Competency` from
   `@learncoreskills/competency-model`) with the `ValidationResult`/`PluginRegistryError` union from
   `contracts/plugin-engine.api.md`, wiring in duplicate-plugin-id detection and
   unknown-competency-reference detection (depends on T003; makes T005/T006/T007 pass)
-- [ ] T010 [US1] Implement `createRegistry(plugins: Plugin[], competencies: Competency[]):
+- [x] T010 [US1] Implement `createRegistry(plugins: Plugin[], competencies: Competency[]):
   PluginRegistry` in `packages/core/plugin-engine/src/registry.ts` — calls
   `validatePluginRegistry` (T009) and throws a single `Error` whose message lists every problem
   found if invalid, otherwise returns a `PluginRegistry` object implementing `getPlugin`,
   `getPluginsForCompetency`, and `all()` per `data-model.md` (depends on T009; makes T005/T006/T007
   pass)
-- [ ] T011 [US1] Export `Plugin`, `Question`, `PrintableQuestion`, `MasterySignal`,
+- [x] T011 [US1] Export `Plugin`, `Question`, `PrintableQuestion`, `MasterySignal`,
   `ValidationResult`, `PluginRegistryError`, `validatePluginRegistry`, `createRegistry`, and
   `PluginRegistry` from `packages/core/plugin-engine/src/index.ts`
 
@@ -150,11 +151,11 @@ and the invalid-tier edge case.
 
 ### Tests for User Story 2
 
-- [ ] T012 [P] [US2] Write unit tests in `packages/core/plugin-engine/tests/tier.test.ts` for
+- [x] T012 [P] [US2] Write unit tests in `packages/core/plugin-engine/tests/tier.test.ts` for
   `isValidTier(competency, tier)` against a competency with `tierCount: 5`: `tier: 3` → `true`;
   `tier: 6` → `false` (above range); `tier: 0` → `false` (below range); `tier: 1.5` → `false`
   (non-integer) — matches `quickstart.md`'s invalid-tier edge case
-- [ ] T013 [P] [US2] Extend the echo plugin test in
+- [x] T013 [P] [US2] Extend the echo plugin test in
   `packages/core/plugin-engine/tests/index.test.ts` (from T008) with: calling
   `generateQuestion(tier, seed)` twice with the same `(tier, seed)` pair and asserting deep-equal
   results (FR-003, `quickstart.md` Scenario 3), and calling `validateAnswer(question, answer)`
@@ -162,14 +163,14 @@ and the invalid-tier edge case.
 
 ### Implementation for User Story 2
 
-- [ ] T014 [US2] Implement `isValidTier(competency: Competency, tier: number): boolean` in
+- [x] T014 [US2] Implement `isValidTier(competency: Competency, tier: number): boolean` in
   `packages/core/plugin-engine/src/tier.ts` (import `Competency` from
   `@learncoreskills/competency-model`) — pure function returning `Number.isInteger(tier) && tier >=
   1 && tier <= competency.tierCount` (depends on T003; makes T012 pass); update the echo plugin
   used in T008/T013 to call `isValidTier` as the first line of its `generateQuestion` and throw on
   a `false` result, demonstrating the pattern plugin authors (starting with
   `002-mental-addition-exercise`) are expected to follow
-- [ ] T015 [US2] Export `isValidTier` from `packages/core/plugin-engine/src/index.ts`
+- [x] T015 [US2] Export `isValidTier` from `packages/core/plugin-engine/src/index.ts`
 
 **Checkpoint**: Both user stories are independently functional — US1's registry and echo plugin
 still work unchanged, and determinism plus tier-bounds rejection are now independently proven.
@@ -180,13 +181,13 @@ still work unchanged, and determinism plus tier-bounds rejection are now indepen
 
 **Purpose**: Confirm the package meets the project's quality bar end-to-end.
 
-- [ ] T016 Run `npm run coverage --workspace packages/core/plugin-engine` and confirm
+- [x] T016 Run `npm run coverage --workspace packages/core/plugin-engine` and confirm
   `src/tier.ts`, `src/registry.ts`, and `src/index.ts` are at or above the 95% line/branch
   threshold from T002; add any missing edge-case test to close a gap (ADR-0004)
-- [ ] T017 [P] Run `npx eslint packages/core/plugin-engine` and
+- [x] T017 [P] Run `npx eslint packages/core/plugin-engine` and
   `npx tsc --noEmit -p packages/core/plugin-engine/tsconfig.json`; fix any lint or strict-mode
   type error (ADR-0004: ESLint + Prettier + `strict: true` workspace-wide)
-- [ ] T018 Walk through every scenario in `quickstart.md` against the finished package (Scenarios
+- [x] T018 Walk through every scenario in `quickstart.md` against the finished package (Scenarios
   1–3 plus all three edge cases) and confirm each expected outcome holds
 
 ---
