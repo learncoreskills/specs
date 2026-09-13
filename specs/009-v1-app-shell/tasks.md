@@ -34,12 +34,12 @@ implemented and published as workspace packages — this feature only adds them 
 
 **Purpose**: Wire the five dependency packages and a test runner into `apps/web`.
 
-- [ ] T001 Add `@learncoreskills/plugin-engine`, `@learncoreskills/mental-addition`,
+- [x] T001 Add `@learncoreskills/plugin-engine`, `@learncoreskills/mental-addition`,
   `@learncoreskills/mastery-engine`, and `@learncoreskills/profiles` (all `"*"`, npm workspace
   resolution) to `apps/web/package.json` dependencies (alongside the already-present
   `@learncoreskills/competency-model`); add all four to `apps/web/vite.config.ts`'s
   `optimizeDeps.exclude` array, matching the existing entry for `competency-model`
-- [ ] T002 Add `vitest`, `@vitest/coverage-v8`, `jsdom`, `@testing-library/react`, and
+- [x] T002 Add `vitest`, `@vitest/coverage-v8`, `jsdom`, `@testing-library/react`, and
   `@testing-library/jest-dom` as devDependencies in `apps/web/package.json`; add `test`/`coverage`
   npm scripts (`vitest run` / `vitest run --coverage`); create `apps/web/vitest.config.ts` with
   `test.environment: "jsdom"` and a coverage threshold of 70% lines/branches (ADR-0004's tracked,
@@ -57,19 +57,19 @@ implemented and published as workspace packages — this feature only adds them 
 
 **⚠️ CRITICAL**: Both user stories read from these same modules — they must exist first.
 
-- [ ] T003 [P] Create `apps/web/src/curriculum.ts` exporting `mathematicsSubject: Subject` and
+- [x] T003 [P] Create `apps/web/src/curriculum.ts` exporting `mathematicsSubject: Subject` and
   `mentalAdditionCompetency: Competency` with exactly the field values in `data-model.md`'s
   "New content" table (moved from `App.tsx`'s current placeholder arrays)
-- [ ] T004 [P] Create `apps/web/src/registry.ts` exporting `pluginRegistry: PluginRegistry =
+- [x] T004 [P] Create `apps/web/src/registry.ts` exporting `pluginRegistry: PluginRegistry =
   createRegistry([mentalAdditionPlugin], [mentalAdditionCompetency])` (imports
   `mentalAdditionPlugin` from `@learncoreskills/mental-addition`, `createRegistry` from
   `@learncoreskills/plugin-engine`, and `mentalAdditionCompetency` from `./curriculum.js`)
-- [ ] T005 [P] Create `apps/web/src/storage/masterySignals.ts` implementing
+- [x] T005 [P] Create `apps/web/src/storage/masterySignals.ts` implementing
   `readMasterySignals(childId: string): MasterySignal[]` and `appendMasterySignal(childId: string,
   signal: MasterySignal): void` against `window.localStorage`, keyed via `childStorageKey(childId,
   "mastery-signals")` from `@learncoreskills/profiles`, per `contracts/screen-flow.md`'s module
   signature
-- [ ] T006 [P] Write unit tests in `apps/web/src/storage/masterySignals.test.ts` for: `[]` returned
+- [x] T006 [P] Write unit tests in `apps/web/src/storage/masterySignals.test.ts` for: `[]` returned
   when nothing is stored yet; `appendMasterySignal` followed by `readMasterySignals` returns the
   appended signal; two different `childId`s never see each other's appended signals (uses
   `localStorage` directly — available under the `jsdom` test environment from T002)
@@ -90,41 +90,41 @@ session, answer all 10 questions, see the summary percentage, reload, confirm it
 
 ### Tests for User Story 1
 
-- [ ] T007 [P] [US1] Write a hook test in `apps/web/src/hooks/useMastery.test.ts` for: with no
+- [x] T007 [P] [US1] Write a hook test in `apps/web/src/hooks/useMastery.test.ts` for: with no
   signals recorded, the returned percentage is `0`; after `appendMasterySignal` calls are made for
   a child, re-invoking the hook (or its underlying computation) reflects the new percentage
   (exercises `computeCompetencyMastery` wired to `readMasterySignals` + `curriculum.ts`)
-- [ ] T008 [P] [US1] Write a component test in `apps/web/src/components/PracticeSession.test.tsx`
+- [x] T008 [P] [US1] Write a component test in `apps/web/src/components/PracticeSession.test.tsx`
   for: rendering starts on question 1 of the session with no visible timer element; submitting the
   correct answer shows a "correct" feedback state before advancing; submitting a wrong answer shows
   the revealed correct answer before advancing; after answering all 10 questions, an `onComplete`
   callback fires exactly once
-- [ ] T009 [P] [US1] Write a component test in `apps/web/src/components/TierPicker.test.tsx` for:
+- [x] T009 [P] [US1] Write a component test in `apps/web/src/components/TierPicker.test.tsx` for:
   all 5 tiers are selectable, and choosing one and starting a session invokes an `onStart(tier)`
   callback with the chosen tier
 
 ### Implementation for User Story 1
 
-- [ ] T010 [US1] Implement `useMastery(childId: string | null): CompetencyMastery | null` in
+- [x] T010 [US1] Implement `useMastery(childId: string | null): CompetencyMastery | null` in
   `apps/web/src/hooks/useMastery.ts` — returns `null` when `childId` is `null`, otherwise
   `computeCompetencyMastery(readMasterySignals(childId), mentalAdditionCompetency)`, recomputed
   whenever `childId` changes or a `refreshToken`/version argument passed by the caller changes
   (depends on T003, T005; makes T007 pass)
-- [ ] T011 [US1] Implement `TierPicker` in `apps/web/src/components/TierPicker.tsx` — renders
+- [x] T011 [US1] Implement `TierPicker` in `apps/web/src/components/TierPicker.tsx` — renders
   tiers `1..mentalAdditionCompetency.tierCount`, calls `onStart(tier)` when one is chosen and
   confirmed (depends on T003; makes T009 pass)
-- [ ] T012 [US1] Implement `PracticeSession` in `apps/web/src/components/PracticeSession.tsx` —
+- [x] T012 [US1] Implement `PracticeSession` in `apps/web/src/components/PracticeSession.tsx` —
   props `{ childId, tier, onComplete }`; on mount, calls `createSession(tier, Date.now())` once
   (research.md #2); renders the current question with an answer input; on submit, calls
   `pluginRegistry.getPlugin("mental-addition")!.validateAnswer`, shows feedback (correct, or the
   revealed `correctSum` if wrong), calls `appendMasterySignal(childId, createMasterySignal(...))`
   immediately, then after a short delay advances `currentIndex` and clears feedback; calls
   `onComplete()` once all 10 are answered (depends on T004, T005; makes T008 pass)
-- [ ] T013 [US1] Implement `MasteryDisplay` in `apps/web/src/components/MasteryDisplay.tsx` —
+- [x] T013 [US1] Implement `MasteryDisplay` in `apps/web/src/components/MasteryDisplay.tsx` —
   props `{ mastery: CompetencyMastery | null }`; renders the plain percentage (rounded to a whole
   number), or a "not started" presentation when `mastery` is `null` or its value is `0` with no
   attempts recorded (depends on T010)
-- [ ] T014 [US1] Wire `TierPicker` → `PracticeSession` → session-summary (re-showing
+- [x] T014 [US1] Wire `TierPicker` → `PracticeSession` → session-summary (re-showing
   `MasteryDisplay`) into `apps/web/src/App.tsx` for the single-active-child case, replacing the
   current placeholder body (depends on T010-T013)
 
@@ -145,13 +145,13 @@ switch, confirm the other's mastery is untouched.
 
 ### Tests for User Story 2
 
-- [ ] T015 [P] [US2] Write a hook test in `apps/web/src/hooks/useProfiles.test.ts` for: with no
+- [x] T015 [P] [US2] Write a hook test in `apps/web/src/hooks/useProfiles.test.ts` for: with no
   profiles stored, `children` is `[]` and `activeChildId` is `null`; after calling the hook's
   `createProfile(alias)`, `children` includes the new profile and `activeChildId` equals its id
   (first-child auto-activation, per `006`); calling `createProfile` again with the same active
   child already set does not change `activeChildId`; calling `switchProfile(id)` updates
   `activeChildId`
-- [ ] T016 [P] [US2] Write a component test in `apps/web/src/components/ProfileManager.test.tsx`
+- [x] T016 [P] [US2] Write a component test in `apps/web/src/components/ProfileManager.test.tsx`
   for: with zero profiles, only a creation form is rendered (no tier picker/session trigger
   reachable through it); after creating a profile, a list including it is shown with no
   payment/upgrade element anywhere in the rendered output; selecting a different existing profile
@@ -159,16 +159,16 @@ switch, confirm the other's mastery is untouched.
 
 ### Implementation for User Story 2
 
-- [ ] T017 [US2] Implement `useProfiles()` in `apps/web/src/hooks/useProfiles.ts` — React state
+- [x] T017 [US2] Implement `useProfiles()` in `apps/web/src/hooks/useProfiles.ts` — React state
   `{ children, activeChildId }` initialized from `listChildProfiles`/`getActiveChildId` against
   `window.localStorage`, with `createProfile(alias)` and `switchProfile(id)` methods that call the
   corresponding `@learncoreskills/profiles` function and then re-read/update state (research.md
   #3) (makes T015 pass)
-- [ ] T018 [US2] Implement `ProfileManager` in `apps/web/src/components/ProfileManager.tsx` —
+- [x] T018 [US2] Implement `ProfileManager` in `apps/web/src/components/ProfileManager.tsx` —
   props `{ children, activeChildId, onCreate, onSwitch }`; renders a creation form (alias text
   input + submit) and, when `children` is non-empty, a list of existing profiles with the active
   one indicated and each other one selectable via `onSwitch` (depends on T017; makes T016 pass)
-- [ ] T019 [US2] Wire `useProfiles` + `ProfileManager` into `apps/web/src/App.tsx`, gating the
+- [x] T019 [US2] Wire `useProfiles` + `ProfileManager` into `apps/web/src/App.tsx`, gating the
   Phase 3 screen flow behind `children.length > 0` (FR-001 — the `NoProfiles` state from
   `contracts/screen-flow.md`), passing `activeChildId` through to `useMastery`/`PracticeSession`,
   and resetting any in-progress session state when `activeChildId` changes (per the
@@ -183,15 +183,22 @@ contract in `contracts/screen-flow.md` is now reachable end-to-end.
 
 **Purpose**: Confirm the feature meets the project's quality bar and matches the spec exactly.
 
-- [ ] T020 Run `npm run coverage --workspace apps/web` and confirm the new `src/hooks`,
+- [x] T020 Run `npm run coverage --workspace apps/web` and confirm the new `src/hooks`,
   `src/components`, and `src/storage` code is at or above the 70% line/branch threshold from T002
   (ADR-0004's tracked `apps/web` bar); add any missing test to close an obvious gap
-- [ ] T021 [P] Run `npx eslint apps/web` and `npx tsc --noEmit -p apps/web/tsconfig.json`; fix any
+- [x] T021 [P] Run `npx eslint apps/web` and `npx tsc --noEmit -p apps/web/tsconfig.json`; fix any
   lint or strict-mode type error
-- [ ] T022 Run `npm run dev --workspace apps/web` and manually walk every scenario and edge case in
+- [~] T022 Run `npm run dev --workspace apps/web` and manually walk every scenario and edge case in
   `quickstart.md` (all four scenarios plus both edge cases) in a real browser, confirming each
-  expected outcome holds
-- [ ] T023 Confirm `npm run build --workspace apps/web` (the same command CI runs) still succeeds
+  expected outcome holds. **Partially done**: confirmed the dev server boots and serves the app
+  shell correctly (`vite` ready, HTML fetched successfully), and every scenario/edge case is
+  covered by an equivalent automated test (`App.test.tsx`, jsdom + React Testing Library) that
+  exercises the same user-facing flow. No headless-browser tooling (no `chromium-cli`, no
+  Playwright/browser binary) was available in the environment this was built in to take an actual
+  screenshot or drive a real browser — a human should do one real-browser pass before this is
+  considered fully done, or a future session should set up browser automation tooling
+  (`/run-skill-generator`) first.
+- [x] T023 Confirm `npm run build --workspace apps/web` (the same command CI runs) still succeeds
   with the new dependencies and code
 
 ---
