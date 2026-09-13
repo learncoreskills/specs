@@ -1,5 +1,24 @@
 <!--
 Sync Impact Report
+Version change: 1.3.0 → 1.4.0
+Modified principles: none
+Added sections: none
+Removed sections: none
+Updated sections:
+  - Development Workflow — added a mandatory three-repo sequence for every feature: specs
+    (this repo) MUST be written first, the `app` repo MUST then contain the actual implementation,
+    and the `blog` repo MUST then contain a write-up of what was implemented, with the `blog` repo
+    serving as a running, chronological record of everything shipped in the project. MINOR: new
+    mandatory workflow rule, not previously stated anywhere in the constitution.
+Templates requiring updates:
+  - .specify/templates/plan-template.md ⚠ pending manual review against these principles
+  - .specify/templates/spec-template.md ⚠ pending manual review against these principles
+  - .specify/templates/tasks-template.md ⚠ pending manual review against these principles
+Follow-up TODOs: none.
+-->
+
+<!--
+Sync Impact Report (previous amendment)
 Version change: 1.2.0 → 1.3.0
 Modified principles: none
 Added sections: none
@@ -140,6 +159,17 @@ accessible mastery platform; the business model exists to sustain that mission, 
   principle above, the conflict MUST be resolved (either by amending the spec or, if the principle
   itself is wrong, by amending this constitution) before implementation starts — not silently
   overridden in code.
+* Every feature MUST follow this three-repo sequence, in order:
+  1. **`specs` repo (this repo)** — the spec MUST be written and, per the point above, made
+     consistent with this constitution before any implementation begins.
+  2. **`app` repo** — the actual implementation change for the feature MUST land here, matching
+     the approved spec.
+  3. **`blog` repo** — a write-up describing what was implemented for the feature MUST be added
+     here once the `app` change is in place.
+  Implementation MUST NOT begin before a spec exists, and a feature MUST NOT be considered
+  complete until its blog write-up has been added. The `blog` repo functions as a running,
+  chronological record of everything shipped in this project; skipping it leaves that record
+  incomplete, which is treated the same as skipping a spec.
 * Suggested build order and phase sequencing are tracked in `README.md` and
   `docs/product/vision.md` ("Development strategy"), not duplicated here.
 
@@ -158,4 +188,4 @@ Amending this document requires updating the version and "Last Amended" date bel
 the change in a Sync Impact Report comment at the top of this file at amendment time (the report is
 scratch material for human review and may be removed once reviewed).
 
-**Version**: 1.3.0 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-09-13
+**Version**: 1.4.0 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-09-13

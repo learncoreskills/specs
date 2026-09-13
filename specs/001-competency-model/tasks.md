@@ -33,14 +33,14 @@ Single npm workspace package, per plan.md's Project Structure:
 
 **Purpose**: Scaffold the new workspace package.
 
-- [ ] T001 Create `packages/core/competency-model/package.json` (name
+- [x] T001 Create `packages/core/competency-model/package.json` (name
   `@learncoreskills/competency-model`, `private: true`, zero runtime dependencies, `vitest` +
   `@vitest/coverage-v8` as devDependencies, `test`/`coverage` npm scripts) and
   `packages/core/competency-model/tsconfig.json` extending the workspace root's strict TS config
   (`strict: true`, no implicit `any`, per ADR-0001/0004)
-- [ ] T002 Add `packages/core/competency-model` to the `workspaces` array in the repo root
+- [x] T002 Add `packages/core/competency-model` to the `workspaces` array in the repo root
   `package.json` (create the root `package.json`/npm workspace if it does not exist yet)
-- [ ] T003 [P] Add a `vitest.config.ts` in `packages/core/competency-model/` with a coverage
+- [x] T003 [P] Add a `vitest.config.ts` in `packages/core/competency-model/` with a coverage
   threshold of 95% lines/branches (`coverage.thresholds.lines = 95`, `branches = 95`), per
   ADR-0004's hard gate for core packages
 
@@ -56,12 +56,12 @@ Single npm workspace package, per plan.md's Project Structure:
 **⚠️ CRITICAL**: Both user stories add fields/behavior around this same `Competency` type — it
 must exist first.
 
-- [ ] T004 Define `Subject` (`id: string`, `nameKey: string`) and `Competency` (`id: string`,
+- [x] T004 Define `Subject` (`id: string`, `nameKey: string`) and `Competency` (`id: string`,
   `nameKey: string`, `descriptionKey: string`, `subjectId: string`, `level: 1|2|3|4|5`,
   `tierCount: number`, `prerequisiteIds: string[]`) interfaces in
   `packages/core/competency-model/src/types.ts`, exactly per `data-model.md`'s field tables —
   `nameKey`/`descriptionKey` are translation-key strings, never literal display text (FR-002)
-- [ ] T005 Create empty `packages/core/competency-model/src/validate.ts` (module scaffold, no
+- [x] T005 Create empty `packages/core/competency-model/src/validate.ts` (module scaffold, no
   logic yet) and `packages/core/competency-model/src/index.ts` barrel file re-exporting
   `./types` (US1/US2 add exports to it incrementally)
 
@@ -83,12 +83,12 @@ about zero prerequisites / circular prerequisites.
 
 ### Tests for User Story 1
 
-- [ ] T006 [P] [US1] Write unit tests in
+- [x] T006 [P] [US1] Write unit tests in
   `packages/core/competency-model/tests/validate.test.ts` for: unique `id` enforcement
   (`duplicate-competency-id` error), `tierCount` must be an integer `>= 1` (`invalid-tier-count`
   error — including a 1-tier competency being *valid*, per spec edge case), `level` must be an
   integer in `1..5` (`invalid-level` error)
-- [ ] T007 [P] [US1] Write unit tests in
+- [x] T007 [P] [US1] Write unit tests in
   `packages/core/competency-model/tests/validate.test.ts` for: a competency with zero
   `prerequisiteIds` validates successfully with no placeholder required (spec edge case), an
   unknown id inside `prerequisiteIds` produces an `unknown-prerequisite-reference` error, and a
@@ -97,19 +97,19 @@ about zero prerequisites / circular prerequisites.
 
 ### Implementation for User Story 1
 
-- [ ] T008 [US1] Implement `detectPrerequisiteCycles(competencies: Competency[]): string[]` in
+- [x] T008 [US1] Implement `detectPrerequisiteCycles(competencies: Competency[]): string[]` in
   `packages/core/competency-model/src/validate.ts` — pure function, returns the ids participating
   in any cycle over the `prerequisiteIds` graph, or `[]` if acyclic (depends on T004; makes T007
   pass)
-- [ ] T009 [US1] Implement `validateCompetencyModel(subjects, competencies): ValidationResult`
+- [x] T009 [US1] Implement `validateCompetencyModel(subjects, competencies): ValidationResult`
   in `packages/core/competency-model/src/validate.ts` with the `ValidationResult`/`ValidationError`
   union from `contracts/competency-model.api.md`, wiring in: duplicate-id detection,
   `tierCount >= 1` and `level` in `1..5` bounds checks, dangling `prerequisiteIds` detection, and
   `detectPrerequisiteCycles` from T008 (depends on T008; makes T006/T007 pass) — subject-related
   checks (`duplicate-subject-id`, `unknown-subject-reference`) are added in US2 (T013)
-- [ ] T010 [US1] Implement `findCompetency(competencies: Competency[], id: string): Competency |
+- [x] T010 [US1] Implement `findCompetency(competencies: Competency[], id: string): Competency |
   undefined` in `packages/core/competency-model/src/validate.ts` — never throws on a missing id
-- [ ] T011 [US1] Export `Competency`, `validateCompetencyModel`, `detectPrerequisiteCycles`,
+- [x] T011 [US1] Export `Competency`, `validateCompetencyModel`, `detectPrerequisiteCycles`,
   `findCompetency`, `ValidationResult`, `ValidationError` from
   `packages/core/competency-model/src/index.ts`
 
@@ -131,7 +131,7 @@ change required — matches `quickstart.md` Scenario 3.
 
 ### Tests for User Story 2
 
-- [ ] T012 [P] [US2] Write unit tests in
+- [x] T012 [P] [US2] Write unit tests in
   `packages/core/competency-model/tests/index.test.ts` for: unique `Subject.id` enforcement
   (`duplicate-subject-id` error), a `Competency.subjectId` referencing a non-existent subject
   producing an `unknown-subject-reference` error, and — matching `quickstart.md` Scenario 3 —
@@ -141,10 +141,10 @@ change required — matches `quickstart.md` Scenario 3.
 
 ### Implementation for User Story 2
 
-- [ ] T013 [US2] Extend `validateCompetencyModel` in
+- [x] T013 [US2] Extend `validateCompetencyModel` in
   `packages/core/competency-model/src/validate.ts` (from T009) with `duplicate-subject-id` and
   `unknown-subject-reference` checks against the `subjects: Subject[]` parameter
-- [ ] T014 [US2] Export `Subject` from `packages/core/competency-model/src/index.ts` (extends
+- [x] T014 [US2] Export `Subject` from `packages/core/competency-model/src/index.ts` (extends
   T011)
 
 **Checkpoint**: Both user stories are independently functional — US1's dataset still validates
@@ -156,13 +156,13 @@ unchanged, and a second subject can be layered in as data only.
 
 **Purpose**: Confirm the package meets the project's quality bar end-to-end.
 
-- [ ] T015 Run `npm run coverage --workspace packages/core/competency-model` and confirm
+- [x] T015 Run `npm run coverage --workspace packages/core/competency-model` and confirm
   `src/validate.ts` and `src/index.ts` are at or above the 95% line/branch threshold from T003;
   add any missing edge-case test to close a gap (ADR-0004)
-- [ ] T016 [P] Run `npx eslint packages/core/competency-model` and
+- [x] T016 [P] Run `npx eslint packages/core/competency-model` and
   `npx tsc --noEmit -p packages/core/competency-model/tsconfig.json`; fix any lint or strict-mode
   type error (ADR-0004: ESLint + Prettier + `strict: true` workspace-wide)
-- [ ] T017 Walk through every scenario in `quickstart.md` against the finished package (Scenarios
+- [x] T017 Walk through every scenario in `quickstart.md` against the finished package (Scenarios
   1–3 plus both edge cases) and confirm each expected outcome holds
 
 ---
