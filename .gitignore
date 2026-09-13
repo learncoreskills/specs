@@ -1,0 +1,3 @@
+# Claude Code local settings (may contain machine-specific config/credentials) —
+# .claude/skills/ itself IS tracked, this only excludes local-only settings.
+.claude/settings.local.json

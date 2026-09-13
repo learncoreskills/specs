@@ -1,9 +1,11 @@
 # Technical Architecture
 
-> Status: draft — captures the technical principles from the vision doc. The
-> exact production architecture (hosting, API, database choices) should be
-> finalized here as decisions are made; log individual decisions as ADRs under
-> `docs/architecture/decisions/`.
+> Status: stack and architecture for V1 are finalized — see
+> `docs/architecture/decisions/0007-frontend-framework-react.md`, `0004-testing-and-quality-gates.md`,
+> and `0006-client-only-architecture.md`. This document captures the resulting principles; the
+> ADRs are the source of truth for the concrete decisions and their rationale. ADR-0001's
+> Angular choice is superseded by ADR-0007 (React); ADR-0002, 0003, and 0005 explored a
+> C#-backend architecture and are superseded by ADR-0006 — all kept for historical record only.
 
 ## Web first
 
@@ -17,30 +19,37 @@ The same application should work on:
 * tablet
 * desktop
 
-## Static-first architecture
+## Client-only architecture (ADR-0006)
 
-Static frontend assets can be deployed through GitHub Pages or a similar static
-hosting service.
+There is no backend in V1. Everything runs in the browser:
 
-Dynamic services should be separated behind an API.
-
-Potential architecture:
+* **React app** (`apps/web`) — UI, routing, i18n (`docs/architecture/decisions/0007-frontend-framework-react.md`).
+* **Independent TypeScript packages** (`packages/core/*`, `packages/exercises/*`) — competency
+  model, plugin engine, mastery engine, and each exercise plugin, per
+  `docs/architecture/decisions/0006-client-only-architecture.md`. These are plain TypeScript with
+  no React (or Angular) dependency, each independently unit-tested (95%+ coverage,
+  `0004-testing-and-quality-gates.md`).
 
 ```text
 GitHub
    ↓
-Static frontend
+React static build (imports packages/core/*, packages/exercises/* directly)
    ↓
-Cloudflare
+GitHub Pages
    ↓
-API / dynamic services
-   ↓
-Database
+child's browser (offline-capable — no network dependency for the core loop)
 ```
+
+An earlier iteration explored a stateless C# backend (see ADR-0002/0003/0005, superseded) — kept
+for reference in case a genuine future need (e.g. server-side aggregation for teacher mode across
+many students/devices) makes revisiting a backend worthwhile. Nothing here rules that out later.
 
 ## Local-first
 
-Free user progress should work without requiring permanent server-side storage.
+Both progress **storage** and the core practice loop's **computation** happen entirely on-device
+(see `.specify/memory/constitution.md` Principle IV). There is no server to reach, so no network
+connectivity is required for the core loop, and there is no permanent server-side storage of any
+kind.
 
 Users should be able to:
 
@@ -48,7 +57,8 @@ Users should be able to:
 * backup their progress
 * restore/import their progress
 
-Cloud synchronization can become a premium feature later.
+Cloud synchronization (server-side storage, as an explicit opt-in premium feature) remains a
+possible later addition, not part of V1.
 
 ## Plugin architecture
 
@@ -85,7 +95,18 @@ The architecture must be designed with GDPR/privacy requirements in mind.
 
 ## Open questions / TODO
 
-* [ ] Finalize hosting choice for static frontend (GitHub Pages vs. other).
-* [ ] Finalize API/backend stack for dynamic services.
-* [ ] Finalize database choice.
-* [ ] Define local storage format/schema for progress data (export/import).
+* [x] Resolved 2026-09-13 (history): the architecture went through two
+      iterations the same day — first a stateless C# backend (ADR-0002/0003/0005),
+      then reverted to fully client-side (ADR-0006) once the added hosting/repo
+      complexity was weighed against the benefit. ADR-0006 is current.
+* [x] Resolved 2026-09-13: stack finalized — TypeScript throughout, everything
+      (competency model, plugin engine, mastery engine, exercises) as
+      independent packages within one workspace, hosted on GitHub Pages only.
+      See `docs/architecture/decisions/0001-frontend-stack.md`,
+      `0004-testing-and-quality-gates.md`, `0006-client-only-architecture.md`.
+* [x] Resolved 2026-09-13: UI framework changed from Angular to React — see
+      `docs/architecture/decisions/0007-frontend-framework-react.md`. No code
+      existed against Angular yet, so this was a zero-cost pivot.
+* [ ] Define local storage format/schema for progress data (export/import) —
+      implementation-level choice (e.g. IndexedDB vs. localStorage, JSON
+      export shape), not yet a spec-blocking product decision.

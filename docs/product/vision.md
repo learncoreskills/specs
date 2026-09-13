@@ -108,6 +108,48 @@ students.
 
 ---
 
+## Look & feel
+
+The product speaks to two very different audiences inside the same app, and must not use one
+visual language for both.
+
+### Child-facing UI (the practice loop — grades 1–5, roughly ages 6–11)
+
+Playful, colorful, game-like — never a bare form or a spreadsheet-style quiz.
+
+* Bright, friendly, rounded visual style with a mascot/illustration-driven feel rather than plain
+  utilitarian icons.
+* Game-like feedback: encouraging animations, optional sound, stars/badges/streaks tied to the
+  Level 1–5 progression — celebrate effort and progress, not only correctness.
+* Large, forgiving touch targets and short, simple wording, since a 6-year-old and a 10-year-old
+  share the same screen.
+* Never boring or homework-like: avoid dense text, long instructions, or a plain
+  input-box-and-submit-button look. A child should want to keep playing.
+* Playful MUST NOT mean stressful or exclusionary: no visible timer/countdown pressure (see
+  `specs/002-mental-addition-exercise/spec.md` FR-007), and basic accessibility (contrast,
+  readable type, never a color-only signal for correct/incorrect) still applies.
+
+### Parent/teacher-facing UI (dashboards, profile & account management, reports)
+
+Calm, clean, professional — closer to a typical SaaS dashboard than to the child's play area.
+
+* Neutral palette, clear typography, information presented plainly (mastery %, per-competency
+  breakdown, session history) — parents and teachers need to trust and quickly scan this, not be
+  entertained by it.
+* Same brand identity as the child-facing UI (shared logo/name/core color) so both surfaces are
+  recognizably one product, but restrained rather than playful in execution.
+
+### Scope note
+
+This section fixes the visual *intent*, not a finished design spec. Concrete design tokens
+(palette, type scale, illustration/mascot style, component library) are a UI implementation
+detail, to be defined once Phase 1 UI work starts (see `docs/architecture/decisions/`), and each
+feature spec's own "UI/visual design" is out of scope by convention (e.g.
+`specs/002-mental-addition-exercise/spec.md`) — this is the philosophy that later design work must
+be consistent with.
+
+---
+
 ## Levels
 
 The user-facing progression consists of:

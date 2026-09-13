@@ -1,0 +1,161 @@
+<!--
+Sync Impact Report
+Version change: 1.2.0 → 1.3.0
+Modified principles: none
+Added sections: none
+Removed sections: none
+Updated sections:
+  - Product Constraints — added a bullet establishing the two-audience look-and-feel split
+    (playful/game-like for the child-facing practice loop vs. calm/professional for
+    parent/teacher-facing dashboards and account management), pointing to the new "Look & feel"
+    section in `docs/product/vision.md` for the full intent. MINOR: new constraint, not previously
+    stated anywhere in the specs or constitution.
+Templates requiring updates:
+  - .specify/templates/plan-template.md ⚠ pending manual review against these principles
+  - .specify/templates/spec-template.md ⚠ pending manual review against these principles
+  - .specify/templates/tasks-template.md ⚠ pending manual review against these principles
+Follow-up TODOs: none.
+-->
+
+<!--
+Sync Impact Report (previous amendment)
+Version change: 1.1.0 → 1.2.0
+Modified principles:
+  - IV. Local-First Privacy — reverted the 1.1.0 storage-vs-compute clarification. Per ADR-0006
+    (client-only architecture for V1, superseding ADR-0002/0003/0005), there is no backend in V1:
+    both data storage AND computation (question generation, mastery calculation) happen on-device.
+    The principle now states this plainly again, while explicitly not foreclosing a future
+    server-side component if a genuine need arises later (that would require its own ADR and a
+    future amendment, not a silent exception). Wording-level correction of a recent amendment,
+    hence MINOR not MAJOR/PATCH — it changes what's required, not just clarifies phrasing.
+Added sections: none
+Removed sections: none
+Updated sections:
+  - Product Constraints — the "stateless C# backend API is part of V1" bullet (added in 1.1.0) is
+    reverted; V1 requires no backend, no database, and no network dependency for the core loop.
+Templates requiring updates:
+  - .specify/templates/plan-template.md ⚠ pending manual review against these principles
+  - .specify/templates/spec-template.md ⚠ pending manual review against these principles
+  - .specify/templates/tasks-template.md ⚠ pending manual review against these principles
+Follow-up TODOs: none.
+-->
+
+# Learn Core Skills Constitution
+
+## Core Principles
+
+### I. Exercise-First, Not Lesson-First
+The primary interaction MUST be **Practice → Feedback → Adapt → Practice again → Mastery**.
+The first version of any subject MUST NOT be built around lessons. Explanations or lessons MAY
+be introduced later, but MUST NOT become a prerequisite gate that blocks a child from practicing.
+Rationale: the core loop is the product; lesson content is a later enhancement layered on top of
+a working practice loop, not a dependency of it.
+
+### II. Mastery Over Completion
+A competency's mastery percentage MUST reflect sustained, reliable performance. A single correct
+streak or one-time quiz pass MUST NOT be sufficient to report high mastery. Reaching 100% on the
+defined curriculum MUST mean demonstrated mastery of every defined competency, not merely having
+attempted it. Any mastery formula shipped before the final algorithm is validated (e.g. a v1
+placeholder) MUST be explicitly labeled as provisional in its spec. Rationale: per the product
+vision, completing exercises is not the goal — verified, durable mastery is.
+
+### III. Progressive, Non-Linear Difficulty
+Every competency MUST expose multiple difficulty tiers. The user-facing Level 1–5 progression is
+an abstraction over the underlying competency/tier model, not a separate system to keep in sync
+by hand. The system MUST NOT assume a child progresses through competencies strictly linearly or
+one at a time; a child MAY work on multiple competencies in parallel. Rationale: children arrive
+with uneven skill profiles; forcing strict linear progression would misrepresent real mastery and
+frustrate advanced or uneven learners.
+
+### IV. Local-First Privacy
+Free-tier usage MUST work with both progress **storage** and the core practice loop's
+**computation** happening on-device, without requiring a server-side account or a network
+dependency for the core loop (per ADR-0006). Data collected MUST be minimized (optional alias,
+country, age band only — no unnecessary personal data). Export, backup, and restore of a child's
+progress MUST be supported. Cloud sync and other server-backed accounts MAY be offered as opt-in
+premium additions layered on top, but MUST NEVER be a requirement to use the core product. Any
+public-facing profile or future leaderboard MUST use aliases or generated identifiers, never a
+child's real name. Rationale: minimizing personal data collected from children, and keeping both
+storage and computation on-device, is both a GDPR-alignment strategy and a trust requirement for
+the product. This does not permanently rule out a server-side component for some future feature
+(e.g. cross-device teacher-mode aggregation) — but introducing one requires its own ADR and an
+explicit amendment to this principle, not a silent exception.
+
+### V. Plugin Architecture for Exercises
+Every exercise/game MUST be an independent plugin implementing one stable, shared contract.
+Adding a new exercise MUST NOT require modifying the core engine, the mastery engine, or any other
+plugin. Each plugin's difficulty levels MUST be expressed in terms of the competency's own tier
+scale rather than an ad hoc scale invented by the plugin. Rationale: this is the only way the
+exercise library can grow to cover an entire curriculum without the core system becoming
+unmaintainable.
+
+### VI. Determinism & Testability (NON-NEGOTIABLE)
+Question generation, answer validation, and mastery calculations MUST be deterministic given their
+inputs (e.g. a seed or explicit state) and MUST be heavily unit-tested. Visual/UX polish MAY be
+non-deterministic (animations, layout, etc.); core scoring and mastery logic MUST NOT be. Rationale:
+mastery percentages are a trust-critical signal shown to parents and children — they must be
+reproducible and verifiable, not a black box.
+
+### VII. Multilingual and Multi-Subject by Design
+No user-facing string MUST be hardcoded into an identifier or baked directly into the data model.
+The architecture MUST NOT be structurally limited to mathematics or to any single language, even
+though mathematics is the only subject built first and the initial UI ships in one language.
+Rationale: the long-term goal spans multiple subjects and languages; retrofitting i18n or
+multi-subject support later is far more expensive than designing for it from the start.
+
+### VIII. Free Core, Paid Convenience
+The core practice/mastery loop and support for multiple children per family account MUST remain
+free indefinitely. Monetization (cloud sync, advanced analytics, extended history, printable
+worksheets, advanced parent/teacher controls, ads) MUST layer on top of the core product and MUST
+NEVER gate access to the core practice/mastery loop itself. Rationale: the mission is a free,
+accessible mastery platform; the business model exists to sustain that mission, not to constrain it.
+
+## Product Constraints
+
+* Initial target platform is a responsive web app/PWA covering phone, tablet, and desktop — not
+  native mobile apps.
+* The first public product covers primary-school mathematics only; other subjects (French,
+  Science, History, Geography, Reading, ...) are explicitly out of scope until the mathematics
+  product is proven (see `docs/product/vision.md`, "What is NOT part of the first MVP").
+* No AI tutor/chatbot, free-form AI teaching, handwriting OCR, or automatic worksheet scanning in
+  the first implementation — these are explicitly deferred future capabilities.
+* No backend, API, or database is required for V1 (per ADR-0006) — competency model, plugin
+  engine, mastery engine, and the exercise itself all run client-side as independent TypeScript
+  packages within the React app. See `specs/006-accounts-privacy/spec.md` Decisions for the
+  local-profile approach this enables; a premium, persistence-backed feature (e.g. cloud sync)
+  remains a later addition, not a V1 requirement.
+* Child-facing UI (the practice loop) MUST use a playful, game-like visual language appropriate
+  for grades 1–5; parent/teacher-facing UI (dashboards, account/profile management, reports) MUST
+  use a calm, professional visual language — see `docs/product/vision.md` ("Look & feel") for the
+  full intent. Concrete design tokens remain a UI implementation detail, not fixed here.
+
+## Development Workflow
+
+* Each feature is specified under `specs/<NNN>-<slug>/spec.md` before implementation begins, using
+  the Spec Kit templates in `.specify/templates/`.
+* Feature work happens on a per-feature branch named after its spec folder (e.g.
+  `001-competency-model`), created via `.specify/scripts/bash/create-new-feature.sh`, and is
+  merged back to `main` once the feature is complete.
+* A spec MUST NOT contradict this constitution. If a spec's requirements conflict with a
+  principle above, the conflict MUST be resolved (either by amending the spec or, if the principle
+  itself is wrong, by amending this constitution) before implementation starts — not silently
+  overridden in code.
+* Suggested build order and phase sequencing are tracked in `README.md` and
+  `docs/product/vision.md` ("Development strategy"), not duplicated here.
+
+## Governance
+
+This constitution supersedes ad hoc implementation choices and prior informal practice. All specs
+under `specs/` and all pull requests MUST be consistent with it; a reviewer who spots a
+contradiction MUST raise it rather than let it merge silently.
+
+Amendments follow semantic versioning:
+* **MAJOR** — backward-incompatible principle removal or redefinition.
+* **MINOR** — a new principle added, or materially expanded guidance on an existing one.
+* **PATCH** — wording, clarification, or non-semantic refinement.
+
+Amending this document requires updating the version and "Last Amended" date below, and recording
+the change in a Sync Impact Report comment at the top of this file at amendment time (the report is
+scratch material for human review and may be removed once reviewed).
+
+**Version**: 1.3.0 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-09-13
