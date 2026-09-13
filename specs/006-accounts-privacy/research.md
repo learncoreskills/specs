@@ -51,6 +51,12 @@ target browser with no added dependency.
   specific profile id, unlike `002`/`003`/`004`'s explicit same-seed/same-log reproducibility
   requirements.
 
+**Implementation note**: the workspace's shared `tsconfig.base.json` targets `lib: ["ES2022"]`
+only (no `"DOM"`), so the `crypto` global's type isn't visible by default. This package adds one
+local `src/global.d.ts` declaring just `crypto.randomUUID(): string` rather than adding `"DOM"` to
+the shared base config (which would pull in the entire browser type surface for every
+`packages/core/*` package, not just this one call site).
+
 ## 4. What does "each child's mastery-signal log... scoped to the active profile only" (V1 Scope)
    actually require of *this* package, given `003-mastery-engine` is stateless and never persists
    anything itself?

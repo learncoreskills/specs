@@ -36,13 +36,13 @@ other `packages/core/*` package.
 
 **Purpose**: Scaffold the new workspace package.
 
-- [ ] T001 Create `packages/core/profiles/package.json` (name `@learncoreskills/profiles`,
+- [x] T001 Create `packages/core/profiles/package.json` (name `@learncoreskills/profiles`,
   `private: true`, zero runtime dependencies, `vitest` + `@vitest/coverage-v8` as devDependencies,
   `test`/`coverage` npm scripts) and `packages/core/profiles/tsconfig.json` extending the
   workspace root's strict TS config (`strict: true`, no implicit `any`, per ADR-0001/0004). No
   change to the root `package.json` `workspaces` array is needed — `packages/core/*` already
   matches this path.
-- [ ] T002 [P] Add a `vitest.config.ts` in `packages/core/profiles/` with a coverage threshold of
+- [x] T002 [P] Add a `vitest.config.ts` in `packages/core/profiles/` with a coverage threshold of
   95% lines/branches (`coverage.thresholds.lines = 95`, `branches = 95`), per ADR-0004's hard gate
 
 **Checkpoint**: `npm test --workspace packages/core/profiles` runs (with zero tests) and
@@ -54,12 +54,12 @@ other `packages/core/*` package.
 
 **Purpose**: The shared type definitions User Story 1 builds on.
 
-- [ ] T003 Define `ChildProfile` (`id: string`, `alias: string`, `createdAt: number`),
+- [x] T003 Define `ChildProfile` (`id: string`, `alias: string`, `createdAt: number`),
   `ProfilesState` (`children: ChildProfile[]`, `activeChildId: string | null`), and
   `KeyValueStore` (`getItem(key: string): string | null`, `setItem(key: string, value: string):
   void`) interfaces in `packages/core/profiles/src/types.ts`, exactly per `data-model.md`'s field
   tables
-- [ ] T004 Create empty `packages/core/profiles/src/profiles.ts` and
+- [x] T004 Create empty `packages/core/profiles/src/profiles.ts` and
   `packages/core/profiles/src/namespace.ts` (module scaffolds, no logic yet) and
   `packages/core/profiles/src/index.ts` barrel file re-exporting `./types` (US1 adds exports to it
   incrementally)
@@ -80,45 +80,45 @@ matches `quickstart.md` Scenarios 1–2 and both edge cases.
 
 ### Tests for User Story 1
 
-- [ ] T005 [P] [US1] Write unit tests in `packages/core/profiles/tests/profiles.test.ts` for:
+- [x] T005 [P] [US1] Write unit tests in `packages/core/profiles/tests/profiles.test.ts` for:
   `createChildProfile(store, alias)` returns a `ChildProfile` with a generated `id`, the given
   `alias`, and a `createdAt` timestamp, and appends it to `listChildProfiles(store)`; creating a
   second child succeeds identically to the first (no payment/upgrade check exists to fail) — AS-1
-- [ ] T006 [P] [US1] Write unit tests in `packages/core/profiles/tests/profiles.test.ts` for: the
+- [x] T006 [P] [US1] Write unit tests in `packages/core/profiles/tests/profiles.test.ts` for: the
   first child ever created automatically becomes `getActiveChildId(store)`; `switchActiveChild(
   store, childId)` updates `getActiveChildId(store)` to the given id while leaving
   `listChildProfiles(store)` unchanged (both children still present) — AS-2
-- [ ] T007 [P] [US1] Write unit tests in `packages/core/profiles/tests/profiles.test.ts` for:
+- [x] T007 [P] [US1] Write unit tests in `packages/core/profiles/tests/profiles.test.ts` for:
   `createChildProfile(store, "")` and `createChildProfile(store, "   ")` both throw (empty-alias
   edge case); `switchActiveChild(store, "does-not-exist")` throws and does not change
   `getActiveChildId(store)` (invalid-switch edge case)
-- [ ] T008 [P] [US1] Write unit tests in `packages/core/profiles/tests/namespace.test.ts` for:
+- [x] T008 [P] [US1] Write unit tests in `packages/core/profiles/tests/namespace.test.ts` for:
   `childStorageKey(childId, key)` returns a distinct string for distinct `childId`s given the same
   `key` (e.g. `childStorageKey("alex", "mastery-signals") !== childStorageKey("sam",
   "mastery-signals")`), and a distinct string for distinct `key`s given the same `childId`
 
 ### Implementation for User Story 1
 
-- [ ] T009 [US1] Implement private `readState(store)`/`writeState(store, state)` helpers in
+- [x] T009 [US1] Implement private `readState(store)`/`writeState(store, state)` helpers in
   `packages/core/profiles/src/profiles.ts` — JSON-serialize/deserialize `ProfilesState` under one
   fixed storage key (e.g. `"learncoreskills.profiles"`), defaulting to `{ children: [],
   activeChildId: null }` when nothing is stored yet (depends on T003)
-- [ ] T010 [US1] Implement `createChildProfile(store: KeyValueStore, alias: string): ChildProfile`
+- [x] T010 [US1] Implement `createChildProfile(store: KeyValueStore, alias: string): ChildProfile`
   in `packages/core/profiles/src/profiles.ts` — throws if `alias.trim()` is empty; otherwise
   generates `id` via `crypto.randomUUID()` and `createdAt` via `Date.now()`, appends to the
   persisted `children` list, and sets `activeChildId` to the new child's id if no active profile
   existed yet (depends on T009; makes T005/T007's empty-alias case pass)
-- [ ] T011 [US1] Implement `listChildProfiles(store: KeyValueStore): ChildProfile[]` and
+- [x] T011 [US1] Implement `listChildProfiles(store: KeyValueStore): ChildProfile[]` and
   `getActiveChildId(store: KeyValueStore): string | null` in
   `packages/core/profiles/src/profiles.ts` (depends on T009; makes T005/T006 pass)
-- [ ] T012 [US1] Implement `switchActiveChild(store: KeyValueStore, childId: string): void` in
+- [x] T012 [US1] Implement `switchActiveChild(store: KeyValueStore, childId: string): void` in
   `packages/core/profiles/src/profiles.ts` — throws if `childId` is not present in the persisted
   `children` list, otherwise updates `activeChildId` (depends on T009; makes T006/T007's
   invalid-switch case pass)
-- [ ] T013 [US1] Implement `childStorageKey(childId: string, key: string): string` in
+- [x] T013 [US1] Implement `childStorageKey(childId: string, key: string): string` in
   `packages/core/profiles/src/namespace.ts` — pure string function, e.g. returning
   `` `learncoreskills.child.${childId}.${key}` `` (makes T008 pass)
-- [ ] T014 [US1] Export `ChildProfile`, `ProfilesState`, `KeyValueStore`, `createChildProfile`,
+- [x] T014 [US1] Export `ChildProfile`, `ProfilesState`, `KeyValueStore`, `createChildProfile`,
   `listChildProfiles`, `getActiveChildId`, `switchActiveChild`, `childStorageKey` from
   `packages/core/profiles/src/index.ts`
 
@@ -131,13 +131,13 @@ profiles, switching, and per-child storage-key isolation all work.
 
 **Purpose**: Confirm the package meets the project's quality bar end-to-end.
 
-- [ ] T015 Run `npm run coverage --workspace packages/core/profiles` and confirm
+- [x] T015 Run `npm run coverage --workspace packages/core/profiles` and confirm
   `src/profiles.ts`, `src/namespace.ts`, and `src/index.ts` are at or above the 95% line/branch
   threshold from T002; add any missing edge-case test to close a gap (ADR-0004)
-- [ ] T016 [P] Run `npx eslint packages/core/profiles` and
+- [x] T016 [P] Run `npx eslint packages/core/profiles` and
   `npx tsc --noEmit -p packages/core/profiles/tsconfig.json`; fix any lint or strict-mode type
   error (ADR-0004: ESLint + Prettier + `strict: true` workspace-wide)
-- [ ] T017 Walk through every scenario in `quickstart.md` against the finished package (Scenarios
+- [x] T017 Walk through every scenario in `quickstart.md` against the finished package (Scenarios
   1–2 plus both edge cases) and confirm each expected outcome holds
 
 ---
