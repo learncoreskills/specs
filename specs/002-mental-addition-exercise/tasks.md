@@ -34,14 +34,14 @@ on the already-implemented `packages/core/plugin-engine` (spec 004).
 
 **Purpose**: Scaffold the new workspace package.
 
-- [ ] T001 Create `packages/exercises/mental-addition/package.json` (name
+- [x] T001 Create `packages/exercises/mental-addition/package.json` (name
   `@learncoreskills/mental-addition`, `private: true`, one runtime dependency —
   `@learncoreskills/plugin-engine` via npm workspaces' `"*"` version range — plus `vitest` +
   `@vitest/coverage-v8` as devDependencies, `test`/`coverage` npm scripts) and
   `packages/exercises/mental-addition/tsconfig.json` extending the workspace root's strict TS
   config (`strict: true`, no implicit `any`, per ADR-0001/0004). No change to the root
   `package.json` `workspaces` array is needed — `packages/exercises/*` already matches this path.
-- [ ] T002 [P] Add a `vitest.config.ts` in `packages/exercises/mental-addition/` with a coverage
+- [x] T002 [P] Add a `vitest.config.ts` in `packages/exercises/mental-addition/` with a coverage
   threshold of 95% lines/branches (`coverage.thresholds.lines = 95`, `branches = 95`), per
   ADR-0004's hard gate
 
@@ -57,16 +57,16 @@ and `npm run coverage --workspace packages/exercises/mental-addition` is wired u
 **⚠️ CRITICAL**: Both user stories generate questions through the same deterministic RNG and
 `AdditionQuestion`/`AdditionSession` shapes — these must exist first.
 
-- [ ] T003 Implement a local seeded PRNG in `packages/exercises/mental-addition/src/rng.ts`:
+- [x] T003 Implement a local seeded PRNG in `packages/exercises/mental-addition/src/rng.ts`:
   `createRng(seed: number): () => number` (mulberry32, returns a function yielding deterministic
   floats in `[0, 1)` on each call) and `randInt(rng: () => number, min: number, max: number):
   number` (inclusive integer in `[min, max]`), per research.md #2 — local to this package, not
   imported from `plugin-engine`
-- [ ] T004 [P] Define `AdditionQuestion` (extends `Question` from `@learncoreskills/plugin-engine`
+- [x] T004 [P] Define `AdditionQuestion` (extends `Question` from `@learncoreskills/plugin-engine`
   — `id: string`, `tier: 1 | 2 | 3 | 4 | 5`, `operandA: number`, `operandB: number`, `correctSum:
   number`) and `AdditionSession` (`tier: 1 | 2 | 3 | 4 | 5`, `questions: AdditionQuestion[]`)
   interfaces in `packages/exercises/mental-addition/src/types.ts`, exactly per `data-model.md`
-- [ ] T005 Create empty `packages/exercises/mental-addition/src/generate.ts` and
+- [x] T005 Create empty `packages/exercises/mental-addition/src/generate.ts` and
   `packages/exercises/mental-addition/src/plugin.ts` (module scaffolds, no logic yet) and
   `packages/exercises/mental-addition/src/index.ts` barrel file re-exporting `./types` (US1/US2
   add exports to it incrementally)
@@ -89,16 +89,16 @@ Scenario 1 and the abandoned-session edge case.
 
 ### Tests for User Story 1
 
-- [ ] T006 [P] [US1] Write unit tests in `packages/exercises/mental-addition/tests/plugin.test.ts`
+- [x] T006 [P] [US1] Write unit tests in `packages/exercises/mental-addition/tests/plugin.test.ts`
   for: `mentalAdditionPlugin.validateAnswer(question, question.correctSum).correct === true` (AS-1)
   and `validateAnswer(question, question.correctSum - 1).correct === false` while
   `question.correctSum` remains readable off the question object for revealing (AS-2)
-- [ ] T007 [P] [US1] Write unit tests in `packages/exercises/mental-addition/tests/plugin.test.ts`
+- [x] T007 [P] [US1] Write unit tests in `packages/exercises/mental-addition/tests/plugin.test.ts`
   for `createSession(tier, seed)`: returns `questions.length === 10`, every question's `tier`
   equals the session's `tier`, and answering only the first 3 of 10 questions still lets
   `createMasterySignal` succeed for each of those 3 with no dependency on the remaining 7
   (abandoned-session edge case)
-- [ ] T008 [P] [US1] Write unit tests in `packages/exercises/mental-addition/tests/plugin.test.ts`
+- [x] T008 [P] [US1] Write unit tests in `packages/exercises/mental-addition/tests/plugin.test.ts`
   for `createMasterySignal(question, correct, timeMs, timestamp)`: returns exactly
   `{ competencyId: "math.addition.mental", tier: question.tier, correct, timeMs, timestamp,
   questionId: question.id }` (FR-008) — matches `quickstart.md` Scenario 1's per-question signal
@@ -106,22 +106,22 @@ Scenario 1 and the abandoned-session edge case.
 
 ### Implementation for User Story 1
 
-- [ ] T009 [US1] Implement `createMasterySignal(question: AdditionQuestion, correct: boolean,
+- [x] T009 [US1] Implement `createMasterySignal(question: AdditionQuestion, correct: boolean,
   timeMs: number, timestamp: number): MasterySignal` in
   `packages/exercises/mental-addition/src/plugin.ts` (import `MasterySignal` from
   `@learncoreskills/plugin-engine`) per the exact shape in `data-model.md` (depends on T004; makes
   T008 pass)
-- [ ] T010 [US1] Implement `mentalAdditionPlugin: Plugin<AdditionQuestion, number>` in
+- [x] T010 [US1] Implement `mentalAdditionPlugin: Plugin<AdditionQuestion, number>` in
   `packages/exercises/mental-addition/src/plugin.ts` — `id: "mental-addition"`, `competencyIds:
   ["math.addition.mental"]`, `validateAnswer(question, answer)` returning `{ correct: answer ===
   question.correctSum }` (depends on T004; makes T006 pass — `generateQuestion` is wired in T013
   once US2's generator exists, so this task's `generateQuestion` may delegate to a not-yet-final
   `generateAdditionQuestion` import from T013)
-- [ ] T011 [US1] Implement `createSession(tier: 1 | 2 | 3 | 4 | 5, seed: number): AdditionSession`
+- [x] T011 [US1] Implement `createSession(tier: 1 | 2 | 3 | 4 | 5, seed: number): AdditionSession`
   in `packages/exercises/mental-addition/src/plugin.ts` — draws 10 sub-seeds from `createRng(seed)`
   (T003) and calls `generateAdditionQuestion(tier, subSeed)` (T013) once per sub-seed, per
   research.md #3 (depends on T003, T013; makes T007 pass)
-- [ ] T012 [US1] Export `AdditionQuestion`, `AdditionSession`, `mentalAdditionPlugin`,
+- [x] T012 [US1] Export `AdditionQuestion`, `AdditionSession`, `mentalAdditionPlugin`,
   `createSession`, `createMasterySignal` from `packages/exercises/mental-addition/src/index.ts`
 
 **Checkpoint**: User Story 1 is fully functional and testable independently — a full session can
@@ -144,32 +144,32 @@ matches `quickstart.md` Scenario 2 and both determinism/tier-boundary edge cases
 
 ### Tests for User Story 2
 
-- [ ] T013 [P] [US2] Write unit tests in `packages/exercises/mental-addition/tests/rng.test.ts`
+- [x] T013 [P] [US2] Write unit tests in `packages/exercises/mental-addition/tests/rng.test.ts`
   for `createRng(seed)`: same seed produces the same sequence of values across two independent
   calls to `createRng`; different seeds produce different first values (sanity check, not a
   statistical test); `randInt(rng, min, max)` never returns a value outside `[min, max]` across
   many draws
-- [ ] T014 [P] [US2] Write unit tests in
+- [x] T014 [P] [US2] Write unit tests in
   `packages/exercises/mental-addition/tests/generate.test.ts` for Tier 1: across at least 1000
   seeds, `operandA <= 9`, `operandB <= 9`, and `operandA + operandB <= 9` always (never exactly 10
   — the tier-boundary edge case) — matches `quickstart.md`'s "Tier 1 never produces a sum of
   exactly 10" edge case
-- [ ] T015 [P] [US2] Write unit tests in
+- [x] T015 [P] [US2] Write unit tests in
   `packages/exercises/mental-addition/tests/generate.test.ts` for Tier 2: across many seeds, both
   operands are single-digit (`<= 9`) and `operandA + operandB >= 10` always (carrying required)
-- [ ] T016 [P] [US2] Write unit tests in
+- [x] T016 [P] [US2] Write unit tests in
   `packages/exercises/mental-addition/tests/generate.test.ts` for Tier 3: across many seeds,
   `operandA` is two-digit (`10..99`), `operandB` is one-digit (`0..9`), and the ones digit of
   `operandA` plus `operandB` is `<= 9` always (no carrying)
-- [ ] T017 [P] [US2] Write unit tests in
+- [x] T017 [P] [US2] Write unit tests in
   `packages/exercises/mental-addition/tests/generate.test.ts` for Tier 4: across many seeds, both
   operands are two-digit (`10..99`), and their ones digits sum to `>= 10` always (carrying
   required)
-- [ ] T018 [P] [US2] Write unit tests in
+- [x] T018 [P] [US2] Write unit tests in
   `packages/exercises/mental-addition/tests/generate.test.ts` for Tier 5: across many seeds,
   `operandA` is three-digit (`100..999`), `operandB` is two- or three-digit (`10..999`), and their
   ones digits sum to `>= 10` always (carrying required) — matches the `486+257` example in FR-001
-- [ ] T019 [P] [US2] Write unit tests in
+- [x] T019 [P] [US2] Write unit tests in
   `packages/exercises/mental-addition/tests/generate.test.ts` for determinism: calling
   `generateAdditionQuestion(tier, seed)` twice with the same `(tier, seed)` for each of the 5
   tiers returns a deep-equal `AdditionQuestion` (FR-005, SC-003); and for invalid input: `tier: 0`,
@@ -177,19 +177,19 @@ matches `quickstart.md` Scenario 2 and both determinism/tier-boundary edge cases
 
 ### Implementation for User Story 2
 
-- [ ] T020 [US2] Implement Tier 1 and Tier 2 generation in
+- [x] T020 [US2] Implement Tier 1 and Tier 2 generation in
   `packages/exercises/mental-addition/src/generate.ts`: `generateAdditionQuestion(tier, seed)`
   dispatches per tier; Tier 1 picks `operandA` in `0..9` then `operandB` in `0..(9 - operandA)`;
   Tier 2 picks `operandA` in `1..9` then `operandB` in `max(1, 10 - operandA)..9` — both using
   `randInt`/`createRng` from T003 (depends on T003, T004; makes T014/T015 pass)
-- [ ] T021 [US2] Implement Tier 3 and Tier 4 generation in
+- [x] T021 [US2] Implement Tier 3 and Tier 4 generation in
   `packages/exercises/mental-addition/src/generate.ts`: Tier 3 picks a one-digit `operandB` in
   `0..9`, then constructs `operandA` as a two-digit number whose ones digit is drawn from
   `0..(9 - operandB)` and whose tens digit is drawn from `1..9`; Tier 4 picks ones digits for both
   operands forcing their sum `>= 10` (`operandB`'s ones digit in `1..9`, `operandA`'s ones digit in
   `max(0, 10 - operandBOnes)..9`), then draws each tens digit from `1..9` (depends on T020; makes
   T016/T017 pass)
-- [ ] T022 [US2] Implement Tier 5 generation in
+- [x] T022 [US2] Implement Tier 5 generation in
   `packages/exercises/mental-addition/src/generate.ts`: construct forced-carry ones digits as in
   Tier 4, draw `operandA`'s hundreds digit from `1..9` and tens digit from `0..9` (three-digit,
   `100..999`), and — using one more `rng()` draw to choose two-digit vs. three-digit — either draw
@@ -197,7 +197,7 @@ matches `quickstart.md` Scenario 2 and both determinism/tier-boundary edge cases
   digit from `1..9` and tens digit from `0..9` (three-digit, `100..999`) (depends on T021; makes
   T018 pass); throw for `tier` outside `1..5` or non-integer `tier` (makes T019's invalid-input
   cases pass)
-- [ ] T023 [US2] Wire `mentalAdditionPlugin.generateQuestion` (from T010) to call
+- [x] T023 [US2] Wire `mentalAdditionPlugin.generateQuestion` (from T010) to call
   `generateAdditionQuestion` (T022) in `packages/exercises/mental-addition/src/plugin.ts`, and
   export `generateAdditionQuestion` from `packages/exercises/mental-addition/src/index.ts` (makes
   T019's determinism assertions exercised through the public API too)
@@ -212,15 +212,15 @@ deterministic.
 
 **Purpose**: Confirm the package meets the project's quality bar end-to-end.
 
-- [ ] T024 Run `npm run coverage --workspace packages/exercises/mental-addition` and confirm
+- [x] T024 Run `npm run coverage --workspace packages/exercises/mental-addition` and confirm
   `src/rng.ts`, `src/generate.ts`, and `src/plugin.ts` are at or above the 95% line/branch
   threshold from T002; add any missing edge-case test to close a gap (ADR-0004)
-- [ ] T025 [P] Run `npx eslint packages/exercises/mental-addition` and
+- [x] T025 [P] Run `npx eslint packages/exercises/mental-addition` and
   `npx tsc --noEmit -p packages/exercises/mental-addition/tsconfig.json`; fix any lint or
   strict-mode type error (ADR-0004: ESLint + Prettier + `strict: true` workspace-wide)
-- [ ] T026 Walk through every scenario in `quickstart.md` against the finished package (Scenarios
+- [x] T026 Walk through every scenario in `quickstart.md` against the finished package (Scenarios
   1–2 plus all edge cases) and confirm each expected outcome holds
-- [ ] T027 Confirm `mentalAdditionPlugin` type-checks as a `Plugin` when passed to
+- [x] T027 Confirm `mentalAdditionPlugin` type-checks as a `Plugin` when passed to
   `validatePluginRegistry`/`createRegistry` from `@learncoreskills/plugin-engine` (FR-010 — proves
   this plugin conforms to 004's contract without redefining it), by adding a small integration
   test in `packages/exercises/mental-addition/tests/plugin.test.ts`
