@@ -15,7 +15,8 @@ implementation, verify it, and report "done" while forgetting this step entirely
 happened before on this project).
 
 **Before telling the user a feature or implementation is finished**, explicitly check: does
-`../blog/` have a `YYYY-MM-DD-<slug>-plan-and-implementation.md` entry for this feature? If not,
-write one — match the existing posts' format (title `# Nth feature: <name> — plan +
-implementation`; sections `## planning`, `## implementation`, `## verification`; closing
-"where things stand" / "next up" paragraph). See any file in `../blog/` for a concrete example.
+today's `../blog/YYYY-MM-DD-<slug>.md` post (as of 2026-09-14, one compact narrative post per
+*day*, not per feature — see `../blog/CLAUDE.md`) mention this feature? If today's post doesn't
+exist yet, write it; if it does, add a short paragraph to it rather than creating a new file. Keep
+it story-style for a general audience — no section headings, no implementation detail. See any
+2026-09-12/13/14 file in `../blog/` for a concrete example of tone and length.
