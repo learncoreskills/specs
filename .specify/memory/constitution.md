@@ -1,5 +1,30 @@
 <!--
 Sync Impact Report
+Version change: 1.5.0 → 1.6.0
+Modified principles: none
+Added sections: none
+Removed sections: none
+Updated sections:
+  - Product Constraints — broadened the v1.5.0 mathematics-only exception. It previously covered
+    only the illustrative whole-child radar chart, with non-mathematics domains shown as bare
+    "not tracked yet" placeholders. It now also covers a read-only, parent-facing textual
+    competency reference ("what your child will learn") that displays the full grade-by-grade
+    (P/G1-G5) skill text from `docs/product/PRIMARY-SKILLS-FRAMEWORK.md` for every domain, not
+    only mathematics. Every other guardrail from v1.5.0 is unchanged: non-mathematics domains
+    still get zero real mastery data, zero mastery computation, zero new competency/subject data
+    model entries, and zero exercises — only the scope of static, illustrative reference *display*
+    content widens; mathematics remains the only subject with real tracked competency/mastery
+    data. MINOR: materially expanded guidance on an existing narrowly-scoped exception, not a
+    principle removal or redefinition.
+Templates requiring updates:
+  - .specify/templates/plan-template.md ⚠ pending manual review against these principles
+  - .specify/templates/spec-template.md ⚠ pending manual review against these principles
+  - .specify/templates/tasks-template.md ⚠ pending manual review against these principles
+Follow-up TODOs: none.
+-->
+
+<!--
+Sync Impact Report (previous amendment)
 Version change: 1.4.0 → 1.5.0
 Modified principles: none
 Added sections: none
@@ -170,15 +195,22 @@ accessible mastery platform; the business model exists to sustain that mission, 
   for grades 1–5; parent/teacher-facing UI (dashboards, account/profile management, reports) MUST
   use a calm, professional visual language — see `docs/product/vision.md` ("Look & feel") for the
   full intent. Concrete design tokens remain a UI implementation detail, not fixed here.
-* **Exception to the mathematics-only constraint (illustrative only):** the parent-facing
-  advancement report MAY render a purely illustrative, read-only "whole-child skill map" spanning
-  every domain in `docs/product/PRIMARY-SKILLS-FRAMEWORK.md`, not only mathematics. This exception
-  is strictly limited to that visualization: domains other than mathematics MUST be shown as
-  explicit "not tracked yet" placeholders, backed by no real data, no mastery computation, no new
-  competency/subject data model, and no exercises. It MUST NOT be read as lifting the
-  mathematics-only constraint for any actual product functionality in another subject — only
-  mathematics gets real tracked data until the mathematics product is proven and another subject
-  is deliberately brought into scope.
+* **Exception to the mathematics-only constraint (illustrative/reference only):** the parent area
+  MAY render, read-only, content spanning every domain in `docs/product/PRIMARY-SKILLS-FRAMEWORK.md`,
+  not only mathematics, in two forms:
+  1. A purely illustrative "whole-child skill map" visualization (e.g. the radar/spider chart in
+     the advancement report), where domains other than mathematics are shown as explicit "not
+     tracked yet" placeholders with no underlying skill text.
+  2. A textual "what your child will learn" competency reference that displays the actual
+     grade-by-grade (P/G1–G5) skill text from `docs/product/PRIMARY-SKILLS-FRAMEWORK.md` for every
+     domain, sourced verbatim as static reference content.
+  This exception is strictly limited to read-only display: for any domain other than mathematics,
+  it MUST be backed by no real mastery data, no mastery computation, no new competency/subject data
+  model entries, and no exercises — form (2) may show the framework's own skill text and grade
+  tags, but that text is presented as reference/context, never as this child's tracked progress. It
+  MUST NOT be read as lifting the mathematics-only constraint for any actual product functionality
+  in another subject — only mathematics gets real tracked data until the mathematics product is
+  proven and another subject is deliberately brought into scope.
 
 ## Development Workflow
 
@@ -220,4 +252,4 @@ Amending this document requires updating the version and "Last Amended" date bel
 the change in a Sync Impact Report comment at the top of this file at amendment time (the report is
 scratch material for human review and may be removed once reviewed).
 
-**Version**: 1.5.0 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-09-15
+**Version**: 1.6.0 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-09-15
