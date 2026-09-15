@@ -1,5 +1,36 @@
 <!--
 Sync Impact Report
+Version change: 1.6.1 → 1.7.0
+Modified principles:
+  - III. Progressive, Non-Linear Difficulty — two wording changes, both prompted by spec 017
+    (baseline-mastery-tracking), which adds a real tracked "P" (pre-school baseline) tier below
+    Grade 1 for mathematics:
+    1. "Every competency MUST expose multiple difficulty tiers" is now scoped to competencies
+       positioned within the Grade 1-5 scale; a competency at a baseline tier below Grade 1 MAY
+       expose a single difficulty level instead, since it represents an age band's expected skill
+       set rather than a graduated ramp. The competency data model already permitted a single
+       declared difficulty level, so this corrects the principle's prose to match, not the model.
+    2. "The user-facing Grade 1–5 progression" is now described as a baseline tier below Grade 1
+       plus the Grade 1-5 scale, so the principle no longer describes a closed 1-5 range when a
+       real tracked tier exists below it.
+    Also added one sentence making explicit that a baseline tier is a recommended, non-blocking
+    starting point, not a hard prerequisite gate for Grade 1 — consistent with the principle's
+    existing non-linear-progression rule, not a new rule.
+Added sections: none
+Removed sections: none
+Updated sections:
+  - Product Constraints — the playful/game-like child-facing UI bullet now reads "the baseline
+    tier through grade 5" instead of "grades 1–5", for the same reason as the Principle III change
+    above.
+Templates requiring updates:
+  - .specify/templates/plan-template.md ⚠ pending manual review against these principles
+  - .specify/templates/spec-template.md ⚠ pending manual review against these principles
+  - .specify/templates/tasks-template.md ⚠ pending manual review against these principles
+Follow-up TODOs: none.
+-->
+
+<!--
+Sync Impact Report (previous amendment)
 Version change: 1.6.0 → 1.6.1
 Modified principles:
   - III. Progressive, Non-Linear Difficulty — wording-only correction: "user-facing Level 1–5
@@ -152,12 +183,19 @@ placeholder) MUST be explicitly labeled as provisional in its spec. Rationale: p
 vision, completing exercises is not the goal — verified, durable mastery is.
 
 ### III. Progressive, Non-Linear Difficulty
-Every competency MUST expose multiple difficulty tiers. The user-facing Grade 1–5 progression is
-an abstraction over the underlying competency/tier model, not a separate system to keep in sync
-by hand. The system MUST NOT assume a child progresses through competencies strictly linearly or
-one at a time; a child MAY work on multiple competencies in parallel. Rationale: children arrive
-with uneven skill profiles; forcing strict linear progression would misrepresent real mastery and
-frustrate advanced or uneven learners.
+A competency positioned within the Grade 1–5 scale MUST expose multiple difficulty tiers spanning
+that scale. A competency positioned at a baseline tier below Grade 1 (e.g. the pre-Grade-1 "P"
+tier) MAY expose a single difficulty level instead, since it represents an age band's expected
+skill set rather than a graduated 1-5 ramp. The user-facing progression — a baseline tier below
+Grade 1, followed by the Grade 1–5 scale — is an abstraction over the underlying competency/tier
+model, not a separate system to keep in sync by hand. The system MUST NOT assume a child
+progresses through tiers or competencies strictly linearly or one at a time; a child MAY work on
+multiple competencies, at any tier, in parallel — including attempting Grade 1+ content for a
+skill they are ahead on while still building baseline skills elsewhere. A baseline tier MUST be
+treated as a recommended, non-blocking starting point for a child's age band, never a hard
+prerequisite gate for Grade 1. Rationale: children arrive with uneven skill profiles; forcing
+strict linear progression would misrepresent real mastery and frustrate advanced or uneven
+learners.
 
 ### IV. Local-First Privacy
 Free-tier usage MUST work with both progress **storage** and the core practice loop's
@@ -217,7 +255,8 @@ accessible mastery platform; the business model exists to sustain that mission, 
   local-profile approach this enables; a premium, persistence-backed feature (e.g. cloud sync)
   remains a later addition, not a V1 requirement.
 * Child-facing UI (the practice loop) MUST use a playful, game-like visual language appropriate
-  for grades 1–5; parent/teacher-facing UI (dashboards, account/profile management, reports) MUST
+  for the baseline tier through grade 5; parent/teacher-facing UI (dashboards, account/profile
+  management, reports) MUST
   use a calm, professional visual language — see `docs/product/vision.md` ("Look & feel") for the
   full intent. Concrete design tokens remain a UI implementation detail, not fixed here.
 * **Exception to the mathematics-only constraint (illustrative/reference only):** the parent area
@@ -277,4 +316,4 @@ Amending this document requires updating the version and "Last Amended" date bel
 the change in a Sync Impact Report comment at the top of this file at amendment time (the report is
 scratch material for human review and may be removed once reviewed).
 
-**Version**: 1.6.1 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-09-15
+**Version**: 1.7.0 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-09-15
