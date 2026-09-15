@@ -318,12 +318,15 @@ history after the change.
   gate (ADR-0004)
 - [x] T051 Walk through quickstart.md's Scenarios 1–7 end-to-end (as committed tests, or manually
   where a scenario is UI-only) and confirm all pass
-- [ ] T052 [P] Update `specs/001-competency-model/spec.md`, `specs/002-mental-addition-exercise/
+- [X] T052 [P] Update `specs/001-competency-model/spec.md`, `specs/002-mental-addition-exercise/
   spec.md`, `specs/003-mastery-engine/spec.md`, `specs/004-exercise-plugin-engine/spec.md`,
   `specs/005-daily-practice/spec.md`, and `specs/014-mental-subtraction-multiplication-division-
   exercise/spec.md`'s prose/FR language from "tier"/"Tier" to "grade"/"Grade" and "target Level" to
   "target Grade", per this feature's spec.md FR-008/FR-009, so the spec corpus itself stays
-  consistent with the shipped implementation (paths relative to the `specs` repo)
+  consistent with the shipped implementation (paths relative to the `specs` repo) — re-checked
+  while auditing all features for pending work: none of these six files contain "tier" or "target
+  level" language any more (verified via case-insensitive grep), so this was already satisfied by
+  other edits; no content change needed here, just marking it done.
 
 ---
 
