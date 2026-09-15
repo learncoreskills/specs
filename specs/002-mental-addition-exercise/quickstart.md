@@ -23,13 +23,13 @@ npm run coverage --workspace packages/exercises/mental-addition   # must be >= 9
 
 ## Validation scenarios (map to spec.md Acceptance Scenarios)
 
-### Scenario 1 — a 10-question session at a fixed tier, immediate feedback (User Story 1, AS-1/AS-2/AS-3)
+### Scenario 1 — a 10-question session at a fixed grade, immediate feedback (User Story 1, AS-1/AS-2/AS-3)
 
 ```ts
 import { createSession, mentalAdditionPlugin, createMasterySignal } from "@learncoreskills/mental-addition";
 
 const session = createSession(1, 123);
-// Expect: session.tier === 1, session.questions.length === 10
+// Expect: session.grade === 1, session.questions.length === 10
 
 for (const question of session.questions) {
   const { correct } = mentalAdditionPlugin.validateAnswer(question, question.correctSum);
@@ -37,22 +37,22 @@ for (const question of session.questions) {
   // Expect: correct === true when answering with question.correctSum (AS-1);
   // validateAnswer(question, question.correctSum - 1).correct === false, and the correct answer
   // (question.correctSum) is available to reveal (AS-2).
-  // Expect: signal.questionId === question.id, signal.tier === 1 — available to the mastery
+  // Expect: signal.questionId === question.id, signal.grade === 1 — available to the mastery
   // engine as soon as each question is answered, not only at session end (AS-3).
 }
 ```
 
-### Scenario 2 — tier definitions match FR-001 (User Story 2, AS-1/AS-2)
+### Scenario 2 — grade definitions match FR-001 (User Story 2, AS-1/AS-2)
 
 ```ts
 import { generateAdditionQuestion } from "@learncoreskills/mental-addition";
 
-const tier2 = generateAdditionQuestion(2, 7);
-// Expect: tier2.operandA <= 9 && tier2.operandB <= 9 (both single-digit)
-//         tier2.operandA + tier2.operandB >= 10 (carrying required, e.g. 7+8)
+const grade2 = generateAdditionQuestion(2, 7);
+// Expect: grade2.operandA <= 9 && grade2.operandB <= 9 (both single-digit)
+//         grade2.operandA + grade2.operandB >= 10 (carrying required, e.g. 7+8)
 
-const tier5 = generateAdditionQuestion(5, 7);
-// Expect: tier5.operandA is three-digit (100-999); tier5.operandB is two- or three-digit
+const grade5 = generateAdditionQuestion(5, 7);
+// Expect: grade5.operandA is three-digit (100-999); grade5.operandB is two- or three-digit
 //         (10-999); the ones digits sum to >= 10 (carrying required, e.g. 486+257)
 ```
 
@@ -66,7 +66,7 @@ const firstThree = session.questions.slice(0, 3);
 // anywhere in this package.
 ```
 
-### Edge case — Tier 1 never produces a sum of exactly 10
+### Edge case — Grade 1 never produces a sum of exactly 10
 
 ```ts
 for (let seed = 0; seed < 1000; seed++) {

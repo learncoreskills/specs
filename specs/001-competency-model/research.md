@@ -22,16 +22,16 @@ cycle rejection to a pure, testable function rather than a data-structure constr
   over the whole loaded competency set (at build/test time) is simpler and sufficient, and matches
   the edge case's own framing ("detected and rejected at content-authoring time").
 
-## Decision: Tier count is a plain positive integer owned per-competency, not a shared constant
+## Decision: Grade count is a plain positive integer owned per-competency, not a shared constant
 
-**Rationale**: FR-006 requires the model not to assume every competency has the same tier count
-(the spec explicitly calls out 1-tier vs. 5-tier competencies as both valid). Storing `tierCount:
+**Rationale**: FR-006 requires the model not to assume every competency has the same grade count
+(the spec explicitly calls out 1-grade vs. 5-grade competencies as both valid). Storing `gradeCount:
 number` (validated `>= 1`) directly on each `Competency` — rather than a single global constant —
 satisfies this without any extra indirection.
 
 **Alternatives considered**:
-- *Global `MAX_TIERS = 5` constant, all competencies implicitly using 1..MAX_TIERS* — rejected:
-  breaks the moment a second competency needs a different tier count, and the spec explicitly
+- *Global `MAX_GRADES = 5` constant, all competencies implicitly using 1..MAX_GRADES* — rejected:
+  breaks the moment a second competency needs a different grade count, and the spec explicitly
   requires the model not assume a fixed count now, not just "when it comes up."
 
 ## Decision: Name/description are translation-key strings, resolved outside this package

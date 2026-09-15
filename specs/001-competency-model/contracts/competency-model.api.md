@@ -17,8 +17,8 @@ export interface Competency {
   nameKey: string;
   descriptionKey: string;
   subjectId: string;
-  level: 1 | 2 | 3 | 4 | 5;
-  tierCount: number;
+  targetGrade: 1 | 2 | 3 | 4 | 5;
+  gradeCount: number;
   prerequisiteIds: string[];
 }
 ```
@@ -28,7 +28,7 @@ export interface Competency {
 ```ts
 /**
  * Validates a loaded set of subjects and competencies against every rule in data-model.md
- * (uniqueness, dangling subjectId/prerequisiteIds references, tierCount/level bounds, cycles).
+ * (uniqueness, dangling subjectId/prerequisiteIds references, gradeCount/targetGrade bounds, cycles).
  * Pure function: same input set always yields the same result (Constitution Principle VI).
  */
 export function validateCompetencyModel(
@@ -46,8 +46,8 @@ export type ValidationError =
   | { kind: "duplicate-competency-id"; id: string }
   | { kind: "unknown-subject-reference"; competencyId: string; subjectId: string }
   | { kind: "unknown-prerequisite-reference"; competencyId: string; prerequisiteId: string }
-  | { kind: "invalid-tier-count"; competencyId: string; tierCount: number }
-  | { kind: "invalid-level"; competencyId: string; level: number }
+  | { kind: "invalid-grade-count"; competencyId: string; gradeCount: number }
+  | { kind: "invalid-target-grade"; competencyId: string; targetGrade: number }
   | { kind: "prerequisite-cycle"; competencyIds: string[] };
 
 /**

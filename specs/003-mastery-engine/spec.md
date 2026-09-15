@@ -25,12 +25,12 @@ calculation.
 
 **Acceptance Scenarios**:
 
-1. **Given** fewer than 5 recorded attempts at a tier, **When** mastery is computed, **Then** that
-   tier reports "not started" rather than a numeric percentage.
-2. **Given** 10 attempts at a tier with 9 correct, **When** mastery is computed, **Then** that
-   tier reports 90% and is flagged as "mastered" (per the ≥90% threshold).
-3. **Given** a competency with 5 tiers where only 2 have been attempted, **When** overall
-   competency mastery is computed, **Then** the 3 unattempted tiers count as 0%, not as excluded
+1. **Given** fewer than 5 recorded attempts at a grade, **When** mastery is computed, **Then** that
+   grade reports "not started" rather than a numeric percentage.
+2. **Given** 10 attempts at a grade with 9 correct, **When** mastery is computed, **Then** that
+   grade reports 90% and is flagged as "mastered" (per the ≥90% threshold).
+3. **Given** a competency with 5 grades where only 2 have been attempted, **When** overall
+   competency mastery is computed, **Then** the 3 unattempted grades count as 0%, not as excluded
    from the average.
 
 ---
@@ -55,9 +55,9 @@ confirming the lowest-mastery ones are correctly identifiable by sorting.
 
 ### Edge Cases
 
-- What happens when a child has zero recorded attempts for a competency at all? Every tier reports
+- What happens when a child has zero recorded attempts for a competency at all? Every grade reports
   "not started" and overall competency mastery is 0%, not undefined/null.
-- What happens when more than 10 attempts exist at a tier? Only the most recent 10 are used in the
+- What happens when more than 10 attempts exist at a grade? Only the most recent 10 are used in the
   v1 formula — older attempts do not keep influencing the number forever.
 - What happens if the mastery calculation is run twice on the same signal log? It MUST return the
   same result both times (determinism, per Constitution Principle VI).
@@ -73,20 +73,20 @@ confirming the lowest-mastery ones are correctly identifiable by sorting.
   consumed by `specs/005-daily-practice/spec.md`.
 - **FR-004**: Mastery calculation inputs MUST come from the append-only mastery-signal log defined
   in `specs/004-exercise-plugin-engine/spec.md`
-  (`{ competencyId, tier, correct, timeMs, timestamp, questionId }`), never from a mutable
+  (`{ competencyId, grade, correct, timeMs, timestamp, questionId }`), never from a mutable
   aggregate that can't be recomputed from history.
 - **FR-005**: Mastery calculation MUST be deterministic and covered by tests, per the
   Determinism & Testability principle.
 - **FR-006**: System MUST expose mastery data in a shape suitable for a radar/spider-chart
   visualization (one value per competency); the chart itself is a UI concern, not part of this
   spec.
-- **FR-007** *(v1 formula — explicit placeholder, see Assumptions)*: Per tier, mastery MUST be
-  computed as accuracy over the last `min(10, attempts)` answers at that tier, with fewer than 5
+- **FR-007** *(v1 formula — explicit placeholder, see Assumptions)*: Per grade, mastery MUST be
+  computed as accuracy over the last `min(10, attempts)` answers at that grade, with fewer than 5
   attempts reporting "not started" rather than a percentage.
-- **FR-008** *(v1 formula)*: Per competency, mastery MUST be the average of its per-tier
-  percentages from FR-007, treating an unattempted tier as 0% — so reaching 100% requires
-  mastering every tier, not just the easiest one.
-- **FR-009** *(v1 formula)*: A tier MUST be considered "mastered" at ≥90% accuracy over its last
+- **FR-008** *(v1 formula)*: Per competency, mastery MUST be the average of its per-grade
+  percentages from FR-007, treating an unattempted grade as 0% — so reaching 100% requires
+  mastering every grade, not just the easiest one.
+- **FR-009** *(v1 formula)*: A grade MUST be considered "mastered" at ≥90% accuracy over its last
   10 attempts.
 - **FR-010** *(v1 formula)*: The v1 formula MUST NOT apply any decay/forgetting to a stored
   percentage over time — it only changes in response to new attempts.
@@ -95,8 +95,8 @@ confirming the lowest-mastery ones are correctly identifiable by sorting.
 
 - **MasterySignal**: as defined in `specs/004-exercise-plugin-engine/spec.md` — the only input to
   this engine.
-- **TierMastery**: competencyId, tier, percentage or "not started", attempt count considered.
-- **CompetencyMastery**: competencyId, overall percentage (average of its TierMastery values).
+- **GradeMastery**: competencyId, grade, percentage or "not started", attempt count considered.
+- **CompetencyMastery**: competencyId, overall percentage (average of its GradeMastery values).
 
 ## Success Criteria *(mandatory)*
 
@@ -106,7 +106,7 @@ confirming the lowest-mastery ones are correctly identifiable by sorting.
   every run (100% reproducibility in tests).
 - **SC-002**: A child's weakest competencies can be correctly ranked and retrieved for the daily
   practice feature.
-- **SC-003**: Mastery for a competency reaches 100% only when every one of its tiers independently
+- **SC-003**: Mastery for a competency reaches 100% only when every one of its grades independently
   meets the ≥90%-over-last-10 threshold.
 
 ## Assumptions

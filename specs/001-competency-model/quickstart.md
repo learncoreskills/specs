@@ -22,7 +22,7 @@ npm run coverage --workspace packages/core/competency-model   # must be >= 95% l
 
 ## Validation scenarios (map to spec.md Acceptance Scenarios)
 
-### Scenario 1 — stable competency+tier addressing (User Story 1, AS-1)
+### Scenario 1 — stable competency+grade addressing (User Story 1, AS-1)
 
 ```ts
 import { validateCompetencyModel, findCompetency } from "@learncoreskills/competency-model";
@@ -33,15 +33,15 @@ const competencies = [{
   nameKey: "competency.math.addition.mental.name",
   descriptionKey: "competency.math.addition.mental.description",
   subjectId: "mathematics",
-  level: 1,
-  tierCount: 5,
+  targetGrade: 1,
+  gradeCount: 5,
   prerequisiteIds: [],
 }];
 
 const result = validateCompetencyModel(subjects, competencies);
 // Expect: result.valid === true, result.errors.length === 0
-// A mastery signal recorded against { competencyId: "math.addition.mental", tier: 3 } (spec 003's
-// concern, not this package's) unambiguously identifies this exact competency+tier pair.
+// A mastery signal recorded against { competencyId: "math.addition.mental", grade: 3 } (spec 003's
+// concern, not this package's) unambiguously identifies this exact competency+grade pair.
 ```
 
 ### Scenario 2 — prerequisites are a hint, never a block (User Story 1, AS-2)
@@ -52,7 +52,7 @@ const withPrereq = [
   {
     id: "math.addition.mental.advanced",
     nameKey: "...", descriptionKey: "...",
-    subjectId: "mathematics", level: 2, tierCount: 3,
+    subjectId: "mathematics", targetGrade: 2, gradeCount: 3,
     prerequisiteIds: ["math.addition.mental"],
   },
 ];
@@ -74,7 +74,7 @@ const competenciesWithScience = [
     id: "science.states-of-matter",
     nameKey: "competency.science.states-of-matter.name",
     descriptionKey: "competency.science.states-of-matter.description",
-    subjectId: "science", level: 1, tierCount: 3, prerequisiteIds: [],
+    subjectId: "science", targetGrade: 1, gradeCount: 3, prerequisiteIds: [],
   },
 ];
 // Expect: validateCompetencyModel(subjectsWithScience, competenciesWithScience).valid === true,
@@ -93,10 +93,10 @@ const circular = [
 // "prerequisite-cycle" error naming ["a", "b"].
 ```
 
-### Edge case — a 1-tier competency is valid, zero prerequisites needs no placeholder
+### Edge case — a 1-grade competency is valid, zero prerequisites needs no placeholder
 
 ```ts
-const minimal = { id: "x", ...common, tierCount: 1, prerequisiteIds: [] };
+const minimal = { id: "x", ...common, gradeCount: 1, prerequisiteIds: [] };
 // Expect: validateCompetencyModel(subjects, [minimal]).valid === true.
 ```
 

@@ -7,9 +7,9 @@ from `src/index.ts`, consumed by `apps/web` (mastery display) and eventually
 ## Types
 
 ```ts
-export interface TierMastery {
+export interface GradeMastery {
   competencyId: string;
-  tier: number;
+  grade: number;
   percentage: number | "not-started";
   attemptsConsidered: number;
   mastered: boolean;
@@ -18,7 +18,7 @@ export interface TierMastery {
 export interface CompetencyMastery {
   competencyId: string;
   percentage: number;
-  tiers: TierMastery[];
+  grades: GradeMastery[];
 }
 ```
 
@@ -26,19 +26,19 @@ export interface CompetencyMastery {
 
 ```ts
 /**
- * Computes mastery for one competency+tier from the given signal log. Pure: same signals array
+ * Computes mastery for one competency+grade from the given signal log. Pure: same signals array
  * (any order) always yields the same result (FR-005, SC-001). Considers only the most recent
- * min(10, total) signals matching { competencyId, tier }, by timestamp.
+ * min(10, total) signals matching { competencyId, grade }, by timestamp.
  */
-export function computeTierMastery(
+export function computeGradeMastery(
   signals: MasterySignal[],
   competencyId: string,
-  tier: number
-): TierMastery;
+  grade: number
+): GradeMastery;
 
 /**
- * Computes overall mastery for a competency: the average of computeTierMastery's percentage
- * across every tier 1..competency.tierCount, treating a "not-started" tier as 0 (FR-008). Pure.
+ * Computes overall mastery for a competency: the average of computeGradeMastery's percentage
+ * across every grade 1..competency.gradeCount, treating a "not-started" grade as 0 (FR-008). Pure.
  */
 export function computeCompetencyMastery(
   signals: MasterySignal[],

@@ -8,9 +8,9 @@
 
 ## Summary
 
-The v1 (explicitly provisional, per Constitution Principle II) mastery formula: per-tier accuracy
+The v1 (explicitly provisional, per Constitution Principle II) mastery formula: per-grade accuracy
 over the last `min(10, attempts)` answers (≥5 attempts required to report a percentage at all,
-≥90% to count as "mastered"), averaged across every tier a competency defines — unattempted tiers
+≥90% to count as "mastered"), averaged across every grade a competency defines — unattempted grades
 count as 0%, never excluded — to produce a per-competency mastery percentage, plus a ranking
 function to surface a child's weakest competencies. Pure, stateless TypeScript package
 (`packages/core/mastery-engine`) per ADR-0006: takes the append-only `MasterySignal[]` log and a
@@ -22,7 +22,7 @@ function to surface a child's weakest competencies. Pure, stateless TypeScript p
 
 **Primary Dependencies**: `@learncoreskills/plugin-engine` (spec 004, for the `MasterySignal` type
 — the only input this engine reads) and `@learncoreskills/competency-model` (spec 001, for the
-`Competency` type — specifically `id`/`tierCount`, to know how many tiers to average over per
+`Competency` type — specifically `id`/`gradeCount`, to know how many grades to average over per
 FR-008). Vitest for tests (ADR-0001/0004).
 
 **Storage**: N/A — pure functions over a caller-supplied signal array; no storage read/write. Per
@@ -49,7 +49,7 @@ log" design); v1 formula MUST be clearly provisional per Constitution Principle 
 this plan/spec's language, not by an in-code "TODO", so replacing it later is a pure
 implementation swap behind the same function signatures.
 
-**Scale/Scope**: V1 has exactly one competency (`math.addition.mental`, 5 tiers) to compute
+**Scale/Scope**: V1 has exactly one competency (`math.addition.mental`, 5 grades) to compute
 mastery for, but the formula itself is generic over any `Competency`/signal log (SC-001-003 make no
 single-competency assumption).
 
@@ -60,7 +60,7 @@ single-competency assumption).
 | Principle | Check | Status |
 |---|---|---|
 | II. Mastery Over Completion | Requires ≥5 attempts before reporting any percentage at all (never from a lucky streak); "mastered" requires ≥90% over up to the last 10 attempts, not a single pass; explicitly labeled provisional per FR-007's own placeholder framing | PASS |
-| III. Progressive, Non-Linear Difficulty | Averages across every tier a competency defines (FR-008) rather than only the easiest attempted one — no linear gating assumed | PASS |
+| III. Progressive, Non-Linear Difficulty | Averages across every grade a competency defines (FR-008) rather than only the easiest attempted one — no linear gating assumed | PASS |
 | V. Plugin Architecture for Exercises | No dependency on any specific plugin — reads only the shared `MasterySignal` shape from `004`, works identically regardless of which plugin produced a signal | PASS |
 | VI. Determinism & Testability | Every function pure, no I/O, no mutable state; same input always yields the same output, heavily unit-tested | PASS |
 | VII. Multilingual, Multi-Subject by Design | Operates on `competencyId`/`Competency` generically — no hardcoded assumption of `math.addition.mental` anywhere in the implementation | PASS |
@@ -94,13 +94,13 @@ packages/
     mastery-engine/                 # This feature
       package.json                  # depends on plugin-engine + competency-model (npm workspace, "*")
       src/
-        types.ts                    # TierMastery, CompetencyMastery
-        tier-mastery.ts              # computeTierMastery(signals, competencyId, tier)
+        types.ts                    # GradeMastery, CompetencyMastery
+        grade-mastery.ts              # computeGradeMastery(signals, competencyId, grade)
         competency-mastery.ts        # computeCompetencyMastery(signals, competency)
         rank.ts                       # rankWeakestCompetencies(masteries)
         index.ts                       # public package entry point (barrel export)
       tests/
-        tier-mastery.test.ts
+        grade-mastery.test.ts
         competency-mastery.test.ts
         rank.test.ts
 ```

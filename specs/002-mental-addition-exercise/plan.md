@@ -10,9 +10,9 @@
 
 The first real exercise plugin, proving the plugin architecture (004) end-to-end. Implements
 `Plugin<AdditionQuestion, number>` from `@learncoreskills/plugin-engine`: deterministic addition
-question generation across the 5 tiers defined in FR-001 (digit count / carrying rules), single-
+question generation across the 5 grades defined in FR-001 (digit count / carrying rules), single-
 attempt answer validation, and a `MasterySignal` per answered question. Also exposes a
-`createSession(tier, seed)` helper producing the fixed 10-question set FR-003 requires. Pure
+`createSession(grade, seed)` helper producing the fixed 10-question set FR-003 requires. Pure
 TypeScript package (`packages/exercises/mental-addition`) per ADR-0006 — no UI (explicitly out of
 scope; `apps/web` wires this to a screen in a later feature).
 
@@ -22,7 +22,7 @@ scope; `apps/web` wires this to a screen in a later feature).
 
 **Primary Dependencies**: `@learncoreskills/plugin-engine` (workspace package, spec 004) — for the
 `Plugin`/`Question`/`MasterySignal` types this plugin implements. No dependency on
-`@learncoreskills/competency-model` is needed: this plugin's tier count (5) and rules are fixed by
+`@learncoreskills/competency-model` is needed: this plugin's grade count (5) and rules are fixed by
 FR-001 in its own spec table, not looked up dynamically from curriculum content that doesn't exist
 as loadable data yet (see research.md #1). Vitest for tests (ADR-0001/0004).
 
@@ -43,13 +43,13 @@ DOM/React dependency.
 perf-sensitive path.
 
 **Constraints**: zero network calls; `generateQuestion`/`validateAnswer` MUST be deterministic
-(same seed/tier → same question; same question/answer → same result) per Constitution Principle
-VI; Tier 1 generation MUST construct sums ≤ 9 directly (never filter post hoc) so the "sum of
+(same seed/grade → same question; same question/answer → same result) per Constitution Principle
+VI; Grade 1 generation MUST construct sums ≤ 9 directly (never filter post hoc) so the "sum of
 exactly 10" boundary case cannot occur (spec edge case); no visible timer to the child (FR-007) —
 this package only captures `timeMs` as a plain number input to `createMasterySignal`, it does not
 measure wall-clock time itself (that's the caller's job, since this package has no UI).
 
-**Scale/Scope**: Exactly one plugin, one competency (`math.addition.mental`), 5 fixed tiers,
+**Scale/Scope**: Exactly one plugin, one competency (`math.addition.mental`), 5 fixed grades,
 10-question sessions — no other operation (subtraction, multiplication, ...) in scope (spec Out of
 Scope).
 
@@ -60,7 +60,7 @@ Scope).
 | Principle | Check | Status |
 |---|---|---|
 | I. Exercise-First, Not Lesson-First | This is a pure practice loop (question → answer → feedback) with no lesson/explanation gate | PASS |
-| III. Progressive, Non-Linear Difficulty | 5 tiers per FR-001, addressed by the same `tier: 1..5` scale `math.addition.mental` (spec 001) already defines; tier is a session input, not internal state this package owns | PASS |
+| III. Progressive, Non-Linear Difficulty | 5 grades per FR-001, addressed by the same `grade: 1..5` scale `math.addition.mental` (spec 001) already defines; grade is a session input, not internal state this package owns | PASS |
 | V. Plugin Architecture for Exercises | Implements `Plugin` from `004-exercise-plugin-engine` without redefining it (FR-010); zero changes needed to `plugin-engine` or `competency-model` to add this plugin | PASS |
 | VI. Determinism & Testability | `generateQuestion`/`validateAnswer` pure and deterministic per seed/inputs; heavily unit-tested per ADR-0004's 95% gate | PASS |
 | VII. Multilingual, Multi-Subject by Design | No hardcoded display strings — this package produces only numeric data (`operandA`, `operandB`, `correctSum`); any UI copy is `apps/web`'s i18n concern | PASS |
@@ -96,7 +96,7 @@ packages/
       src/
         rng.ts                      # local seeded PRNG (mulberry32) — determinism, not shared across plugins (004 research #3)
         types.ts                    # AdditionQuestion, AdditionSession
-        generate.ts                  # generateAdditionQuestion(tier, seed) — per-tier operand construction (FR-001)
+        generate.ts                  # generateAdditionQuestion(grade, seed) — per-grade operand construction (FR-001)
         plugin.ts                    # mentalAdditionPlugin: Plugin<AdditionQuestion, number>, createSession, createMasterySignal
         index.ts                      # public package entry point (barrel export)
       tests/
@@ -115,7 +115,7 @@ process/network boundary.
 
 *Re-evaluated after Phase 1 (`data-model.md`, `contracts/`, `quickstart.md`).*
 
-The finalized design (deterministic seeded generation constructing tier constraints directly
+The finalized design (deterministic seeded generation constructing grade constraints directly
 rather than rejection-sampling/filtering, a pure `validateAnswer`, and a `createMasterySignal`
 helper producing exactly the FR-008 shape) matches every gate from the pre-design check above with
 no new deviations introduced during design. Still PASS across the board; no complexity to justify.

@@ -10,14 +10,14 @@ by its own test suite.
 import type { Question, MasterySignal } from "@learncoreskills/plugin-engine";
 
 export interface MultiplicationQuestion extends Question {
-  tier: 1 | 2 | 3 | 4 | 5;
+  grade: 1 | 2 | 3 | 4 | 5;
   factorA: number;
   factorB: number;
   correctProduct: number;
 }
 
 export interface MultiplicationSession {
-  tier: 1 | 2 | 3 | 4 | 5;
+  grade: 1 | 2 | 3 | 4 | 5;
   questions: MultiplicationQuestion[]; // always length 10
 }
 ```
@@ -26,21 +26,21 @@ export interface MultiplicationSession {
 
 ```ts
 /**
- * Deterministic: same (tier, seed) always returns a deep-equal MultiplicationQuestion. Constructs
- * factors per FR-001's tier table directly (never generates-then-filters) — see data-model.md
- * "Tier Rules". Throws if tier is not an integer in 1..5.
+ * Deterministic: same (grade, seed) always returns a deep-equal MultiplicationQuestion. Constructs
+ * factors per FR-001's grade table directly (never generates-then-filters) — see data-model.md
+ * "Grade Rules". Throws if grade is not an integer in 1..5.
  */
-export function generateMultiplicationQuestion(tier: 1 | 2 | 3 | 4 | 5, seed: number): MultiplicationQuestion;
+export function generateMultiplicationQuestion(grade: 1 | 2 | 3 | 4 | 5, seed: number): MultiplicationQuestion;
 
 /**
- * Deterministic: same (tier, seed) always returns a deep-equal MultiplicationSession with exactly
- * 10 questions, all at the given tier. Throws if tier is not an integer in 1..5.
+ * Deterministic: same (grade, seed) always returns a deep-equal MultiplicationSession with exactly
+ * 10 questions, all at the given grade. Throws if grade is not an integer in 1..5.
  */
-export function createSession(tier: 1 | 2 | 3 | 4 | 5, seed: number): MultiplicationSession;
+export function createSession(grade: 1 | 2 | 3 | 4 | 5, seed: number): MultiplicationSession;
 
 /**
  * Pure. Produces exactly the shared MasterySignal shape from 004-exercise-plugin-engine, sourcing
- * competencyId ("math.multiplication.mental") /tier/questionId from the given question.
+ * competencyId ("math.multiplication.mental") /grade/questionId from the given question.
  */
 export function createMasterySignal(
   question: MultiplicationQuestion,
@@ -67,5 +67,5 @@ export const mentalMultiplicationPlugin: Plugin<MultiplicationQuestion, number>;
   without redefining it** (FR-011) — `apps/web` (or a test) can pass it directly to
   `createRegistry`/`validatePluginRegistry` from `@learncoreskills/plugin-engine`.
 - **No dependency on `mental-division`, `mental-subtraction`, or `mental-addition`.** This package
-  and `mental-division` share a fact-family shape by convention (same tier ranges) but neither
+  and `mental-division` share a fact-family shape by convention (same grade ranges) but neither
   imports the other, and neither has any relationship to the subtraction/addition packages.

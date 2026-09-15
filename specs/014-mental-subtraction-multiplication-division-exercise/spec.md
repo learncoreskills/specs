@@ -24,18 +24,18 @@ feature as a third exercise plugin rather than a separate spec.
 
 ### Session 2026-09-15
 
-- Q: For Tier 5, what's the upper bound on the single-digit factor/divisor, given the original
+- Q: For Grade 5, what's the upper bound on the single-digit factor/divisor, given the original
   range (11–20 × single-digit) could produce three-digit products like 20×9=180, contradicting the
-  edge case claiming tier 5 cannot overflow into three-digit values? → A: Allow tier 5
+  edge case claiming grade 5 cannot overflow into three-digit values? → A: Allow grade 5
   products/dividends up to three digits (max 20×9=180); the "no three-digit overflow" edge case was
   incorrect and is removed/corrected.
 - Q: Should the trivial ×0 and ×1 facts (and their zero/identity division counterparts, e.g. 0÷5,
-  5÷1) be generated within tiers 1–4, or excluded from those times-table tiers? → A: Include 0 and
-  1 — every tier's factor/divisor pool includes 0 and 1 as normal, valid facts a child must also
+  5÷1) be generated within grades 1–4, or excluded from those times-table grades? → A: Include 0 and
+  1 — every grade's factor/divisor pool includes 0 and 1 as normal, valid facts a child must also
   recall; no special-casing is needed in the generator.
 
-Subtraction's tier definitions were not a new design decision requiring clarification: they reuse
-`002-mental-addition-exercise`'s already-shipped, already-tested Tier 1–5 operand ranges unchanged
+Subtraction's grade definitions were not a new design decision requiring clarification: they reuse
+`002-mental-addition-exercise`'s already-shipped, already-tested Grade 1–5 operand ranges unchanged
 (see FR-001a), so no new ambiguity was introduced by folding subtraction into this feature.
 
 ## User Scenarios & Testing *(mandatory)*
@@ -46,20 +46,20 @@ As a child, I want to answer a short set of subtraction questions at a difficult
 I'm working on, and know right away whether I got each one right, so I can practice and improve.
 
 **Why this priority**: Subtraction is the next operation in the curriculum sequence immediately
-after addition (its direct inverse), and reuses addition's already-proven, already-shipped tier
+after addition (its direct inverse), and reuses addition's already-proven, already-shipped grade
 definitions unchanged — the lowest-risk, highest-value story to deliver first among the three
 operations in this feature.
 
 **Independent Test**: Can be fully tested by running a 10-question subtraction session at a fixed
-tier and observing correct/incorrect feedback after each answer, with no dependency on the
+grade and observing correct/incorrect feedback after each answer, with no dependency on the
 multiplication or division exercises.
 
 **Acceptance Scenarios**:
 
-1. **Given** a subtraction session at Tier 1 (single-digit minuend, no borrowing), **When** the
+1. **Given** a subtraction session at Grade 1 (single-digit minuend, no borrowing), **When** the
    child answers a question correctly, **Then** the system shows immediate positive feedback and
    advances to the next question.
-2. **Given** a subtraction session at any tier, **When** the child answers incorrectly, **Then**
+2. **Given** a subtraction session at any grade, **When** the child answers incorrectly, **Then**
    the system reveals the correct answer and advances — the child does not get a second attempt at
    the same question.
 3. **Given** a completed 10-question subtraction session, **When** the last question is answered,
@@ -79,15 +79,15 @@ following the same proven core loop
 (Exercise → Answer → Feedback → Mastery → Next Exercise).
 
 **Independent Test**: Can be fully tested by running a 10-question multiplication session at a
-fixed tier and observing correct/incorrect feedback after each answer, with no dependency on the
+fixed grade and observing correct/incorrect feedback after each answer, with no dependency on the
 subtraction or division exercises.
 
 **Acceptance Scenarios**:
 
-1. **Given** a multiplication session at Tier 1 (factors 0–2), **When** the child answers a
+1. **Given** a multiplication session at Grade 1 (factors 0–2), **When** the child answers a
    question correctly, **Then** the system shows immediate positive feedback and advances to the
    next question.
-2. **Given** a multiplication session at any tier, **When** the child answers incorrectly, **Then**
+2. **Given** a multiplication session at any grade, **When** the child answers incorrectly, **Then**
    the system reveals the correct answer and advances — the child does not get a second attempt at
    the same question.
 3. **Given** a completed 10-question multiplication session, **When** the last question is
@@ -105,16 +105,16 @@ can practice and improve.
 families, but is a distinct competency a child practices and masters separately. It follows
 multiplication rather than shipping before it.
 
-**Independent Test**: Can be fully tested by running a 10-question division session at a fixed tier
+**Independent Test**: Can be fully tested by running a 10-question division session at a fixed grade
 and observing correct/incorrect feedback after each answer, independent of whether a subtraction or
 multiplication session has been run in the same sitting.
 
 **Acceptance Scenarios**:
 
-1. **Given** a division session at Tier 1 (divisors 0–2, no remainders), **When** the child answers
+1. **Given** a division session at Grade 1 (divisors 0–2, no remainders), **When** the child answers
    a question correctly, **Then** the system shows immediate positive feedback and advances to the
    next question.
-2. **Given** a division session at any tier, **When** the child answers incorrectly, **Then** the
+2. **Given** a division session at any grade, **When** the child answers incorrectly, **Then** the
    system reveals the correct answer and advances — the child does not get a second attempt at the
    same question.
 3. **Given** a completed 10-question division session, **When** the last question is answered,
@@ -122,28 +122,28 @@ multiplication session has been run in the same sitting.
 
 ---
 
-### User Story 4 - Progress through multiplication and division difficulty tiers together (Priority: P4)
+### User Story 4 - Progress through multiplication and division difficulty grades together (Priority: P4)
 
-As a child, I want to be given multiplication and division questions at a tier that matches my
+As a child, I want to be given multiplication and division questions at a grade that matches my
 current level for each operation, so neither exercise is too easy or too hard, and so a division
 question always "feels like" the times table I've been practicing.
 
 **Why this priority**: Progressive difficulty (Constitution Principle III) is core to the product,
-but is secondary to first proving each single-tier loop works (User Stories 1–3). Subtraction's
-tier-correctness is not part of this story — it reuses addition's already-proven Tier 1–5
+but is secondary to first proving each single-grade loop works (User Stories 1–3). Subtraction's
+grade-correctness is not part of this story — it reuses addition's already-proven Grade 1–5
 construction unchanged (verified as part of User Story 1 itself), so there is nothing new to
 cross-check there. Multiplication and division, by contrast, are two brand-new packages whose
-fact-family agreement per tier only becomes checkable once both exist.
+fact-family agreement per grade only becomes checkable once both exist.
 
-**Independent Test**: Can be tested by requesting question generation at each of the 5 tiers for
-both multiplication and division and confirming generated questions match that tier's fact-family
+**Independent Test**: Can be tested by requesting question generation at each of the 5 grades for
+both multiplication and division and confirming generated questions match that grade's fact-family
 definition.
 
 **Acceptance Scenarios**:
 
-1. **Given** multiplication Tier 3 is requested, **When** a question is generated, **Then** both
+1. **Given** multiplication Grade 3 is requested, **When** a question is generated, **Then** both
    factors are drawn from the 0–10 times-table range (e.g. 6×8).
-2. **Given** division Tier 3 is requested, **When** a question is generated, **Then** it is an
+2. **Given** division Grade 3 is requested, **When** a question is generated, **Then** it is an
    exact-division fact drawn from the 0–10 times-table family (e.g. 48÷6), with no remainder.
 
 ---
@@ -163,17 +163,17 @@ definition.
 - Can a division question ever have a divisor of 0? No — division questions are generated from
   exact multiplication fact families (dividend = divisor × quotient), and 0 MUST NEVER be generated
   as a divisor, by construction, not by runtime filtering. This holds even though 0 and 1 are
-  otherwise valid factors/quotients (e.g. 0÷5=0 and 5÷1=5 are both valid tier questions) — the
+  otherwise valid factors/quotients (e.g. 0÷5=0 and 5÷1=5 are both valid grade questions) — the
   restriction is on 0 as the divisor specifically, not on 0 or 1 appearing anywhere in a question.
 - Can a division question have a non-integer or remainder result? No — v1 division questions are
   restricted to exact fact-family division; remainders are out of scope (see Out of Scope).
-- What happens at the tier 5 boundary (two-digit × single-digit multiplication, and its inverse)?
-  Unlike tiers 1–4, tier 5 results MAY be up to three digits (e.g. 18×9=162) — this is expected
-  mental-math ceiling content at tier 5, not an error, and generation MUST stay within the range
+- What happens at the grade 5 boundary (two-digit × single-digit multiplication, and its inverse)?
+  Unlike grades 1–4, grade 5 results MAY be up to three digits (e.g. 18×9=162) — this is expected
+  mental-math ceiling content at grade 5, not an error, and generation MUST stay within the range
   defined in FR-001 (two-digit factor 11–20 × single-digit factor 0–9, max 180).
-- What happens at subtraction's tier boundaries (borrowing forced/not forced, per addition's
-  existing Tier 1–5 rules)? Identical behavior to `002-mental-addition-exercise`'s own edge cases
-  (e.g. Tier 1 never needs borrowing, by construction) — this feature does not change that
+- What happens at subtraction's grade boundaries (borrowing forced/not forced, per addition's
+  existing Grade 1–5 rules)? Identical behavior to `002-mental-addition-exercise`'s own edge cases
+  (e.g. Grade 1 never needs borrowing, by construction) — this feature does not change that
   construction, only relabels its output as a subtraction fact (see FR-001a).
 
 ## Requirements *(mandatory)*
@@ -181,11 +181,11 @@ definition.
 ### Functional Requirements
 
 - **FR-001a**: System MUST train the `math.subtraction.mental` competency using the same 5
-  difficulty tiers `002-mental-addition-exercise` FR-001 already defines for
+  difficulty grades `002-mental-addition-exercise` FR-001 already defines for
   `math.addition.mental`, unchanged, reinterpreted as subtraction facts (minuend = subtrahend +
   difference, i.e. the inverse of that spec's `operandA + operandB = correctSum`):
 
-  | Tier | Definition (mirrors addition's, unchanged) | Example (inverse of addition's) |
+  | Grade | Definition (mirrors addition's, unchanged) | Example (inverse of addition's) |
   |---|---|---|
   | 1 | single-digit − single-digit, no borrowing | 5−3=2 (inverse of 2+3=5) |
   | 2 | single-digit − single-digit, with borrowing | 15−8=7 (inverse of 7+8=15) |
@@ -194,27 +194,27 @@ definition.
   | 5 | three-/four-digit − two/three-digit, with borrowing | 743−257=486 (inverse of 486+257=743) |
 
 - **FR-001b**: System MUST train two further competencies — `math.multiplication.mental` and
-  `math.division.mental` — each via its own 5-tier difficulty scale. Division tiers MUST mirror the
-  fact family of the same-numbered multiplication tier and MUST be restricted to exact division
+  `math.division.mental` — each via its own 5-grade difficulty scale. Division grades MUST mirror the
+  fact family of the same-numbered multiplication grade and MUST be restricted to exact division
   (no remainders):
 
-  | Tier | Multiplication definition | Example | Division definition (same fact family) | Example |
+  | Grade | Multiplication definition | Example | Division definition (same fact family) | Example |
   |---|---|---|---|---|
   | 1 | factors 0–2 | 2×3 | dividend/divisor pairs from factors 0–2 | 6÷2 |
   | 2 | factors 0–5 | 4×5 | dividend/divisor pairs from factors 0–5 | 20÷5 |
   | 3 | factors 0–10 (core times tables) | 6×8 | dividend/divisor pairs from factors 0–10 | 48÷6 |
   | 4 | factors 0–12 (extended times tables) | 9×11 | dividend/divisor pairs from factors 0–12 | 99÷9 |
-  | 5 | two-digit (11–20) × single-digit (0–9); result MAY be up to three digits (max 20×9=180) | 14×3, 18×9=162 | dividend/divisor pairs from the same tier 5 fact family (dividend up to three digits) | 42÷3, 162÷9 |
+  | 5 | two-digit (11–20) × single-digit (0–9); result MAY be up to three digits (max 20×9=180) | 14×3, 18×9=162 | dividend/divisor pairs from the same grade 5 fact family (dividend up to three digits) | 42÷3, 162÷9 |
 
 - **FR-002**: System MUST generate subtraction, multiplication, and division questions appropriate
-  to a given tier, per the definitions in FR-001a/FR-001b, for each operation respectively.
-- **FR-003**: System MUST generate division questions appropriate to a given tier, per the
+  to a given grade, per the definitions in FR-001a/FR-001b, for each operation respectively.
+- **FR-003**: System MUST generate division questions appropriate to a given grade, per the
   definitions in FR-001b, drawing only from fact pairs where `dividend = divisor × quotient` so the
   result is always an exact integer with no remainder, and MUST NEVER generate a divisor of 0.
   System MUST generate subtraction questions drawing only from fact pairs where
   `minuend = subtrahend + difference`, so the difference is always a non-negative integer.
 - **FR-004**: A session for any one of the three operations MUST consist of a fixed set of 10
-  questions, all generated at one tier (the tier currently recommended for that child for that
+  questions, all generated at one grade (the grade currently recommended for that child for that
   operation's competency). Sessions for the three competencies are independent — a single session
   MUST NOT mix questions from more than one operation.
 - **FR-005**: System MUST accept a numeric answer per question, for all three operations.
@@ -227,7 +227,7 @@ definition.
   (`specs/002-mental-addition-exercise/spec.md` FR-007).
 - **FR-009**: System MUST emit one mastery signal per answered question, per the shared contract in
   `specs/004-exercise-plugin-engine/spec.md`:
-  `{ competencyId, tier, correct, timeMs, timestamp, questionId }`, where `competencyId` is
+  `{ competencyId, grade, correct, timeMs, timestamp, questionId }`, where `competencyId` is
   `math.subtraction.mental`, `math.multiplication.mental`, or `math.division.mental` depending on
   which session produced it.
 - **FR-010**: Speed data captured in FR-008 MUST NOT affect the v1 mastery formula (see
@@ -244,33 +244,33 @@ definition.
 
 ### Key Entities
 
-- **SubtractionQuestion**: tier (1–5), minuend, subtrahend, correctDifference, questionId.
-  Constructed so `minuend = subtrahend + correctDifference` for the tier's fact family (mirrors
+- **SubtractionQuestion**: grade (1–5), minuend, subtrahend, correctDifference, questionId.
+  Constructed so `minuend = subtrahend + correctDifference` for the grade's fact family (mirrors
   `002-mental-addition-exercise`'s `AdditionQuestion` construction, inverted).
-- **SubtractionSession**: 10 `SubtractionQuestion` instances at one tier, plus the per-question
+- **SubtractionSession**: 10 `SubtractionQuestion` instances at one grade, plus the per-question
   mastery signals emitted as each is answered.
-- **MultiplicationQuestion**: tier (1–5), factorA, factorB, correctProduct, questionId.
-- **MultiplicationSession**: 10 `MultiplicationQuestion` instances at one tier, plus the
+- **MultiplicationQuestion**: grade (1–5), factorA, factorB, correctProduct, questionId.
+- **MultiplicationSession**: 10 `MultiplicationQuestion` instances at one grade, plus the
   per-question mastery signals emitted as each is answered.
-- **DivisionQuestion**: tier (1–5), dividend, divisor, correctQuotient, questionId. Constructed so
-  `dividend = divisor × correctQuotient` for the tier's fact family, with `divisor` never 0.
-- **DivisionSession**: 10 `DivisionQuestion` instances at one tier, plus the per-question mastery
+- **DivisionQuestion**: grade (1–5), dividend, divisor, correctQuotient, questionId. Constructed so
+  `dividend = divisor × correctQuotient` for the grade's fact family, with `divisor` never 0.
+- **DivisionSession**: 10 `DivisionQuestion` instances at one grade, plus the per-question mastery
   signals emitted as each is answered.
 
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
 
-- **SC-001**: A child can complete a 10-question session of mental subtraction at a given tier and
+- **SC-001**: A child can complete a 10-question session of mental subtraction at a given grade and
   see immediate per-question feedback for all 10 questions.
-- **SC-002**: A child can complete a 10-question session of mental multiplication at a given tier
+- **SC-002**: A child can complete a 10-question session of mental multiplication at a given grade
   and see immediate per-question feedback for all 10 questions.
-- **SC-003**: A child can complete a 10-question session of mental division at a given tier and see
+- **SC-003**: A child can complete a 10-question session of mental division at a given grade and see
   immediate per-question feedback for all 10 questions.
 - **SC-004**: 100% of answered questions across all three sessions produce a mastery signal
   consumed successfully by the mastery engine (per `specs/003-mastery-engine/spec.md`'s v1
   formula).
-- **SC-005**: Generated questions for a given tier and operation match that tier's fact-family
+- **SC-005**: Generated questions for a given grade and operation match that grade's fact-family
   definition in FR-001a/FR-001b with zero exceptions observed in testing; zero generated division
   questions have a divisor of 0 or a non-exact quotient; zero generated subtraction questions have
   a negative difference.
@@ -281,17 +281,17 @@ definition.
   addition exercise's agreed MVP defaults, for all three operations.
 - Untimed (silently recorded) sessions are reused unchanged from the addition exercise's agreed MVP
   default, for all three operations.
-- Subtraction's 5 tiers reuse `002-mental-addition-exercise`'s already-shipped Tier 1–5 operand
+- Subtraction's 5 grades reuse `002-mental-addition-exercise`'s already-shipped Grade 1–5 operand
   construction unchanged (FR-001a) — no new digit-count/borrowing rule is introduced by this
   feature.
-- Times tables 0–12 (tiers 1–4) are the agreed curriculum-standard scope for the core
-  multiplication/division facts; tier 5 extends to two-digit (11–20) × single-digit as the mental
+- Times tables 0–12 (grades 1–4) are the agreed curriculum-standard scope for the core
+  multiplication/division facts; grade 5 extends to two-digit (11–20) × single-digit as the mental
   (non-written-algorithm) extension step, consistent with keeping long multiplication/division
   algorithms out of scope.
 - Division questions are restricted to exact (remainder-free) results in v1; division with
-  remainders is deferred, not ruled out, for a later tier or spec.
+  remainders is deferred, not ruled out, for a later grade or spec.
 - Subtraction, multiplication, and division are tracked as three separate competencies with
-  independent mastery and tier progression (mirroring how `math.addition.mental` is a single
+  independent mastery and grade progression (mirroring how `math.addition.mental` is a single
   competency) rather than combined competencies, so each can be recommended and progressed
   independently by the daily-practice/recommendation logic.
 

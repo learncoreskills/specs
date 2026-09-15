@@ -19,7 +19,7 @@ export interface PrintableQuestion {
 
 export interface MasterySignal {
   competencyId: string;
-  tier: number;
+  grade: number;
   correct: boolean;
   timeMs: number;
   timestamp: number;
@@ -29,7 +29,7 @@ export interface MasterySignal {
 export interface Plugin<TQuestion extends Question = Question, TAnswer = unknown> {
   id: string;
   competencyIds: string[];
-  generateQuestion(tier: number, seed: number): TQuestion;
+  generateQuestion(grade: number, seed: number): TQuestion;
   validateAnswer(question: TQuestion, answer: TAnswer): { correct: boolean };
   toPrintable?(question: TQuestion): PrintableQuestion;
 }
@@ -39,11 +39,11 @@ export interface Plugin<TQuestion extends Question = Question, TAnswer = unknown
 
 ```ts
 /**
- * True iff tier is an integer within the competency's own 1..tierCount scale (FR-002).
+ * True iff grade is an integer within the competency's own 1..gradeCount scale (FR-002).
  * Pure, never throws. Plugins call this as the first line of generateQuestion to reject a
- * tier their competency doesn't define (spec edge case), rather than inventing their own scale.
+ * grade their competency doesn't define (spec edge case), rather than inventing their own scale.
  */
-export function isValidTier(competency: Competency, tier: number): boolean;
+export function isValidGrade(competency: Competency, grade: number): boolean;
 
 /**
  * Validates a set of plugins against a set of competencies: unique plugin ids, and every
@@ -91,7 +91,7 @@ re-exports nothing from it beyond using the type in its own signatures.
   orchestration (which plugin to show next) belongs to a later feature (`005-daily-practice`).
 - **`generateQuestion`/`validateAnswer` purity is a plugin obligation, not something this package
   can enforce at compile time.** The package's own test suite tests its own functions
-  (`isValidTier`, `validatePluginRegistry`, `createRegistry`) for determinism; each plugin's test
+  (`isValidGrade`, `validatePluginRegistry`, `createRegistry`) for determinism; each plugin's test
   suite is responsible for proving its own `generateQuestion`/`validateAnswer` are deterministic
   (FR-003, SC-003) using the same same-input-same-output pattern.
 - **No I/O.** Every exported function is synchronous and side-effect-free except `createRegistry`,

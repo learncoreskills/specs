@@ -24,15 +24,15 @@ The atomic unit of knowledge/skill tracked per child.
 | `nameKey` | `string` | Translation key for display name (FR-002). |
 | `descriptionKey` | `string` | Translation key for description (FR-002). |
 | `subjectId` | `string` | References exactly one `Subject.id` (FR-003). Not a hardcoded union type — new subjects are data, not schema changes (FR-008, SC-001/002). |
-| `level` | `1 \| 2 \| 3 \| 4 \| 5` | Target Level, per FR-004. |
-| `tierCount` | `number` | Positive integer (`>= 1`), owned per-competency — not a shared global constant (FR-006). Typically 5, but a 1-tier competency is valid and MUST NOT require a placeholder. |
+| `targetGrade` | `1 \| 2 \| 3 \| 4 \| 5` | Target Grade, per FR-004. |
+| `gradeCount` | `number` | Positive integer (`>= 1`), owned per-competency — not a shared global constant (FR-006). Typically 5, but a 1-grade competency is valid and MUST NOT require a placeholder. |
 | `prerequisiteIds` | `string[]` | Zero or more `Competency.id` references (FR-005, FR-007). Empty array is the normal case for foundational competencies — no placeholder/sentinel value required. Soft signal only; MUST NEVER be interpreted as a hard gate by any consumer. |
 
 **Validation rules** (pure functions in `src/validate.ts`, exercised by `tests/validate.test.ts`):
 - `id` MUST be non-empty and unique across all loaded competencies.
 - `subjectId` MUST reference an existing `Subject.id` in the same loaded set.
-- `tierCount` MUST be an integer `>= 1`.
-- `level` MUST be an integer in `1..5`.
+- `gradeCount` MUST be an integer `>= 1`.
+- `targetGrade` MUST be an integer in `1..5`.
 - Every id in `prerequisiteIds` MUST reference an existing `Competency.id` in the same loaded set
   (no dangling references).
 - The `prerequisiteIds` graph across the full loaded competency set MUST NOT contain a cycle
@@ -55,7 +55,7 @@ Competency * ──── * Competency     (Competency.prerequisiteIds → Compe
 ## State / Lifecycle
 
 None. Both entities are static curriculum content (authored data), not stateful runtime records.
-Per-child progress against a `Competency`+tier pair is recorded and owned entirely by
+Per-child progress against a `Competency`+grade pair is recorded and owned entirely by
 `specs/003-mastery-engine` — this package has no notion of a child, an attempt, or a mastery
 value.
 

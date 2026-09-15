@@ -19,15 +19,15 @@ I'm working on, and know right away whether I got each one right, so I can pract
 (Exercise → Answer → Feedback → Mastery → Next Exercise). Nothing else in Phase 1 can be
 validated until this works.
 
-**Independent Test**: Can be fully tested by running a 10-question session at a fixed tier and
+**Independent Test**: Can be fully tested by running a 10-question session at a fixed grade and
 observing correct/incorrect feedback after each answer, with no dependency on other exercises.
 
 **Acceptance Scenarios**:
 
-1. **Given** a session at Tier 1 (single-digit, no carrying), **When** the child answers a
+1. **Given** a session at Grade 1 (single-digit, no carrying), **When** the child answers a
    question correctly, **Then** the system shows immediate positive feedback and advances to the
    next question.
-2. **Given** a session at any tier, **When** the child answers incorrectly, **Then** the system
+2. **Given** a session at any grade, **When** the child answers incorrectly, **Then** the system
    reveals the correct answer and advances — the child does not get a second attempt at the same
    question.
 3. **Given** a completed 10-question session, **When** the last question is answered, **Then** the
@@ -35,22 +35,22 @@ observing correct/incorrect feedback after each answer, with no dependency on ot
 
 ---
 
-### User Story 2 - Progress through addition difficulty tiers (Priority: P2)
+### User Story 2 - Progress through addition difficulty grades (Priority: P2)
 
-As a child, I want to be given questions at a tier that matches my current level, so the exercise
+As a child, I want to be given questions at a grade that matches my current level, so the exercise
 is neither too easy nor too hard.
 
 **Why this priority**: Progressive difficulty (Constitution Principle III) is core to the product,
-but is secondary to first proving the single-tier loop works (User Story 1).
+but is secondary to first proving the single-grade loop works (User Story 1).
 
-**Independent Test**: Can be tested by requesting question generation at each of the 5 tiers and
-confirming generated questions match that tier's definition (digit count / carrying rule).
+**Independent Test**: Can be tested by requesting question generation at each of the 5 grades and
+confirming generated questions match that grade's definition (digit count / carrying rule).
 
 **Acceptance Scenarios**:
 
-1. **Given** Tier 2 is requested, **When** a question is generated, **Then** it is a single-digit
+1. **Given** Grade 2 is requested, **When** a question is generated, **Then** it is a single-digit
    + single-digit addition that requires carrying (e.g. 7+8).
-2. **Given** Tier 5 is requested, **When** a question is generated, **Then** it is a three-digit +
+2. **Given** Grade 5 is requested, **When** a question is generated, **Then** it is a three-digit +
    two/three-digit addition that requires carrying.
 
 ---
@@ -62,17 +62,17 @@ confirming generated questions match that tier's definition (digit count / carry
   requirement to force session completion.
 - What happens when a generated question would have a duplicate within the same session? Not
   explicitly restricted — repetition within a 10-question session is acceptable for MVP.
-- What happens at the tier boundary (e.g. a sum of exactly 10 at Tier 1, which by definition
-  requires carrying)? Tier 1 generation must only ever produce sums ≤ 9, so this case cannot occur
+- What happens at the grade boundary (e.g. a sum of exactly 10 at Grade 1, which by definition
+  requires carrying)? Grade 1 generation must only ever produce sums ≤ 9, so this case cannot occur
   by construction, not by runtime filtering.
 
 ## Requirements *(mandatory)*
 
 ### Functional Requirements
 
-- **FR-001**: System MUST train the `math.addition.mental` competency using 5 difficulty tiers:
+- **FR-001**: System MUST train the `math.addition.mental` competency using 5 difficulty grades:
 
-  | Tier | Definition | Example |
+  | Grade | Definition | Example |
   |---|---|---|
   | 1 | single-digit + single-digit, no carrying | 2+3 |
   | 2 | single-digit + single-digit, with carrying | 7+8 |
@@ -80,10 +80,10 @@ confirming generated questions match that tier's definition (digit count / carry
   | 4 | two-digit + two-digit, with carrying | 48+37 |
   | 5 | three-digit + two/three-digit, with carrying | 486+257 |
 
-- **FR-002**: System MUST generate addition questions appropriate to a given tier, per the
+- **FR-002**: System MUST generate addition questions appropriate to a given grade, per the
   definitions in FR-001.
-- **FR-003**: A session MUST consist of a fixed set of 10 questions, all generated at one tier
-  (the tier currently recommended for that child).
+- **FR-003**: A session MUST consist of a fixed set of 10 questions, all generated at one grade
+  (the grade currently recommended for that child).
 - **FR-004**: System MUST accept a numeric answer per question.
 - **FR-005**: System MUST validate each answer deterministically.
 - **FR-006**: System MUST allow exactly one attempt per question: show correct/incorrect feedback
@@ -93,7 +93,7 @@ confirming generated questions match that tier's definition (digit count / carry
   speed data for future use.
 - **FR-008**: System MUST emit one mastery signal per answered question, per the shared contract
   in `specs/004-exercise-plugin-engine/spec.md`:
-  `{ competencyId: "math.addition.mental", tier, correct, timeMs, timestamp, questionId }`.
+  `{ competencyId: "math.addition.mental", grade, correct, timeMs, timestamp, questionId }`.
 - **FR-009**: Speed data captured in FR-007 MUST NOT affect the v1 mastery formula (see
   `specs/003-mastery-engine/spec.md`) but MUST be captured so a future formula can use it without
   a data migration.
@@ -102,19 +102,19 @@ confirming generated questions match that tier's definition (digit count / carry
 
 ### Key Entities
 
-- **AdditionQuestion**: tier (1–5), operandA, operandB, correctSum, questionId.
-- **AdditionSession**: 10 `AdditionQuestion` instances at one tier, plus the per-question
+- **AdditionQuestion**: grade (1–5), operandA, operandB, correctSum, questionId.
+- **AdditionSession**: 10 `AdditionQuestion` instances at one grade, plus the per-question
   mastery signals emitted as each is answered.
 
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
 
-- **SC-001**: A child can complete a 10-question session of mental addition at a given tier and
+- **SC-001**: A child can complete a 10-question session of mental addition at a given grade and
   see immediate per-question feedback for all 10 questions.
 - **SC-002**: 100% of answered questions in a session produce a mastery signal consumed
   successfully by the mastery engine (per `specs/003-mastery-engine/spec.md`'s v1 formula).
-- **SC-003**: Generated questions for a given tier match that tier's digit-count/carrying
+- **SC-003**: Generated questions for a given grade match that grade's digit-count/carrying
   definition in FR-001 with zero exceptions observed in testing.
 
 ## Assumptions
@@ -122,7 +122,7 @@ confirming generated questions match that tier's definition (digit count / carry
 - 10 questions per session and single-attempt-then-reveal feedback are the agreed MVP defaults;
   session length may be revisited once real usage data exists.
 - Untimed (silently recorded) sessions are the agreed MVP default; a visible timer/countdown is
-  deferred, not ruled out for later tiers focused on fluency.
+  deferred, not ruled out for later grades focused on fluency.
 
 ## Execution Architecture
 

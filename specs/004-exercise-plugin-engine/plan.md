@@ -15,15 +15,15 @@ emits, and a static registry that validates a set of plugins against `001-compet
 plugin is then: write one module implementing `Plugin`, add one line to the registry array — no
 other file changes. Implemented as a zero-dependency-at-runtime TypeScript package
 (`packages/core/plugin-engine`) per ADR-0006, depending only on `@learncoreskills/competency-model`
-for the `Competency` type and tier bounds it validates against.
+for the `Competency` type and grade bounds it validates against.
 
 ## Technical Context
 
 **Language/Version**: TypeScript 5.x, strict mode (`strict: true`, no implicit `any`), Node 20+ toolchain
 
 **Primary Dependencies**: `@learncoreskills/competency-model` (workspace package, spec 001) — used
-only for the `Competency` type and its `tierCount`/`id` fields, to validate registry references and
-tier bounds; no other runtime dependency. Vitest for tests (ADR-0001/0004).
+only for the `Competency` type and its `gradeCount`/`id` fields, to validate registry references and
+grade bounds; no other runtime dependency. Vitest for tests (ADR-0001/0004).
 
 **Storage**: N/A — in-memory registry only; a plugin's `Question`/answer state lives in the
 caller's memory for the duration of one question, never persisted by this package (persisting
@@ -42,10 +42,10 @@ generator) without a rewrite.
 **Performance Goals**: N/A — registry lookups over a curriculum-sized plugin set (single digits
 for V1); no perf-sensitive path.
 
-**Constraints**: zero network calls; `generateQuestion(tier, seed)` and `validateAnswer(question,
+**Constraints**: zero network calls; `generateQuestion(grade, seed)` and `validateAnswer(question,
 answer)` MUST be pure/deterministic (Constitution Principle VI) — this package cannot enforce a
-plugin's internal purity, but provides a shared, tested `isValidTier` guard so every plugin rejects
-out-of-range tiers the same way rather than each reinventing the check; registry validation MUST be
+plugin's internal purity, but provides a shared, tested `isValidGrade` guard so every plugin rejects
+out-of-range grades the same way rather than each reinventing the check; registry validation MUST be
 a pure function (mirrors `001`'s `validateCompetencyModel`) plus a thin throwing wrapper for the
 "fail loudly at startup" requirement (FR duplicate-id edge case) so callers don't have to remember
 to check a result before using the registry.
@@ -60,7 +60,7 @@ must generalize to many plugins/competencies with no schema change (SC-001).
 
 | Principle | Check | Status |
 |---|---|---|
-| III. Progressive, Non-Linear Difficulty | Tiers are read from the competency's own `tierCount` (spec 001), never a plugin-invented scale; `isValidTier` enforces this per FR-002 | PASS |
+| III. Progressive, Non-Linear Difficulty | Grades are read from the competency's own `gradeCount` (spec 001), never a plugin-invented scale; `isValidGrade` enforces this per FR-002 | PASS |
 | V. Plugin Architecture for Exercises | This is the plugin contract itself — one interface, one static registry, zero coupling from the registry back to any specific plugin's internals | PASS |
 | VI. Determinism & Testability | `generateQuestion`/`validateAnswer` contractually required deterministic (FR-003), tested via same-seed repeat-call tests; registry validation is a pure function | PASS |
 | VII. Multilingual, Multi-Subject by Design | `Question`/`PrintableQuestion` are opaque, plugin-owned shapes with no hardcoded subject/language assumption; `competencyIds` is a plain string array, not an enum | PASS |
@@ -94,11 +94,11 @@ packages/
       package.json                # depends on @learncoreskills/competency-model (npm workspace, "*")
       src/
         types.ts                  # Question, PrintableQuestion, Plugin, MasterySignal
-        tier.ts                   # isValidTier(competency, tier) shared guard
+        grade.ts                   # isValidGrade(competency, grade) shared guard
         registry.ts                # validatePluginRegistry, createRegistry, PluginRegistry
         index.ts                   # public package entry point (barrel export)
       tests/
-        tier.test.ts
+        grade.test.ts
         registry.test.ts
         index.test.ts              # includes a trivial no-op test plugin proving US1/SC-001
 ```
@@ -116,7 +116,7 @@ TypeScript surface (see `contracts/`), verified by unit tests in `tests/`.
 *Re-evaluated after Phase 1 (`data-model.md`, `contracts/`, `quickstart.md`).*
 
 The finalized design (opaque plugin-owned `Question`/`PrintableQuestion`, one shared
-`MasterySignal` shape, pure `validatePluginRegistry`/`isValidTier` plus a throwing `createRegistry`
+`MasterySignal` shape, pure `validatePluginRegistry`/`isValidGrade` plus a throwing `createRegistry`
 convenience wrapper, zero coupling to any specific plugin) matches every gate from the pre-design
 check above with no new deviations introduced during design. Still PASS across the board; no
 complexity to justify.

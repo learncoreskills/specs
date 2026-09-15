@@ -1,5 +1,30 @@
 <!--
 Sync Impact Report
+Version change: 1.6.0 → 1.6.1
+Modified principles:
+  - III. Progressive, Non-Linear Difficulty — wording-only correction: "user-facing Level 1–5
+    progression" → "user-facing Grade 1–5 progression". The word "Level" matched neither the
+    current UI implementation (which labels this progression "Tier") nor the product's own
+    established public vocabulary for a 1-5 progression scale ("Grade", per the P/G1-G5 bands in
+    docs/product/PRIMARY-SKILLS-FRAMEWORK.md, already used verbatim in the shipped Competency
+    Reference feature, spec 013). No normative change: the principle still requires the
+    user-facing progression be a display abstraction over the same underlying tier model, not a
+    separately-maintained parallel system. Prompted by spec 015 (mixed-operation practice
+    sessions), which renames the internal "tier" concept to "grade" and needed the constitution's
+    own illustrative wording to stop contradicting that name. PATCH: wording/clarification only,
+    no principle redefinition.
+Added sections: none
+Removed sections: none
+Updated sections: none
+Templates requiring updates:
+  - .specify/templates/plan-template.md ⚠ pending manual review against these principles
+  - .specify/templates/spec-template.md ⚠ pending manual review against these principles
+  - .specify/templates/tasks-template.md ⚠ pending manual review against these principles
+Follow-up TODOs: none.
+-->
+
+<!--
+Sync Impact Report (previous amendment)
 Version change: 1.5.0 → 1.6.0
 Modified principles: none
 Added sections: none
@@ -127,7 +152,7 @@ placeholder) MUST be explicitly labeled as provisional in its spec. Rationale: p
 vision, completing exercises is not the goal — verified, durable mastery is.
 
 ### III. Progressive, Non-Linear Difficulty
-Every competency MUST expose multiple difficulty tiers. The user-facing Level 1–5 progression is
+Every competency MUST expose multiple difficulty tiers. The user-facing Grade 1–5 progression is
 an abstraction over the underlying competency/tier model, not a separate system to keep in sync
 by hand. The system MUST NOT assume a child progresses through competencies strictly linearly or
 one at a time; a child MAY work on multiple competencies in parallel. Rationale: children arrive
@@ -252,4 +277,4 @@ Amending this document requires updating the version and "Last Amended" date bel
 the change in a Sync Impact Report comment at the top of this file at amendment time (the report is
 scratch material for human review and may be removed once reviewed).
 
-**Version**: 1.6.0 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-09-15
+**Version**: 1.6.1 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-09-15

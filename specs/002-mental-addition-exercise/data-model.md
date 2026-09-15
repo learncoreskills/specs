@@ -4,27 +4,27 @@
 
 | Field | Type | Notes |
 |---|---|---|
-| `id` | `string` | Inherited from `Question`. Format `mental-addition-<tier>-<seed>`, unique per `(tier, seed)` pair. |
-| `tier` | `1 \| 2 \| 3 \| 4 \| 5` | The tier this question was generated at (FR-001). |
-| `operandA` | `number` | First addend. Non-negative integer, digit-count per tier (see Tier Rules below). |
-| `operandB` | `number` | Second addend. Non-negative integer, digit-count per tier. |
+| `id` | `string` | Inherited from `Question`. Format `mental-addition-<grade>-<seed>`, unique per `(grade, seed)` pair. |
+| `grade` | `1 \| 2 \| 3 \| 4 \| 5` | The grade this question was generated at (FR-001). |
+| `operandA` | `number` | First addend. Non-negative integer, digit-count per grade (see Grade Rules below). |
+| `operandB` | `number` | Second addend. Non-negative integer, digit-count per grade. |
 | `correctSum` | `number` | `operandA + operandB`, computed once at generation time. |
 
 ## AdditionSession
 
 | Field | Type | Notes |
 |---|---|---|
-| `tier` | `1 \| 2 \| 3 \| 4 \| 5` | Every question in the session is generated at this one tier (FR-003). |
-| `questions` | `AdditionQuestion[]` | Exactly 10 entries (FR-003), deterministic given `(tier, seed)` (research.md #3). |
+| `grade` | `1 \| 2 \| 3 \| 4 \| 5` | Every question in the session is generated at this one grade (FR-003). |
+| `questions` | `AdditionQuestion[]` | Exactly 10 entries (FR-003), deterministic given `(grade, seed)` (research.md #3). |
 
 Per-question mastery signals are **not** stored on `AdditionSession` — they are produced one at a
 time, as each question is answered, via `createMasterySignal` (see below). This matches the spec's
 abandoned-session edge case: an `AdditionSession` with fewer than 10 signals recorded elsewhere is
 still fully valid; this package never requires "completion" to exist.
 
-## Tier Rules (FR-001 — enforced by construction in `generate.ts`, never by post hoc filtering)
+## Grade Rules (FR-001 — enforced by construction in `generate.ts`, never by post hoc filtering)
 
-| Tier | `operandA` | `operandB` | Carrying | Invariant enforced |
+| Grade | `operandA` | `operandB` | Carrying | Invariant enforced |
 |---|---|---|---|---|
 | 1 | `0..9` | `0..(9 - operandA)` | None | `operandA + operandB <= 9` always (never exactly 10 — the sum boundary edge case cannot occur by construction) |
 | 2 | `1..9` | `max(1, 10 - operandA)..9` | Required | `operandA + operandB >= 10` always |
@@ -40,7 +40,7 @@ number): MasterySignal` produces:
 ```ts
 {
   competencyId: "math.addition.mental",
-  tier: question.tier,
+  grade: question.grade,
   correct,
   timeMs,
   timestamp,
@@ -57,8 +57,8 @@ and is populated with whatever the caller measured.
 - `AdditionQuestion` structurally satisfies `Question` from `004-exercise-plugin-engine` (has an
   `id`), so `mentalAdditionPlugin: Plugin<AdditionQuestion, number>` type-checks against that
   package's `Plugin` interface with no changes there (FR-010).
-- `AdditionSession.questions[*].tier` is always equal to `AdditionSession.tier` — enforced by
-  `createSession` always calling the generator with its own `tier` argument, never a per-question
+- `AdditionSession.questions[*].grade` is always equal to `AdditionSession.grade` — enforced by
+  `createSession` always calling the generator with its own `grade` argument, never a per-question
   override.
 - `createMasterySignal`'s output conforms exactly to `004`'s `MasterySignal` type — verified by
   reusing that exported type, not redefining an equivalent shape here (FR-010's "without redefining

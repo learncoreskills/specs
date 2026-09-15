@@ -7,11 +7,11 @@
 ## Summary
 
 Generate a child's "Today's Practice" plan as 5 fixed 10-question blocks (50 questions total,
-reusing the existing single-tier session unit from `002-mental-addition-exercise` unchanged): 3
-blocks always at the child's current tier, and 2 "swing" blocks whose tier is chosen from that
-tier's existing mastery data (`003-mastery-engine`'s `≥90%` threshold) — next tier if mastered,
-previous tier if not, split 1/1 if attempted-but-not-mastered — clamped at the Tier 1 floor and
-Tier 5 ceiling. The current tier itself is either derived this way or, when a parent/user
+reusing the existing single-grade session unit from `002-mental-addition-exercise` unchanged): 3
+blocks always at the child's current grade, and 2 "swing" blocks whose grade is chosen from that
+grade's existing mastery data (`003-mastery-engine`'s `≥90%` threshold) — next grade if mastered,
+previous grade if not, split 1/1 if attempted-but-not-mastered — clamped at the Grade 1 floor and
+Grade 5 ceiling. The current grade itself is either derived this way or, when a parent/user
 supplies one, taken directly from that override (FR-006) — the swing/clamping logic runs
 identically either way. Delivered as a new pure, dependency-light package,
 `packages/core/daily-practice`, mirroring the existing `mastery-engine`/`profiles` packages: no
@@ -22,9 +22,9 @@ storage, no UI (both explicitly out of scope per the spec), computed fresh from 
 
 **Language/Version**: TypeScript ^7.0.2 (ES2022 target, ESM, `strict`, per `tsconfig.base.json`)
 
-**Primary Dependencies**: `@learncoreskills/mastery-engine` (`CompetencyMastery`, `TierMastery`)
+**Primary Dependencies**: `@learncoreskills/mastery-engine` (`CompetencyMastery`, `GradeMastery`)
 only — an already-shipped package, no new external dependencies. `competencyId` is a plain
-`string` parameter and `tierCount` is read as `mastery.tiers.length`, so no dependency on
+`string` parameter and `gradeCount` is read as `mastery.grades.length`, so no dependency on
 `@learncoreskills/competency-model` is needed (a correction made during implementation — the
 initial plan draft listed it unnecessarily).
 
@@ -40,7 +40,7 @@ package itself is platform-agnostic (pure TS, no DOM API), consumed later by `ap
 **Project Type**: Single new package inside the existing npm-workspaces monorepo (web frontend +
 independent core packages).
 
-**Performance Goals**: N/A — synchronous computation over at most `tierCount` (5) `TierMastery`
+**Performance Goals**: N/A — synchronous computation over at most `gradeCount` (5) `GradeMastery`
 records; no measurable performance target needed.
 
 **Constraints**: MUST be deterministic given its input (Constitution VI) — same `CompetencyMastery`
@@ -60,11 +60,11 @@ in the spec, matching how `003-mastery-engine`/`004-exercise-plugin-engine`/`006
 |---|---|---|
 | I. Exercise-First, Not Lesson-First | Only schedules existing practice blocks; introduces no lessons and gates nothing | N/A |
 | II. Mastery Over Completion | Allocation reads mastery from `003-mastery-engine`'s already-provisional, explicitly-labeled formula; this feature doesn't compute or report mastery itself, so it inherits that labeling rather than duplicating it | PASS |
-| III. Progressive, Non-Linear Difficulty | The tier-swing rule is a same-competency, same-child recommendation only; never assumes strict linear cross-competency progression, and with one competency in V1 there's no cross-competency ordering to violate | PASS |
+| III. Progressive, Non-Linear Difficulty | The grade-swing rule is a same-competency, same-child recommendation only; never assumes strict linear cross-competency progression, and with one competency in V1 there's no cross-competency ordering to violate | PASS |
 | IV. Local-First Privacy | No storage, no I/O — computes only from the `CompetencyMastery` object the caller passes in; has no privacy surface of its own | N/A |
-| V. Plugin Architecture for Exercises | Depends only on `mastery-engine` and `competency-model`, never on `mental-addition` or any other plugin. Outputs `(competencyId, tier, questionCount)` blocks, not concrete questions — instantiating an actual `AdditionSession` from a block remains the caller's job via the existing plugin contract | PASS |
+| V. Plugin Architecture for Exercises | Depends only on `mastery-engine` and `competency-model`, never on `mental-addition` or any other plugin. Outputs `(competencyId, grade, questionCount)` blocks, not concrete questions — instantiating an actual `AdditionSession` from a block remains the caller's job via the existing plugin contract | PASS |
 | VI. Determinism & Testability | Pure function, no I/O; ≥95% coverage thresholds match sibling core packages (see Project Structure) | PASS |
-| VII. Multilingual, Multi-Subject by Design | Operates generically on a `competencyId: string` parameter and `CompetencyMastery`/`TierMastery` — no hardcoded assumption of `math.addition.mental` or any language anywhere in the design | PASS |
+| VII. Multilingual, Multi-Subject by Design | Operates generically on a `competencyId: string` parameter and `CompetencyMastery`/`GradeMastery` — no hardcoded assumption of `math.addition.mental` or any language anywhere in the design | PASS |
 | VIII. Free Core, Paid Convenience | Core practice-loop scheduling, not a monetizable add-on | N/A |
 
 No violations requiring justification. Complexity Tracking table is not needed.
@@ -97,12 +97,12 @@ packages/core/daily-practice/     # NEW — mirrors packages/core/mastery-engine
 ├── vitest.config.ts              # coverage thresholds: 95% lines/branches/functions/statements
 ├── src/
 │   ├── types.ts                  # DailySessionBlock, DailySession
-│   ├── daily-session.ts          # generateDailySession() + internal tier-selection helpers
+│   ├── daily-session.ts          # generateDailySession() + internal grade-selection helpers
 │   └── index.ts                  # public exports
 └── tests/
-    ├── allocation.test.ts        # US1: current-tier derivation, swing rule, floor/ceiling, shape
+    ├── allocation.test.ts        # US1: current-grade derivation, swing rule, floor/ceiling, shape
     ├── review.test.ts            # US2: review-guarantee verification (no new src/ code)
-    └── override.test.ts          # US3: forcedTier
+    └── override.test.ts          # US3: forcedGrade
 ```
 
 No changes to `apps/web` or any other existing package in this feature — the spec's Out of Scope

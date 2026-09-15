@@ -10,14 +10,14 @@ by its own test suite.
 import type { Question, MasterySignal } from "@learncoreskills/plugin-engine";
 
 export interface AdditionQuestion extends Question {
-  tier: 1 | 2 | 3 | 4 | 5;
+  grade: 1 | 2 | 3 | 4 | 5;
   operandA: number;
   operandB: number;
   correctSum: number;
 }
 
 export interface AdditionSession {
-  tier: 1 | 2 | 3 | 4 | 5;
+  grade: 1 | 2 | 3 | 4 | 5;
   questions: AdditionQuestion[]; // always length 10
 }
 ```
@@ -26,21 +26,21 @@ export interface AdditionSession {
 
 ```ts
 /**
- * Deterministic: same (tier, seed) always returns a deep-equal AdditionQuestion. Constructs
- * operands per FR-001's tier table directly (never generates-then-filters) — see data-model.md
- * "Tier Rules". Throws if tier is not an integer in 1..5.
+ * Deterministic: same (grade, seed) always returns a deep-equal AdditionQuestion. Constructs
+ * operands per FR-001's grade table directly (never generates-then-filters) — see data-model.md
+ * "Grade Rules". Throws if grade is not an integer in 1..5.
  */
-export function generateAdditionQuestion(tier: 1 | 2 | 3 | 4 | 5, seed: number): AdditionQuestion;
+export function generateAdditionQuestion(grade: 1 | 2 | 3 | 4 | 5, seed: number): AdditionQuestion;
 
 /**
- * Deterministic: same (tier, seed) always returns a deep-equal AdditionSession with exactly 10
- * questions, all at the given tier. Throws if tier is not an integer in 1..5.
+ * Deterministic: same (grade, seed) always returns a deep-equal AdditionSession with exactly 10
+ * questions, all at the given grade. Throws if grade is not an integer in 1..5.
  */
-export function createSession(tier: 1 | 2 | 3 | 4 | 5, seed: number): AdditionSession;
+export function createSession(grade: 1 | 2 | 3 | 4 | 5, seed: number): AdditionSession;
 
 /**
  * Pure. Produces exactly the shared MasterySignal shape from 004-exercise-plugin-engine, sourcing
- * competencyId/tier/questionId from the given question.
+ * competencyId/grade/questionId from the given question.
  */
 export function createMasterySignal(
   question: AdditionQuestion,

@@ -17,7 +17,7 @@
 | Field | Type | Notes |
 |---|---|---|
 | `competencyId` | `string` | Must reference a `Competency.id` from `001-competency-model`. |
-| `tier` | `number` | Integer, `1..competency.tierCount` — the tier the question was generated at. |
+| `grade` | `number` | Integer, `1..competency.gradeCount` — the grade the question was generated at. |
 | `correct` | `boolean` | Result of `validateAnswer`. |
 | `timeMs` | `number` | Time taken to answer, non-negative integer. |
 | `timestamp` | `number` | Unix epoch milliseconds when the signal was recorded. |
@@ -32,7 +32,7 @@ practice session is out of scope (the app shell / `003-mastery-engine` consume i
 |---|---|---|
 | `id` | `string` | Unique across the registry (validated — `duplicate-plugin-id`). |
 | `competencyIds` | `string[]` | Every id must exist in the `Competency[]` passed to registry validation (`unknown-competency-reference` otherwise). |
-| `generateQuestion` | `(tier: number, seed: number) => TQuestion` | MUST be deterministic: same `(tier, seed)` → deep-equal `TQuestion` (FR-003). MUST reject/throw for a tier outside the trained competency's `1..tierCount` range (FR-002) — use the exported `isValidTier` guard. |
+| `generateQuestion` | `(grade: number, seed: number) => TQuestion` | MUST be deterministic: same `(grade, seed)` → deep-equal `TQuestion` (FR-003). MUST reject/throw for a grade outside the trained competency's `1..gradeCount` range (FR-002) — use the exported `isValidGrade` guard. |
 | `validateAnswer` | `(question: TQuestion, answer: TAnswer) => { correct: boolean }` | MUST be deterministic: same `(question, answer)` → same `correct` (FR-003). |
 | `toPrintable` | `(question: TQuestion) => PrintableQuestion` (optional) | FR-006 — not required. |
 
@@ -70,6 +70,6 @@ export type PluginRegistryError =
 - `Plugin.competencyIds[*]` → `Competency.id` (`001-competency-model`), validated at registry
   construction time, never enforced as a runtime gate beyond that validation (no prerequisite
   gating here — that concern belongs entirely to `001`, and this package doesn't duplicate it).
-- `MasterySignal.competencyId`/`.tier` → same `Competency` the originating plugin trains, at the
-  tier `generateQuestion` was called with.
+- `MasterySignal.competencyId`/`.grade` → same `Competency` the originating plugin trains, at the
+  grade `generateQuestion` was called with.
 - `MasterySignal` → consumed by `003-mastery-engine` (out of scope here beyond shape).

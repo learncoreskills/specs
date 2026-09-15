@@ -23,26 +23,26 @@ packages read consistently.
   instead of structured error objects), and breaks the pattern set by `001`.
 - Silently drop duplicates / ignore bad references — explicitly rejected by the spec's edge case.
 
-## 2. How is FR-002 ("tier must be the competency's own 1..N scale, not invented by the plugin")
-   enforced, given `edge case: a plugin asked to generate a question for a tier its competency
+## 2. How is FR-002 ("grade must be the competency's own 1..N scale, not invented by the plugin")
+   enforced, given `edge case: a plugin asked to generate a question for a grade its competency
    doesn't define must be rejected"?
 
-**Decision**: Export a pure guard, `isValidTier(competency: Competency, tier: number): boolean`,
-checking `Number.isInteger(tier) && tier >= 1 && tier <= competency.tierCount`. Plugin authors
+**Decision**: Export a pure guard, `isValidGrade(competency: Competency, grade: number): boolean`,
+checking `Number.isInteger(grade) && grade >= 1 && grade <= competency.gradeCount`. Plugin authors
 (starting with `002-mental-addition-exercise`) call it as the first line of their
 `generateQuestion` implementation and throw/reject if it returns `false`.
 
-**Rationale**: The `Plugin.generateQuestion(tier, seed)` signature from FR-008 takes no
+**Rationale**: The `Plugin.generateQuestion(grade, seed)` signature from FR-008 takes no
 `competencyId` parameter, so this package cannot itself intercept and validate every call
 generically when a plugin trains more than one competency at different scales — enforcement has to
 happen inside each plugin. What this package *can* do is remove the temptation/risk of every
 plugin re-deriving the same bounds check slightly differently, by shipping one shared, 100%-tested
-guard function. This keeps the actual rejection behavior (what a plugin does with an invalid tier —
+guard function. This keeps the actual rejection behavior (what a plugin does with an invalid grade —
 throw vs. return an error shape) as the plugin's own decision, matching FR-008's note that this is
 a plain in-process TypeScript call with no network boundary to standardize error transport over.
 
 **Alternatives considered**:
-- A wrapping `runGenerateQuestion(registry, pluginId, competencyId, tier, seed)` orchestration
+- A wrapping `runGenerateQuestion(registry, pluginId, competencyId, grade, seed)` orchestration
   function that validates before delegating — rejected as over-scoped for this feature: it would
   require deciding session/error-transport conventions that belong to whichever feature actually
   runs a live practice session (the app shell / 002), not to the plugin *contract* itself. Revisit
@@ -53,7 +53,7 @@ a plain in-process TypeScript call with no network boundary to standardize error
 **Decision**: This package does not ship a PRNG utility — determinism is a *requirement on the
 plugin's own implementation* (same `seed` input, e.g. via a seeded generator the plugin owns,
 always producing the same `Question`), verified generically by a reusable test pattern documented
-in `quickstart.md` (call `generateQuestion(tier, seed)` twice, assert deep-equal) rather than by
+in `quickstart.md` (call `generateQuestion(grade, seed)` twice, assert deep-equal) rather than by
 any shared code in this package.
 
 **Rationale**: Forcing every plugin through one specific PRNG algorithm is an implementation detail

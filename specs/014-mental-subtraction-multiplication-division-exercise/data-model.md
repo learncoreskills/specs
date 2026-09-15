@@ -4,52 +4,52 @@
 
 | Field | Type | Notes |
 |---|---|---|
-| `id` | `string` | Inherited from `Question`. Format `mental-subtraction-<tier>-<seed>`, unique per `(tier, seed)` pair. |
-| `tier` | `1 \| 2 \| 3 \| 4 \| 5` | The tier this question was generated at (FR-001a). |
+| `id` | `string` | Inherited from `Question`. Format `mental-subtraction-<grade>-<seed>`, unique per `(grade, seed)` pair. |
+| `grade` | `1 \| 2 \| 3 \| 4 \| 5` | The grade this question was generated at (FR-001a). |
 | `minuend` | `number` | `subtrahend + correctDifference`, computed once at generation time. |
-| `subtrahend` | `number` | Non-negative integer, digit-count per tier — identical range to `002-mental-addition-exercise`'s `operandB` (see Tier Rules below). |
+| `subtrahend` | `number` | Non-negative integer, digit-count per grade — identical range to `002-mental-addition-exercise`'s `operandB` (see Grade Rules below). |
 | `correctDifference` | `number` | `minuend - subtrahend`, always a non-negative integer — identical range to `002`'s `operandA`. |
 
 ## SubtractionSession
 
 | Field | Type | Notes |
 |---|---|---|
-| `tier` | `1 \| 2 \| 3 \| 4 \| 5` | Every question in the session is generated at this one tier (FR-004). |
-| `questions` | `SubtractionQuestion[]` | Exactly 10 entries (FR-004), deterministic given `(tier, seed)`. |
+| `grade` | `1 \| 2 \| 3 \| 4 \| 5` | Every question in the session is generated at this one grade (FR-004). |
+| `questions` | `SubtractionQuestion[]` | Exactly 10 entries (FR-004), deterministic given `(grade, seed)`. |
 
 ## MultiplicationQuestion (extends `Question` from `@learncoreskills/plugin-engine`)
 
 | Field | Type | Notes |
 |---|---|---|
-| `id` | `string` | Inherited from `Question`. Format `mental-multiplication-<tier>-<seed>`, unique per `(tier, seed)` pair. |
-| `tier` | `1 \| 2 \| 3 \| 4 \| 5` | The tier this question was generated at (FR-001b). |
-| `factorA` | `number` | First factor. Non-negative integer, range per tier (see Tier Rules below). |
-| `factorB` | `number` | Second factor. Non-negative integer, range per tier. |
+| `id` | `string` | Inherited from `Question`. Format `mental-multiplication-<grade>-<seed>`, unique per `(grade, seed)` pair. |
+| `grade` | `1 \| 2 \| 3 \| 4 \| 5` | The grade this question was generated at (FR-001b). |
+| `factorA` | `number` | First factor. Non-negative integer, range per grade (see Grade Rules below). |
+| `factorB` | `number` | Second factor. Non-negative integer, range per grade. |
 | `correctProduct` | `number` | `factorA * factorB`, computed once at generation time. |
 
 ## MultiplicationSession
 
 | Field | Type | Notes |
 |---|---|---|
-| `tier` | `1 \| 2 \| 3 \| 4 \| 5` | Every question in the session is generated at this one tier (FR-004). |
-| `questions` | `MultiplicationQuestion[]` | Exactly 10 entries (FR-004), deterministic given `(tier, seed)` (research.md #5, mirroring 002's #3). |
+| `grade` | `1 \| 2 \| 3 \| 4 \| 5` | Every question in the session is generated at this one grade (FR-004). |
+| `questions` | `MultiplicationQuestion[]` | Exactly 10 entries (FR-004), deterministic given `(grade, seed)` (research.md #5, mirroring 002's #3). |
 
 ## DivisionQuestion (extends `Question` from `@learncoreskills/plugin-engine`)
 
 | Field | Type | Notes |
 |---|---|---|
-| `id` | `string` | Inherited from `Question`. Format `mental-division-<tier>-<seed>`, unique per `(tier, seed)` pair. |
-| `tier` | `1 \| 2 \| 3 \| 4 \| 5` | The tier this question was generated at (FR-001b). |
+| `id` | `string` | Inherited from `Question`. Format `mental-division-<grade>-<seed>`, unique per `(grade, seed)` pair. |
+| `grade` | `1 \| 2 \| 3 \| 4 \| 5` | The grade this question was generated at (FR-001b). |
 | `dividend` | `number` | `divisor * correctQuotient`, computed once at generation time. Always exactly divisible by `divisor` (FR-003). |
-| `divisor` | `number` | Positive integer, never 0 (FR-003), range per tier (see Tier Rules below). |
+| `divisor` | `number` | Positive integer, never 0 (FR-003), range per grade (see Grade Rules below). |
 | `correctQuotient` | `number` | `dividend / divisor`, always an exact non-negative integer. |
 
 ## DivisionSession
 
 | Field | Type | Notes |
 |---|---|---|
-| `tier` | `1 \| 2 \| 3 \| 4 \| 5` | Every question in the session is generated at this one tier (FR-004). |
-| `questions` | `DivisionQuestion[]` | Exactly 10 entries (FR-004), deterministic given `(tier, seed)`. |
+| `grade` | `1 \| 2 \| 3 \| 4 \| 5` | Every question in the session is generated at this one grade (FR-004). |
+| `questions` | `DivisionQuestion[]` | Exactly 10 entries (FR-004), deterministic given `(grade, seed)`. |
 
 Per-question mastery signals are **not** stored on any of the three session types — they are
 produced one at a time, as each question is answered, via each package's own
@@ -57,13 +57,13 @@ produced one at a time, as each question is answered, via each package's own
 precedent: a session with fewer than 10 signals recorded elsewhere is still fully valid; none of
 the three packages ever require "completion" to exist.
 
-## Tier Rules (FR-001a/FR-001b — enforced by construction in each package's `generate.ts`, never by post hoc filtering)
+## Grade Rules (FR-001a/FR-001b — enforced by construction in each package's `generate.ts`, never by post hoc filtering)
 
-### Subtraction (reuses `002-mental-addition-exercise`'s Tier 1–5 operand construction unchanged, relabeled per research.md #6: `operandA → correctDifference`, `operandB → subtrahend`, `correctSum → minuend`)
+### Subtraction (reuses `002-mental-addition-exercise`'s Grade 1–5 operand construction unchanged, relabeled per research.md #6: `operandA → correctDifference`, `operandB → subtrahend`, `correctSum → minuend`)
 
-| Tier | `subtrahend` construction (= addition's `operandB`) | `correctDifference` construction (= addition's `operandA`) | `minuend` | Invariant enforced |
+| Grade | `subtrahend` construction (= addition's `operandB`) | `correctDifference` construction (= addition's `operandA`) | `minuend` | Invariant enforced |
 |---|---|---|---|---|
-| 1 | `0..(9 - correctDifference)` | `0..9` | `subtrahend + correctDifference` (`<= 9`) | No borrowing — `minuend <= 9` always, same construction as addition's Tier 1 sum-boundary guarantee |
+| 1 | `0..(9 - correctDifference)` | `0..9` | `subtrahend + correctDifference` (`<= 9`) | No borrowing — `minuend <= 9` always, same construction as addition's Grade 1 sum-boundary guarantee |
 | 2 | `max(1, 10 - correctDifference)..9` | `1..9` | `subtrahend + correctDifference` (`>= 10`) | Borrowing required — `minuend >= 10` always |
 | 3 | `0..9` (one-digit) | two-digit (`10..99`), ones digit `<= 9 - subtrahend`, tens digit `1..9` | `subtrahend + correctDifference` (two-digit, no carry into tens) | No borrowing |
 | 4 | two-digit (`10..99`), ones digit forces total ones-sum `>= 10` | two-digit (`10..99`), ones digit forces total ones-sum `>= 10` | `subtrahend + correctDifference` | Borrowing required (ones place) |
@@ -74,7 +74,7 @@ always non-negative) — there is no separate non-negativity check to add.
 
 ### Multiplication
 
-| Tier | `factorA` range | `factorB` range | Result range | Invariant enforced |
+| Grade | `factorA` range | `factorB` range | Result range | Invariant enforced |
 |---|---|---|---|---|
 | 1 | `0..2` | `0..2` | `0..4` | Both factors drawn from `0..2` |
 | 2 | `0..5` | `0..5` | `0..25` | Both factors drawn from `0..5` |
@@ -82,9 +82,9 @@ always non-negative) — there is no separate non-negativity check to add.
 | 4 | `0..12` | `0..12` | `0..144` | Both factors drawn from `0..12` (extended times tables) |
 | 5 | `11..20` | `0..9` | `0..180` | `factorA` always two-digit (11–20); `factorB` always single-digit (0–9); result MAY be up to three digits (research.md #4 / spec Clarifications) |
 
-### Division (same fact families as the matching multiplication tier, per FR-001b/FR-003; `divisor` never 0, per research.md #3)
+### Division (same fact families as the matching multiplication grade, per FR-001b/FR-003; `divisor` never 0, per research.md #3)
 
-| Tier | `divisor` range | `correctQuotient` range | `dividend` range | Invariant enforced |
+| Grade | `divisor` range | `correctQuotient` range | `dividend` range | Invariant enforced |
 |---|---|---|---|---|
 | 1 | `1..2` | `0..2` | `0..4` | `divisor` excludes 0; `dividend = divisor * correctQuotient` exactly |
 | 2 | `1..5` | `0..5` | `0..25` | Same pattern |
@@ -101,7 +101,7 @@ in each package produces:
 // mental-subtraction
 {
   competencyId: "math.subtraction.mental",
-  tier: question.tier,
+  grade: question.grade,
   correct,
   timeMs,
   timestamp,
@@ -111,7 +111,7 @@ in each package produces:
 // mental-multiplication
 {
   competencyId: "math.multiplication.mental",
-  tier: question.tier,
+  grade: question.grade,
   correct,
   timeMs,
   timestamp,
@@ -121,7 +121,7 @@ in each package produces:
 // mental-division
 {
   competencyId: "math.division.mental",
-  tier: question.tier,
+  grade: question.grade,
   correct,
   timeMs,
   timestamp,
@@ -140,9 +140,9 @@ and is populated with whatever the caller measured.
   Plugin<SubtractionQuestion, number>`, `mentalMultiplicationPlugin:
   Plugin<MultiplicationQuestion, number>`, and `mentalDivisionPlugin: Plugin<DivisionQuestion,
   number>` type-check against that package's `Plugin` interface with no changes there (FR-011).
-- `SubtractionSession.questions[*].tier` / `MultiplicationSession.questions[*].tier` /
-  `DivisionSession.questions[*].tier` are always equal to their session's own `tier` — enforced by
-  each `createSession` always calling its generator with its own `tier` argument, never a
+- `SubtractionSession.questions[*].grade` / `MultiplicationSession.questions[*].grade` /
+  `DivisionSession.questions[*].grade` are always equal to their session's own `grade` — enforced by
+  each `createSession` always calling its generator with its own `grade` argument, never a
   per-question override (mirrors 002's precedent).
 - `math.division.mental` declares `math.multiplication.mental` as a soft prerequisite, and
   `math.subtraction.mental` declares `math.addition.mental` as a soft prerequisite (FR-012), in the

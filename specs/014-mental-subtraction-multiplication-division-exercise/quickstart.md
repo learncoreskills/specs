@@ -29,13 +29,13 @@ npm run coverage --workspace packages/exercises/mental-division         # must b
 
 ## Validation scenarios (map to spec.md Acceptance Scenarios)
 
-### Scenario 1 — a 10-question subtraction session at a fixed tier, immediate feedback (User Story 1, AS-1/AS-2/AS-3)
+### Scenario 1 — a 10-question subtraction session at a fixed grade, immediate feedback (User Story 1, AS-1/AS-2/AS-3)
 
 ```ts
 import { createSession, mentalSubtractionPlugin, createMasterySignal } from "@learncoreskills/mental-subtraction";
 
 const session = createSession(1, 123);
-// Expect: session.tier === 1, session.questions.length === 10
+// Expect: session.grade === 1, session.questions.length === 10
 
 for (const question of session.questions) {
   const { correct } = mentalSubtractionPlugin.validateAnswer(question, question.correctDifference);
@@ -48,13 +48,13 @@ for (const question of session.questions) {
 }
 ```
 
-### Scenario 2 — a 10-question multiplication session at a fixed tier, immediate feedback (User Story 2, AS-1/AS-2/AS-3)
+### Scenario 2 — a 10-question multiplication session at a fixed grade, immediate feedback (User Story 2, AS-1/AS-2/AS-3)
 
 ```ts
 import { createSession, mentalMultiplicationPlugin, createMasterySignal } from "@learncoreskills/mental-multiplication";
 
 const session = createSession(1, 123);
-// Expect: session.tier === 1, session.questions.length === 10
+// Expect: session.grade === 1, session.questions.length === 10
 
 for (const question of session.questions) {
   const { correct } = mentalMultiplicationPlugin.validateAnswer(question, question.correctProduct);
@@ -67,13 +67,13 @@ for (const question of session.questions) {
 }
 ```
 
-### Scenario 3 — a 10-question division session at a fixed tier, immediate feedback (User Story 3, AS-1/AS-2/AS-3)
+### Scenario 3 — a 10-question division session at a fixed grade, immediate feedback (User Story 3, AS-1/AS-2/AS-3)
 
 ```ts
 import { createSession, mentalDivisionPlugin, createMasterySignal } from "@learncoreskills/mental-division";
 
 const session = createSession(1, 123);
-// Expect: session.tier === 1, session.questions.length === 10, every question.divisor !== 0
+// Expect: session.grade === 1, session.questions.length === 10, every question.divisor !== 0
 
 for (const question of session.questions) {
   const { correct } = mentalDivisionPlugin.validateAnswer(question, question.correctQuotient);
@@ -86,7 +86,7 @@ for (const question of session.questions) {
 }
 ```
 
-### Scenario 4 — tier definitions match FR-001b for multiplication and division together (User Story 4, AS-1/AS-2)
+### Scenario 4 — grade definitions match FR-001b for multiplication and division together (User Story 4, AS-1/AS-2)
 
 ```ts
 import { generateMultiplicationQuestion } from "@learncoreskills/mental-multiplication";
@@ -106,9 +106,9 @@ const div3 = generateDivisionQuestion(3, 7);
 import { generateSubtractionQuestion } from "@learncoreskills/mental-subtraction";
 
 for (let seed = 0; seed < 1000; seed++) {
-  for (const tier of [1, 2, 3, 4, 5] as const) {
-    const q = generateSubtractionQuestion(tier, seed);
-    // Expect: q.correctDifference >= 0 for every (tier, seed) tried — constructed this way
+  for (const grade of [1, 2, 3, 4, 5] as const) {
+    const q = generateSubtractionQuestion(grade, seed);
+    // Expect: q.correctDifference >= 0 for every (grade, seed) tried — constructed this way
     // (reusing addition's proven-non-negative operandA), not filtered.
     // Expect: q.minuend === q.subtrahend + q.correctDifference.
   }
@@ -119,15 +119,15 @@ for (let seed = 0; seed < 1000; seed++) {
 
 ```ts
 for (let seed = 0; seed < 1000; seed++) {
-  for (const tier of [1, 2, 3, 4, 5] as const) {
-    const q = generateDivisionQuestion(tier, seed);
-    // Expect: q.divisor !== 0 for every (tier, seed) tried — constructed this way, not filtered.
+  for (const grade of [1, 2, 3, 4, 5] as const) {
+    const q = generateDivisionQuestion(grade, seed);
+    // Expect: q.divisor !== 0 for every (grade, seed) tried — constructed this way, not filtered.
     // Expect: q.dividend % q.divisor === 0 (exact quotient, no remainder).
   }
 }
 ```
 
-### Edge case — tier 5 allows three-digit multiplication/division results without overflowing the defined range
+### Edge case — grade 5 allows three-digit multiplication/division results without overflowing the defined range
 
 ```ts
 for (let seed = 0; seed < 1000; seed++) {

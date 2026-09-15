@@ -28,7 +28,7 @@ engine/mastery/UI source files.
 
 1. **Given** a new plugin module implementing the plugin interface, **When** it is added to the
    plugin registry, **Then** it becomes available to the app with no other code changes.
-2. **Given** two plugins training the same competency at different tiers, **When** either emits a
+2. **Given** two plugins training the same competency at different grades, **When** either emits a
    mastery signal, **Then** the signal has an identical shape regardless of which plugin produced
    it.
 
@@ -43,11 +43,11 @@ seed/state, so plugin behavior can be unit-tested reliably.
 is trust-critical and must be reproducible — this cannot be retrofitted cheaply once plugins ship.
 
 **Independent Test**: Can be tested by calling a plugin's question generator twice with the same
-seed/tier and asserting identical output.
+seed/grade and asserting identical output.
 
 **Acceptance Scenarios**:
 
-1. **Given** a fixed seed and tier, **When** `generateQuestion` is called twice, **Then** it
+1. **Given** a fixed seed and grade, **When** `generateQuestion` is called twice, **Then** it
    returns the same question both times.
 2. **Given** a question and a candidate answer, **When** `validateAnswer` is called, **Then** it
    returns the same correctness result every time for the same inputs.
@@ -58,8 +58,8 @@ seed/tier and asserting identical output.
 
 - What happens when a plugin is registered twice (duplicate id) in the manifest? Registration
   must fail loudly (e.g. a startup error), not silently keep one and drop the other.
-- What happens when a plugin is asked to generate a question for a tier its competency doesn't
-  define? Must be rejected rather than silently clamped to a nearby tier.
+- What happens when a plugin is asked to generate a question for a grade its competency doesn't
+  define? Must be rejected rather than silently clamped to a nearby grade.
 - What happens when a plugin declares a competency id that doesn't exist in the competency model?
   Must fail validation rather than emit orphaned mastery signals.
 
@@ -70,16 +70,16 @@ seed/tier and asserting identical output.
 - **FR-001**: System MUST let a plugin declare the competency/competencies it trains, referencing
   `specs/001-competency-model/spec.md`.
 - **FR-002**: System MUST require a plugin's difficulty levels to be expressed in terms of the
-  trained competency's own integer tier scale (1..N) — a plugin MUST NOT invent its own tier
+  trained competency's own integer grade scale (1..N) — a plugin MUST NOT invent its own grade
   scale.
 - **FR-003**: System MUST require every plugin to implement deterministic question generation
-  (same seed/tier → same question) and deterministic answer validation.
+  (same seed/grade → same question) and deterministic answer validation.
 - **FR-004**: System MUST require every plugin to implement scoring and, where appropriate,
   timing capture.
 - **FR-005**: System MUST require every plugin to emit mastery signals in a single shared shape,
   consumed identically by `specs/003-mastery-engine/spec.md` regardless of which plugin produced
   them:
-  `{ competencyId, tier (1..N), correct: boolean, timeMs: number, timestamp, questionId }`.
+  `{ competencyId, grade (1..N), correct: boolean, timeMs: number, timestamp, questionId }`.
 - **FR-006**: System MUST allow a plugin to optionally expose a printable question format (feeds
   `specs/007-printable-worksheets/spec.md`) without requiring it.
 - **FR-007**: System MUST support registering a new plugin via a single static manifest/registry
@@ -93,7 +93,7 @@ seed/tier and asserting identical output.
   Plugin {
     id: string
     competencyIds: string[]
-    generateQuestion(tier: 1..N, seed) -> Question   // deterministic given seed
+    generateQuestion(grade: 1..N, seed) -> Question   // deterministic given seed
     validateAnswer(question, answer) -> { correct: boolean }
     toPrintable(question) -> PrintableQuestion        // optional
   }
@@ -103,7 +103,7 @@ seed/tier and asserting identical output.
   plain TypeScript interface inside `packages/core/plugin-engine`, called directly (in-process) by
   the React app — there is no network boundary between the engine and its caller, so
   `validateAnswer` can simply compare against the `Question`'s own correct-answer field rather
-  than needing any answer-hiding or session mechanism. Determinism (same seed/tier → same
+  than needing any answer-hiding or session mechanism. Determinism (same seed/grade → same
   question) is still required, purely for testability (Constitution Principle VI), not to protect
   a network response.
 
@@ -112,7 +112,7 @@ seed/tier and asserting identical output.
 - **Plugin**: id, competencyIds[], question generator, answer validator, optional printable
   formatter.
 - **Question**: plugin-defined shape, opaque to the engine/mastery layer beyond its id.
-- **MasterySignal**: `{ competencyId, tier, correct, timeMs, timestamp, questionId }` — the one
+- **MasterySignal**: `{ competencyId, grade, correct, timeMs, timestamp, questionId }` — the one
   shape every plugin emits, defined in FR-005.
 
 ## Success Criteria *(mandatory)*

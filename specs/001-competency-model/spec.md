@@ -12,7 +12,7 @@
 
 ### User Story 1 - Stable target for mastery tracking (Priority: P1)
 
-As the mastery engine, I need a stable competency identifier and a shared difficulty-tier scale
+As the mastery engine, I need a stable competency identifier and a shared difficulty-grade scale
 to record and query a child's progress against, so mastery percentages are comparable and
 consistent over time and across the exercise plugins that train the same competency.
 
@@ -20,14 +20,14 @@ consistent over time and across the exercise plugins that train the same compete
 practice, curriculum content) can be built until competencies exist as an addressable, stable
 concept. This is the foundation the whole build order depends on.
 
-**Independent Test**: Can be fully tested by defining a handful of competencies with mock tiers,
+**Independent Test**: Can be fully tested by defining a handful of competencies with mock grades,
 recording mock mastery signals against them, and confirming the records reference a competency +
-tier pair unambiguously with no collisions.
+grade pair unambiguously with no collisions.
 
 **Acceptance Scenarios**:
 
-1. **Given** a competency `math.addition.mental` with 5 tiers, **When** a mastery signal is
-   recorded against tier 3, **Then** it is stored against that exact competency+tier pair.
+1. **Given** a competency `math.addition.mental` with 5 grades, **When** a mastery signal is
+   recorded against grade 3, **Then** it is stored against that exact competency+grade pair.
 2. **Given** a competency with prerequisite competencies listed, **When** the recommendation
    logic reads it, **Then** it can use those prerequisites as a hint without being blocked from
    letting a child attempt the competency directly.
@@ -58,8 +58,8 @@ must be true from the first competency defined, or the model will need a breakin
 
 - What happens when two competencies list each other as mutual/circular prerequisites? The model
   must allow this to be detected and rejected at content-authoring time, not silently accepted.
-- How does the system handle a competency with only 1 tier versus the typical 5? The model must
-  not assume every competency has the same tier count.
+- How does the system handle a competency with only 1 grade versus the typical 5? The model must
+  not assume every competency has the same grade count.
 - What happens if a competency has zero prerequisites? This is the normal case for foundational
   competencies (e.g. single-digit number sense) and must not require a placeholder value.
 
@@ -73,12 +73,12 @@ must be true from the first competency defined, or the model will need a breakin
   content, never as a hardcoded string baked into the identifier or data model.
 - **FR-003**: System MUST associate every competency with exactly one subject (e.g.
   "mathematics").
-- **FR-004**: System MUST associate every competency with a target Level (1–5).
+- **FR-004**: System MUST associate every competency with a target Grade (1–5).
 - **FR-005**: System MUST allow a competency to declare zero or more prerequisite competencies.
   Prerequisites are a soft recommendation signal only (consumed by
   `specs/005-daily-practice/spec.md`) and MUST NEVER hard-block a child from attempting a
   competency directly.
-- **FR-006**: System MUST represent a competency's difficulty as a small, fixed integer tier
+- **FR-006**: System MUST represent a competency's difficulty as a small, fixed integer grade
   scale (1..N, typically N=5), owned by the competency itself. Exercise plugins map their own
   question-generation logic onto this shared scale rather than inventing their own (see
   `specs/004-exercise-plugin-engine/spec.md`).
@@ -89,7 +89,7 @@ must be true from the first competency defined, or the model will need a breakin
 ### Key Entities
 
 - **Competency**: unique id (permanent slug), translatable name/description, subject reference,
-  target Level (1–5), tier count (1..N), zero or more prerequisite competency ids.
+  target Grade (1–5), grade count (1..N), zero or more prerequisite competency ids.
 - **Subject**: id, translatable name — the grouping a competency belongs to (mathematics is the
   first and only subject built).
 

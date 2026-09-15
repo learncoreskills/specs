@@ -26,20 +26,20 @@ npm run coverage --workspace packages/core/plugin-engine   # must be >= 95% line
 ### Scenario 1 — a new plugin registers with zero core changes (User Story 1, AS-1 / SC-001)
 
 ```ts
-import { createRegistry, isValidTier, type Plugin } from "@learncoreskills/plugin-engine";
+import { createRegistry, isValidGrade, type Plugin } from "@learncoreskills/plugin-engine";
 
 const competencies = [
   { id: "math.addition.mental", nameKey: "...", descriptionKey: "...", subjectId: "mathematics",
-    level: 1, tierCount: 5, prerequisiteIds: [] },
+    targetGrade: 1, gradeCount: 5, prerequisiteIds: [] },
 ];
 
 // A trivial no-op/echo plugin — proves US1 without depending on 002's real implementation.
 const echoPlugin: Plugin<{ id: string; value: number }, number> = {
   id: "echo",
   competencyIds: ["math.addition.mental"],
-  generateQuestion(tier, seed) {
-    if (!isValidTier(competencies[0], tier)) throw new Error("invalid tier");
-    return { id: `echo-${tier}-${seed}`, value: seed };
+  generateQuestion(grade, seed) {
+    if (!isValidGrade(competencies[0], grade)) throw new Error("invalid grade");
+    return { id: `echo-${grade}-${seed}`, value: seed };
   },
   validateAnswer(question, answer) {
     return { correct: answer === question.value };
@@ -58,10 +58,10 @@ const registry = createRegistry([echoPlugin], competencies);
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
 function toMasterySignal(
-  competencyId: string, tier: number, question: { id: string },
+  competencyId: string, grade: number, question: { id: string },
   correct: boolean, timeMs: number,
 ): MasterySignal {
-  return { competencyId, tier, correct, timeMs, timestamp: Date.now(), questionId: question.id };
+  return { competencyId, grade, correct, timeMs, timestamp: Date.now(), questionId: question.id };
 }
 // Expect: the same toMasterySignal shape is produced whether the underlying plugin is `echoPlugin`
 // above or `002-mental-addition-exercise`'s real plugin — the MasterySignal type itself is what
@@ -73,7 +73,7 @@ function toMasterySignal(
 ```ts
 const q1 = echoPlugin.generateQuestion(2, 42);
 const q2 = echoPlugin.generateQuestion(2, 42);
-// Expect: deepEqual(q1, q2) — same seed/tier always returns the same question (FR-003, SC-003).
+// Expect: deepEqual(q1, q2) — same seed/grade always returns the same question (FR-003, SC-003).
 
 const r1 = echoPlugin.validateAnswer(q1, 42);
 const r2 = echoPlugin.validateAnswer(q1, 42);
@@ -90,14 +90,14 @@ const dup: Plugin = { ...echoPlugin, id: "echo" };
 // { kind: "duplicate-plugin-id", id: "echo" }.
 ```
 
-### Edge case — a tier the competency doesn't define is rejected
+### Edge case — a grade the competency doesn't define is rejected
 
 ```ts
-// competencies[0].tierCount === 5
-isValidTier(competencies[0], 6);   // false
-isValidTier(competencies[0], 0);   // false
-isValidTier(competencies[0], 1.5); // false
-isValidTier(competencies[0], 3);   // true
+// competencies[0].gradeCount === 5
+isValidGrade(competencies[0], 6);   // false
+isValidGrade(competencies[0], 0);   // false
+isValidGrade(competencies[0], 1.5); // false
+isValidGrade(competencies[0], 3);   // true
 ```
 
 ### Edge case — unknown competency reference fails validation
@@ -112,4 +112,4 @@ const badPlugin: Plugin = { ...echoPlugin, id: "bad", competencyIds: ["does.not.
 ## Expected outcome
 
 All scenarios above pass as Vitest unit tests in `packages/core/plugin-engine/tests/`, with 95%+
-line/branch coverage on `src/tier.ts`, `src/registry.ts`, and `src/index.ts` (ADR-0004 hard gate).
+line/branch coverage on `src/grade.ts`, `src/registry.ts`, and `src/index.ts` (ADR-0004 hard gate).

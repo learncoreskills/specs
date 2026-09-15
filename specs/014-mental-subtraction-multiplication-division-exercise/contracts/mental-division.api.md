@@ -10,14 +10,14 @@ by its own test suite.
 import type { Question, MasterySignal } from "@learncoreskills/plugin-engine";
 
 export interface DivisionQuestion extends Question {
-  tier: 1 | 2 | 3 | 4 | 5;
+  grade: 1 | 2 | 3 | 4 | 5;
   dividend: number;
   divisor: number;
   correctQuotient: number;
 }
 
 export interface DivisionSession {
-  tier: 1 | 2 | 3 | 4 | 5;
+  grade: 1 | 2 | 3 | 4 | 5;
   questions: DivisionQuestion[]; // always length 10
 }
 ```
@@ -26,22 +26,22 @@ export interface DivisionSession {
 
 ```ts
 /**
- * Deterministic: same (tier, seed) always returns a deep-equal DivisionQuestion. Constructs
- * divisor/quotient per FR-001's tier table directly, so dividend = divisor * correctQuotient
+ * Deterministic: same (grade, seed) always returns a deep-equal DivisionQuestion. Constructs
+ * divisor/quotient per FR-001's grade table directly, so dividend = divisor * correctQuotient
  * exactly and divisor is never 0 (FR-003) — never generates-then-filters. See data-model.md
- * "Tier Rules". Throws if tier is not an integer in 1..5.
+ * "Grade Rules". Throws if grade is not an integer in 1..5.
  */
-export function generateDivisionQuestion(tier: 1 | 2 | 3 | 4 | 5, seed: number): DivisionQuestion;
+export function generateDivisionQuestion(grade: 1 | 2 | 3 | 4 | 5, seed: number): DivisionQuestion;
 
 /**
- * Deterministic: same (tier, seed) always returns a deep-equal DivisionSession with exactly 10
- * questions, all at the given tier. Throws if tier is not an integer in 1..5.
+ * Deterministic: same (grade, seed) always returns a deep-equal DivisionSession with exactly 10
+ * questions, all at the given grade. Throws if grade is not an integer in 1..5.
  */
-export function createSession(tier: 1 | 2 | 3 | 4 | 5, seed: number): DivisionSession;
+export function createSession(grade: 1 | 2 | 3 | 4 | 5, seed: number): DivisionSession;
 
 /**
  * Pure. Produces exactly the shared MasterySignal shape from 004-exercise-plugin-engine, sourcing
- * competencyId ("math.division.mental") /tier/questionId from the given question.
+ * competencyId ("math.division.mental") /grade/questionId from the given question.
  */
 export function createMasterySignal(
   question: DivisionQuestion,
@@ -67,7 +67,7 @@ export const mentalDivisionPlugin: Plugin<DivisionQuestion, number>;
 - **`mentalDivisionPlugin` conforms to `004-exercise-plugin-engine`'s `Plugin` interface without
   redefining it** (FR-011) — `apps/web` (or a test) can pass it directly to
   `createRegistry`/`validatePluginRegistry` from `@learncoreskills/plugin-engine`.
-- **`divisor` is never 0, by construction, for every tier** (FR-003) — this is asserted directly in
+- **`divisor` is never 0, by construction, for every grade** (FR-003) — this is asserted directly in
   `generateDivisionQuestion`, not filtered post hoc.
 - **No dependency on `mental-multiplication`, `mental-subtraction`, or `mental-addition`.** The
   competency-level prerequisite (FR-012) lives in curriculum content (`001-competency-model`), not
