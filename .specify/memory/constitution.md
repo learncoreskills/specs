@@ -1,5 +1,28 @@
 <!--
 Sync Impact Report
+Version change: 1.4.0 → 1.5.0
+Modified principles: none
+Added sections: none
+Removed sections: none
+Updated sections:
+  - Product Constraints — added a narrow, explicit exception to the mathematics-only clause: a
+    purely illustrative, read-only "whole-child skill map" visualization (e.g. a radar/spider
+    chart spanning all domains in `docs/product/PRIMARY-SKILLS-FRAMEWORK.md`) may render in the
+    parent-facing advancement report, showing non-mathematics domains as explicit "not tracked
+    yet" placeholders. This is a UI/documentation-scope exception only — it does not lift the
+    mathematics-only constraint for actual product functionality (exercises, mastery tracking,
+    competency content, new subject data models) in any subject besides mathematics. MINOR: a new
+    constraint carve-out, narrowly scoped, not a removal or redefinition of the existing
+    constraint.
+Templates requiring updates:
+  - .specify/templates/plan-template.md ⚠ pending manual review against these principles
+  - .specify/templates/spec-template.md ⚠ pending manual review against these principles
+  - .specify/templates/tasks-template.md ⚠ pending manual review against these principles
+Follow-up TODOs: none.
+-->
+
+<!--
+Sync Impact Report (previous amendment)
 Version change: 1.3.0 → 1.4.0
 Modified principles: none
 Added sections: none
@@ -147,6 +170,15 @@ accessible mastery platform; the business model exists to sustain that mission, 
   for grades 1–5; parent/teacher-facing UI (dashboards, account/profile management, reports) MUST
   use a calm, professional visual language — see `docs/product/vision.md` ("Look & feel") for the
   full intent. Concrete design tokens remain a UI implementation detail, not fixed here.
+* **Exception to the mathematics-only constraint (illustrative only):** the parent-facing
+  advancement report MAY render a purely illustrative, read-only "whole-child skill map" spanning
+  every domain in `docs/product/PRIMARY-SKILLS-FRAMEWORK.md`, not only mathematics. This exception
+  is strictly limited to that visualization: domains other than mathematics MUST be shown as
+  explicit "not tracked yet" placeholders, backed by no real data, no mastery computation, no new
+  competency/subject data model, and no exercises. It MUST NOT be read as lifting the
+  mathematics-only constraint for any actual product functionality in another subject — only
+  mathematics gets real tracked data until the mathematics product is proven and another subject
+  is deliberately brought into scope.
 
 ## Development Workflow
 
@@ -188,4 +220,4 @@ Amending this document requires updating the version and "Last Amended" date bel
 the change in a Sync Impact Report comment at the top of this file at amendment time (the report is
 scratch material for human review and may be removed once reviewed).
 
-**Version**: 1.4.0 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-09-13
+**Version**: 1.5.0 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-09-15

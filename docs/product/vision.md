@@ -322,6 +322,8 @@ Everything else should support it.
 ## Related documents
 
 * Curriculum detail: `docs/product/CURRICULUM.md`
+* Full cross-subject skills framework (long-horizon reference, not MVP scope):
+  `docs/product/PRIMARY-SKILLS-FRAMEWORK.md`
 * Technical architecture: `docs/architecture/ARCHITECTURE.md`
 * Mastery algorithm: `specs/003-mastery-engine/spec.md`
 * Exercise plugin contract: `specs/004-exercise-plugin-engine/spec.md`
