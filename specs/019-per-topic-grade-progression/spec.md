@@ -129,7 +129,15 @@ User Story 2) without any manual input.
 
 ---
 
-### User Story 4 - Home screen shows topic + grade + score together (Priority: P2)
+### User Story 4 - Home screen shows topic + grade + score together (Priority: P2) — SUPERSEDED 2026-09-16
+
+> **Superseded**: as of 2026-09-16, this per-topic mastery tag row was removed from the Mathematics
+> subject page (it had migrated there from the home screen per 022-home-subjects-navigation). In
+> practice it added little value alongside the syllabus view introduced by
+> 024-syllabus-competency-score, which already surfaces each competency's Passed/Not-yet status per
+> grade. FR-010 and FR-011 below, and SC-005, are no longer enforced; this section is kept for
+> historical record only. The `TopicMasteryTags` component and its tests remain in the codebase,
+> unused by any page, in case this display is wanted again in a different form.
 
 As a parent or child looking at the main screen, I want to see, for each topic I've practiced, a
 compact tag showing both its current grade and its mastery score together, instead of a single
@@ -263,13 +271,13 @@ name and grade for that specific question.
 - **FR-009**: The practice-session picker MUST present only a topic selector (one checkbox per
   topic) and MUST NOT present any grade/level selector; each checked topic's session questions MUST
   be generated at that topic's own current current grade (FR-004/FR-006) automatically.
-- **FR-010**: The main/home screen MUST display, for each topic the child has attempted at least
-  once, a single tag-style indicator combining that topic's name, its current grade, and its
-  mastery score (or a clear "not enough attempts yet" indicator when the topic has fewer than the
-  minimum qualifying attempts at its current grade) — replacing the prior single hardcoded
-  "[Topic] mastery: X%" display.
-- **FR-011**: The main/home screen MUST NOT display a mastery tag for any topic the child has never
-  attempted.
+- **FR-010** *(superseded 2026-09-16, see User Story 4)*: The main/home screen MUST display, for
+  each topic the child has attempted at least once, a single tag-style indicator combining that
+  topic's name, its current grade, and its mastery score (or a clear "not enough attempts yet"
+  indicator when the topic has fewer than the minimum qualifying attempts at its current grade) —
+  replacing the prior single hardcoded "[Topic] mastery: X%" display.
+- **FR-011** *(superseded 2026-09-16, see User Story 4)*: The main/home screen MUST NOT display a
+  mastery tag for any topic the child has never attempted.
 - **FR-012**: During an active practice session, each question presented to the child MUST be
   accompanied by a visible indicator of that specific question's own topic name and grade,
   including in a mixed session where consecutive questions belong to different topics and/or
@@ -316,9 +324,9 @@ name and grade for that specific question.
 - **SC-004**: Two topics practiced by the same child can independently reach current grades that
   differ from each other by up to the full width of the grade scale (e.g. one topic at Grade 1
   while another is at Grade 5) with no cross-topic interference.
-- **SC-005**: 100% of home-screen mastery tags, when two or more topics have been practiced, show a
-  distinct topic name, grade, and score per topic — a parent/child can never mistake one topic's
-  tag for another's.
+- **SC-005** *(superseded 2026-09-16, see User Story 4)*: 100% of home-screen mastery tags, when two
+  or more topics have been practiced, show a distinct topic name, grade, and score per topic — a
+  parent/child can never mistake one topic's tag for another's.
 - **SC-006**: 100% of questions shown during a mixed session correctly display that specific
   question's own topic and grade, verified by comparing the displayed value against the question's
   underlying topic/grade for every question in a session.

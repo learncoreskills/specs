@@ -69,7 +69,9 @@ practice session, and confirming mastery is recorded exactly as it is today.
    the activity picker for that same subject is shown again.
 3. **Given** a completed practice session on the Mathematics page, **When** the per-topic
    mastery tags are checked, **Then** they reflect the session's results the same way they do
-   today.
+   today. *(Superseded 2026-09-16: the per-topic mastery tag row was removed from the Mathematics
+   page — see 019-per-topic-grade-progression User Story 4. Mastery signals are still recorded
+   the same way; only this on-page tag display was dropped.)*
 
 ---
 
@@ -119,7 +121,9 @@ again.
   that subject.
 - **FR-005**: A subject's page MUST contain the activity picker and practice-session flow
   currently on the home page (009-v1-app-shell), unchanged in behavior — the same activity
-  list, difficulty/grade handling, mastery-signal recording, and per-topic mastery tags.
+  list, difficulty/grade handling, and mastery-signal recording. *(The "per-topic mastery tags"
+  clause of this requirement is superseded 2026-09-16 — see
+  019-per-topic-grade-progression User Story 4; that display was removed from the subject page.)*
 - **FR-006**: Completing a practice session on a subject's page MUST return to that subject's
   activity picker, not to the home page.
 - **FR-007**: A subject's page MUST provide a control that returns the user to the home page.
@@ -148,8 +152,9 @@ again.
 - **SC-002**: The home page never displays practice-session UI (questions or answer input) at
   any point, verified across the empty-state, single-child, and multi-child cases.
 - **SC-003**: Every existing practice-loop behavior (activity picking, difficulty handling,
-  mastery recording, per-topic mastery tags) continues to pass its existing tests once those
-  tests are updated only for the new navigation path, with no behavioral regression.
+  mastery recording) continues to pass its existing tests once those tests are updated only for
+  the new navigation path, with no behavioral regression. *(The "per-topic mastery tags" clause of
+  this criterion is superseded 2026-09-16 — see 019-per-topic-grade-progression User Story 4.)*
 - **SC-004**: Opening a subject's page with no active child, or for an unknown subject,
   reliably returns the user to a working home page rather than an error or blank page, in 100%
   of attempts.
