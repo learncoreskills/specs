@@ -57,21 +57,26 @@ npm run dev --workspace=apps/web
    subjects are listed as links (not just Mathematics), each with a real label (e.g. "Science",
    "Money" — not a raw `domainKey` like `money-financial-literacy`) (SC-001).
 2. Click a non-Mathematics subject, e.g. Science. **Expected**: its page loads at
-   `/subjects/science` with Practice and Syllabus tabs (FR-008).
-3. On Science's Practice tab. **Expected**: a "coming soon" placeholder is shown, not an empty or
-   broken grade/activity picker (FR-009, User Story 2 Scenario 3).
-4. Switch to Science's Syllabus tab. **Expected**: the currently shown grade lists every skill item
-   that appears for Science at that grade in today's parent-page reference (cross-check by
-   temporarily comparing against `git show HEAD~1:apps/web/src/skillsFrameworkSkills.ts` or the
-   pre-change parent page if still reachable in a separate branch/checkout), same wording, same
-   row header style as Mathematics (label + "Reference" summary line), each showing "Coming soon"
-   (User Story 1 Scenario 1, User Story 2 Scenario 2).
+   `/subjects/science`, opening on the Syllabus tab by default (FR-008a, amendment 2), with
+   Practice reachable as the second tab (FR-008).
+3. Switch to Science's Practice tab. **Expected**: a "coming soon" placeholder is shown, not an
+   empty or broken grade/activity picker (FR-009, User Story 2 Scenario 3).
+4. Back on Science's Syllabus tab (the default landing tab). **Expected**: the currently shown
+   grade lists every skill item that appears for Science at that grade in today's parent-page
+   reference (cross-check by temporarily comparing against
+   `git show HEAD~1:apps/web/src/skillsFrameworkSkills.ts` or the pre-change parent page if still
+   reachable in a separate branch/checkout), same wording, same row header style as Mathematics
+   (label + "Reference" summary line), each showing "Coming soon" (User Story 1 Scenario 1, User
+   Story 2 Scenario 2).
 5. Use previous/next grade navigation on Science's syllabus. **Expected**: same disabled-at-ends
    behavior as Mathematics (User Story 1 Scenario 1, mirroring 024's existing behavior).
-6. Navigate to the Mathematics subject page. **Expected**: Practice tab (grade/activity picker) and
-   Syllabus tab (Passed/Not yet, real activity chips, Random control, click-through into practice)
-   all behave exactly as before this feature (User Story 1 Scenario 3, SC-004) — no visible
-   regression.
+6. Navigate to the Mathematics subject page. **Expected**: it also opens on the Syllabus tab by
+   default at the child's current grade (FR-008a); switching to the Practice tab shows the
+   grade/activity picker. Both tabs (Passed/Not yet, real activity chips, Random control,
+   click-through into practice on Syllabus; the picker on Practice) behave exactly as before this
+   feature aside from which one opens first (User Story 1 Scenario 3, SC-004) — no other visible
+   regression. Completing a practice session still returns to the Practice tab, not Syllabus
+   (022-home-subjects-navigation FR-007, unchanged by amendment 2).
 7. Navigate to the parent page (`/parent`). **Expected**: the "What your child will learn" heading
    and intro paragraph are still present and read the same as before; the old expandable
    subject-by-subject list is gone; a list of subject links is present instead, and clicking one
