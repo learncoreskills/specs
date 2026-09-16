@@ -54,6 +54,15 @@ export function buildReferenceSyllabusGrade(
   `SubjectPracticePage.tsx`/`SyllabusView.tsx` can select between the two with a single `kind`
   branch rather than two structurally different call patterns.
 
+> **Amendment (2026-09-16)**: `buildSyllabusGrade`/`toSyllabusRows` (the Mathematics-only path
+> described above) are superseded by `buildMathematicsSyllabusGrade` in `syllabus.ts`, which merges
+> the full `skillsFrameworkSkillsByDomain["mathematics"][tier]` reference list with real tracked
+> status wherever a `Competency.frameworkSkillId` names that tier's bullet index — this closes the
+> gap where Mathematics's syllabus tab, unlike every other subject, did not actually satisfy
+> FR-004/SC-002's item-count-parity requirement (e.g. Grade 2 had zero tracked competencies and was
+> unreachable; Grade 4 showed 2 of 33 reference items). See spec.md's "Session 2026-09-16
+> (amendment)" clarification.
+
 ### `SyllabusRow` (type, re-exported from `subjectSyllabus.ts`)
 
 See `data-model.md` for the full shape. Both this module's `buildReferenceSyllabusGrade` and a new

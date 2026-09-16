@@ -163,6 +163,56 @@ parent page to each subject's own page.
 
 ---
 
+## Phase 5b: Amendment (2026-09-16) — Mathematics item-count parity
+
+**Goal**: Fix a gap discovered after Phase 5 shipped: Mathematics's syllabus tab was left reading
+only `curriculum.ts`'s tracked competencies (per the original FR-007/Assumptions carve-out), so it
+did not actually satisfy FR-004/SC-002 — Grade 2 had zero tracked competencies (unreachable in
+grade navigation) and Grade 4 showed 2 of 33 reference items. See spec.md's "Session 2026-09-16
+(amendment)" clarification and data-model.md's "Amendment" section.
+
+- [X] T034 Add optional `frameworkSkillId?: string` to `Competency` in
+  `app/packages/core/competency-model/src/types.ts`, naming the
+  `` `${domainKey}.${tier}.${index}` `` framework bullet a competency represents.
+- [X] T035 In `app/apps/web/src/curriculum.ts`, set `frameworkSkillId` on all 26 non-baseline-absent
+  Mathematics competencies (10 "P" baselines + 16 Grade 1-5 competencies), matching each to its
+  closest `skillsFrameworkSkillsByDomain["mathematics"]` bullet; comment inline on the ~4 best-effort
+  matches (G1 mental addition/subtraction/multiplication/division) where the framework only
+  describes the skill at a coarser grain than the tracked competency.
+- [X] T036 Replace `buildSyllabusGrade`/`toSyllabusRows` in `app/apps/web/src/syllabus.ts` with
+  `buildMathematicsSyllabusGrade(signals, allCompetencies, tier, onSelectActivity)`: builds one row
+  per `skillsFrameworkSkillsByDomain["mathematics"][tier]` bullet (full parity, matching every other
+  subject), substituting a tracked competency's real Passed/Not-yet status and activity chips
+  wherever its `frameworkSkillId` matches that bullet's id; label is always the framework bullet
+  text now (not the short exercise name `skillLabelFor` returned before).
+- [X] T037 Update `app/apps/web/src/components/SubjectPracticePage.tsx`: `availableGradesFor`'s
+  `"tracked"` branch now derives from `skillsFrameworkSkillsByDomain["mathematics"]`, same as the
+  `"reference"` branch, instead of `allCompetencies.some(c => c.targetGrade === g)` — this is what
+  makes Grade 2 reachable again; the syllabus-row-building branch calls
+  `buildMathematicsSyllabusGrade` (T036) in place of the old two-call sequence.
+- [X] T038 [P] Rewrite `app/apps/web/src/syllabus.test.ts` against `buildMathematicsSyllabusGrade`:
+  row count matches `skillsFrameworkSkillsByDomain["mathematics"][tier].length` exactly; a bullet
+  with no matching competency renders `statusLabel: "Reference"`/`statusIcon: null`; a tracked
+  competency's `frameworkSkillId` match substitutes real Passed/Not-yet status; `passedTotal` counts
+  only tracked rows.
+- [X] T039 [P] Update `app/apps/web/src/components/SubjectPracticePage.test.tsx` and
+  `app/apps/web/src/App.test.tsx`: replace `.syllabus-entry-label` assertions expecting the old
+  short exercise-name text ("Addition", "Shape Recognition") with the full framework bullet text
+  ("Adds and subtracts within 20.", "Names circle, square, triangle, rectangle.") — activity-chip
+  button-name assertions (`{ name: /Addition/ }`) are unaffected, since chip labels still come from
+  `exercise.competencyLabels`/`exercise.label`, unrelated to the row label.
+- [X] T040 Run `app/scripts/validate.sh` (lint, typecheck, test, coverage) and fix any remaining
+  failures before considering this amendment complete.
+- [X] T041 Per this repo's `CLAUDE.md` three-repo workflow: add a short paragraph to today's
+  `../blog/YYYY-MM-DD-<slug>.md` post mentioning this fix (story-style, general audience, no
+  headings/implementation detail) — required before this amendment is considered complete.
+
+**Checkpoint**: Mathematics's syllabus tab shows every grade (including Grade 2) with the full
+framework item count per grade, matching every other subject, while rows backed by a real tracked
+competency keep showing live Passed/Not-yet status and activity chips exactly as before.
+
+---
+
 ## Phase 6: Polish & Cross-Cutting Concerns
 
 **Purpose**: Coverage, whole-repo regression, and the project's mandatory non-code steps.

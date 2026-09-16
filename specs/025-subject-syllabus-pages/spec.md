@@ -26,6 +26,23 @@ grade/activity picker."
 
 - Q: Non-math subjects need a page reachable at some URL (like /subjects/mathematics today), but the constitution forbids adding them as real Subject data-model records. How should these pages be identified/routed? → A: Reuse the existing `/subjects/:id` route, resolving non-math ids against the existing `skillsFrameworkDomains` list (by `domainKey`) when no real `Subject` record matches, kept clearly separate in code from the real `Subject`/`allSubjects` array used for Mathematics.
 
+### Session 2026-09-16 (amendment)
+
+- Q: Mathematics's syllabus tab was left reading only `curriculum.ts`'s tracked `Competency` list
+  (FR-007/FR-013, original Assumptions), which has no Grade 2 entries at all and only 2 of Grade
+  4's 33 reference skills — so Mathematics silently failed FR-004/SC-002's own item-count-parity
+  promise relative to the parent-page reference, and Grade 2 disappeared from grade navigation
+  entirely. How should Mathematics's syllabus tab satisfy FR-004/SC-002 like every other subject?
+  → A: For each grade, Mathematics's syllabus tab shows one row per skill listed in
+  `skillsFrameworkSkillsByDomain["mathematics"][tier]` (same full reference list every other
+  subject uses), so per-grade counts match the parent-page reference exactly, including Grade 2.
+  A row backed by a real tracked `Competency` keeps showing its live Passed/Not-yet status and
+  real activity chip(s), exactly as today. A row with no matching tracked `Competency` renders as
+  a "Reference" row (no Passed/Not-yet claim, "Coming soon" in place of chips) — identical in kind
+  to how every non-Mathematics row already renders, never a fabricated pass/fail status. This
+  supersedes FR-007/FR-013's original "Mathematics unchanged, reference rendering is for
+  non-Mathematics only" carve-out.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Browse any subject's syllabus from its own page (Priority: P1)
@@ -160,10 +177,12 @@ reachable (e.g. via a link list) from the parent page or home page.
   already configured to match that item (plus a Random control when more than one matches), exactly
   as Mathematics does today; when no activity matches, it MUST show "Coming soon" instead, with no
   clickable control.
-- **FR-007**: Mathematics's existing syllabus behavior (competency data source, live Passed/Not-yet
-  status via Competency Grade Score, real activity chips) MUST be unchanged by this feature — the
-  new generic syllabus rendering applies only to subjects without real competency-backed pass/fail
-  data.
+- **FR-007** *(superseded by the 2026-09-16 amendment — see Clarifications)*: Mathematics's syllabus
+  tab MUST show the full curriculum-framework reference list per grade, same as every other
+  subject (satisfying FR-004/SC-002 for Mathematics too), substituting live Passed/Not-yet status
+  via Competency Grade Score and real activity chips only where a tracked `Competency`'s
+  `frameworkSkillId` names that grade's bullet — a bullet with no matching tracked competency
+  renders as a "Reference" row identical in kind to a non-Mathematics row (FR-013).
 - **FR-008**: Each subject page MUST keep both a Practice tab and a Syllabus tab, for presentation
   consistency across all subjects.
 - **FR-009**: A subject's Practice tab MUST show a "coming soon" placeholder in place of the
@@ -180,7 +199,9 @@ reachable (e.g. via a link list) from the parent page or home page.
 - **FR-013**: This feature MUST NOT introduce real competency, subject, scoring, or exercise data for
   any subject other than Mathematics — non-Mathematics syllabus items remain static reference
   content, consistent with the constitution's illustrative-only exception for non-mathematics
-  domains.
+  domains. A Mathematics framework bullet with no matching tracked `Competency` (per the 2026-09-16
+  amendment) MUST render as a "Reference" row with no Passed/Not-yet claim — never a synthesized
+  status.
 - **FR-014**: The per-subject, per-grade syllabus item lists MUST be data-driven from the existing
   skills-framework source content (not hand-duplicated per subject page), so that a future edit to
   that source content is reflected on the subject page without separate maintenance.
@@ -208,9 +229,13 @@ reachable (e.g. via a link list) from the parent page or home page.
 - **SC-003**: A parent can still read the same introductory explanation of what the app covers on the
   parent page, and can reach every subject's detail from there, without the page requiring 20
   separate expand actions to locate any given subject's content.
-- **SC-004**: Mathematics's syllabus view (status, chips, Random) is observably identical before and
-  after this change — no regression in its existing acceptance criteria from 024-syllabus-
-  competency-score.
+- **SC-004** *(revised by the 2026-09-16 amendment)*: Mathematics's syllabus view keeps every
+  acceptance criterion from 024-syllabus-competency-score for rows backed by a tracked competency
+  (Passed/Not-yet status, real activity chips, Random control, click-through into practice) —
+  unchanged for those rows. What changes is coverage: every grade now also shows the framework
+  bullets that have no tracked competency yet, as "Reference" rows, so Mathematics satisfies
+  FR-004/SC-002 (item-count parity with the parent-page reference) exactly like every other
+  subject, instead of being the one exception.
 
 ## Assumptions
 
@@ -228,7 +253,11 @@ reachable (e.g. via a link list) from the parent page or home page.
   current absence of any exercise for any subject other than Mathematics — consistent with the
   constitution's mathematics-only product constraint — and is expected to change only if that
   constraint is revisited.
-- The Mathematics subject page's existing tab structure, syllabus data source (`curriculum.ts`
-  competencies), and Passed/Not-yet logic are reused unchanged; this feature adds a parallel,
-  simpler rendering path for subjects without that backing data, rather than modifying Mathematics's
-  path.
+- *(Superseded by the 2026-09-16 amendment)* The Mathematics subject page's existing tab structure,
+  syllabus data source (`curriculum.ts` competencies), and Passed/Not-yet logic are reused
+  unchanged; this feature adds a parallel, simpler rendering path for subjects without that backing
+  data, rather than modifying Mathematics's path. This assumption turned out to make Mathematics
+  the one subject that did NOT satisfy FR-004/SC-002's item-count-parity promise relative to the
+  parent-page reference (Grade 2 had zero tracked competencies and was unreachable; Grade 4 showed
+  2 of 33 reference items) — see the amendment clarification and FR-007/FR-013 above for the
+  corrected behavior.

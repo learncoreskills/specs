@@ -110,3 +110,27 @@ projection already behaves (024-syllabus-competency-score data-model.md, "State 
 Tab selection (Practice vs Syllabus) and current-grade navigation remain local component state in
 `SubjectPracticePage.tsx`, unchanged in kind by this feature — only the set of subjects that can
 reach the "syllabus" screen state grows from one to twenty.
+
+## Amendment (2026-09-16): `Competency.frameworkSkillId`
+
+Mathematics's syllabus tab originally kept reading only `curriculum.ts`'s tracked `Competency`
+list (unchanged by this feature per the original Assumptions section below), which turned out to
+silently violate FR-004/SC-002 for Mathematics itself: several grades (e.g. Grade 2) have zero
+tracked competencies and were unreachable in grade navigation, and others (e.g. Grade 4) showed a
+small fraction of the parent-page reference's item count.
+
+To fix this while still never fabricating a Passed/Not-yet status for an untracked skill, `Competency`
+(in `@learncoreskills/competency-model`) gains one new optional field:
+
+| Field | Type | Notes |
+|---|---|---|
+| frameworkSkillId | `string?` | `` `${domainKey}.${tier}.${index}` ``, same id scheme as `ReferenceSyllabusItem.id` above — names the exact framework bullet this competency represents. Omitted for a competency with no matching bullet (none exist today). |
+
+Mathematics's syllabus rows are now built the same way as every other subject's (full framework
+list, one row per bullet), with a row substituted for the tracked `Competency` wherever some
+competency's `frameworkSkillId` equals that row's `${domainKey}.${tier}.${index}` — see
+`buildMathematicsSyllabusGrade` in `syllabus.ts`. A handful of `frameworkSkillId` values are
+best-effort matches (documented inline in `curriculum.ts`) where the framework describes a skill at
+a coarser grain than the tracked competency (e.g. per-operation G1 mental-arithmetic fluency vs. a
+single "Adds and subtracts within 20" bullet) — this is a content-authoring judgment call, not a
+derivable 1:1 mapping, and may be revisited if the framework text itself is later split more finely.
