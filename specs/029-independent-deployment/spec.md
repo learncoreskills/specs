@@ -12,6 +12,19 @@ to deploy the framework and then deploy new subjects as plugins (the framework s
 deployed to take into account new subjects). blog, parent area, and documentation can also be
 seen as independent projects."
 
+## Clarifications
+
+### Session 2026-09-16
+
+- Q: When the deployed framework discovers a subject at runtime (FR-002), should a visitor's
+  browser ever need to fetch that subject's code/content live over the network as a separate
+  step (with a possible loading/unavailable state), or should the framework always end up
+  serving a fully self-contained, pre-composed site so a visitor never sees a subject-loading
+  step? → A: Live client-side fetch — the framework shell loads first and renders immediately;
+  each subject's bundle/content is then fetched by the browser at runtime (e.g. on navigating to
+  that subject), with a visible brief loading state and a visible "unavailable" state on
+  failure, consistent with the edge cases already in this spec.
+
 ## User Scenarios & Testing *(mandatory)*
 
 <!--
@@ -43,8 +56,8 @@ available" rather than crashing or showing stale/hardcoded subject content.
 
 1. **Given** the framework is built and deployed with no subjects deployed alongside it, **When**
    a visitor loads the site, **Then** the framework shell (navigation, profile/child switching,
-   parent area) renders correctly and communicates that no subjects are currently available,
-   without error.
+   parent area) renders and becomes usable immediately, without waiting on or attempting any
+   subject fetch, and communicates that no subjects are currently available, without error.
 2. **Given** a change made only inside the framework's own code, **When** it is deployed,
    **Then** no subject's own code, content, or deployed artifact needs to be rebuilt or
    redeployed for that change to take effect.
@@ -75,7 +88,9 @@ content) again requires no framework rebuild/redeploy.
 
 1. **Given** the framework is already deployed with no subjects present, **When** the mathematics
    subject is deployed as a separate step, **Then** it becomes available to visitors without any
-   framework rebuild or redeploy.
+   framework rebuild or redeploy: the framework shell continues to render immediately, and
+   navigating into mathematics triggers a live fetch of its bundle/content, showing a brief
+   loading state and then the practice UI.
 2. **Given** the mathematics subject is deployed and in use, **When** it is updated and
    redeployed on its own, **Then** a visitor sees the update and the framework's own deployed
    version/build is untouched.
@@ -144,9 +159,14 @@ views show it.
 ### Edge Cases
 
 - What does a visitor see if the framework is deployed but a subject fails to deploy or is
-  temporarily unavailable (e.g. a stale or broken subject artifact)? The framework MUST degrade
-  to reporting that subject as unavailable rather than crashing the whole site or showing another
-  subject's or stale content in its place.
+  temporarily unavailable (e.g. a stale or broken subject artifact)? The framework MUST show the
+  loading state (per FR-002a) while the fetch is in flight, then degrade to reporting that
+  subject as unavailable rather than crashing the whole site or showing another subject's or
+  stale content in its place.
+- What happens if a subject's live fetch (per FR-002) is slow or never resolves (e.g. a network
+  stall)? The visitor MUST continue to see the loading state (never a blank screen or a frozen
+  framework shell) and MUST eventually see an unavailable state rather than waiting indefinitely
+  with no feedback; the specific timeout threshold is a planning-phase decision.
 - What happens if two independently-deployed pieces (e.g. the framework and a subject) are built
   from incompatible versions of whatever contract connects them? This MUST be detectable (the
   framework MUST recognize an incompatible subject and refuse to load it with a clear
@@ -178,7 +198,14 @@ views show it.
   without any specific subject's code or content included in that build.
 - **FR-002**: The framework MUST be able to discover and load any number of independently
   deployed subjects (zero, one, or more) at runtime without requiring the framework's own build
-  to enumerate or reference them in advance.
+  to enumerate or reference them in advance. The framework shell (navigation, profile/child
+  switching, parent area) MUST render and become usable before any subject's own code/content is
+  fetched; a subject's code/content MUST be fetched by the visitor's browser as a separate,
+  visible step (e.g. on navigating into that subject), not pre-composed into the framework's own
+  delivered artifact.
+- **FR-002a**: While a subject's code/content is being fetched, the visitor MUST see a clear
+  loading state for that subject rather than a blank screen, a frozen framework shell, or another
+  subject's content.
 - **FR-003**: Each subject (mathematics today) MUST be independently buildable and deployable as
   a self-contained unit, separately from the framework and from any other subject.
 - **FR-004**: Deploying a new subject MUST NOT require rebuilding or redeploying the framework or
@@ -245,6 +272,10 @@ views show it.
 
 - **SC-001**: The framework can be built and deployed with zero subjects present and renders a
   working, error-free shell reporting no subjects available.
+- **SC-001a**: The framework shell becomes interactive without waiting on any subject fetch, and
+  navigating into a deployed subject shows a visible loading state followed by that subject's
+  content, measured against the existing single-build site's own load time as the baseline (no
+  perceptible regression in shell interactivity).
 - **SC-002**: After the framework is deployed once, the mathematics subject can be deployed,
   updated, and redeployed any number of times without a single framework rebuild or redeploy —
   verified by a deploy log/trail showing subject-only deploys with no corresponding framework
