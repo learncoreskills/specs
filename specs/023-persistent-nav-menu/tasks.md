@@ -377,6 +377,113 @@ active-child-removed edge case, and final validation against quickstart.md.
 
 ---
 
+## Phase 8: Menu-Restructure Amendment (2026-09-16)
+
+**Purpose**: Implements the spec.md Clarifications "amendment — menu restructure" session:
+FR-004/FR-011 (menu bar always shows child/grade and the single selected flag, without opening the
+menu), FR-006/FR-011a/FR-016 (Switch Kid and Switch Language become home-page cards styled like
+`SubjectsList`'s `.card`, not in-menu popovers), and FR-015 (child/grade and language flag are
+never among the controls collapsed on narrow screens). Supersedes T037's original popover-based
+narrow-screen handling for these two controls specifically.
+
+- [ ] T043 [P] In `apps/web/src/components/nav/AppNav.tsx`, move the active-child block (currently
+  inside `.app-nav-details-body`, lines ~66-82 per the pre-amendment component) out of the
+  `<details>`/`<summary>` disclosure and directly into `.app-nav-bar`, so the child name + grade
+  badge (or the "Add or choose a child" invite) render unconditionally on every page without
+  opening the menu (FR-004). Drop the inline "Switch kid" `<button>` and its `isSwitchKidOpen`
+  toggle/state from this component — switching now happens via a link (T045), not a popover.
+- [ ] T044 [P] In `apps/web/src/components/nav/AppNav.tsx`, replace the `<LanguageFlagControl>`
+  usage inside `.app-nav-details-body` with a single non-interactive flag indicator (the selected
+  language's flag + label only, from `useLanguagePreference()`) rendered directly in `.app-nav-bar`
+  next to the child block, so the current language is always visible without opening the menu
+  (FR-011). `LanguageFlagControl` itself (the full flag list) is no longer rendered inside
+  `AppNav` — it moves to the new `SwitchLanguageCard` (T047).
+- [ ] T045 [US2] In `apps/web/src/components/nav/AppNav.tsx`, inside `.app-nav-details-body`,
+  replace the old "Switch kid" `<button>` (removed by T043) with a `<Link to="/#switch-kid"
+  className="app-nav-link">Switch kid</Link>` alongside the existing Home/Documentation/Blog/Parent
+  Area links (FR-006).
+- [ ] T046 [US4] In `apps/web/src/components/nav/AppNav.tsx`, inside `.app-nav-details-body`, add a
+  `<Link to="/#switch-language" className="app-nav-link">Switch language</Link>` entry next to the
+  T045 link (FR-011a).
+- [ ] T047 [P] [US2] Create `apps/web/src/components/SwitchKidCard.tsx`: a `<div id="switch-kid"
+  className="card">` with `<h2 className="card-title">` (matching `SubjectsList.tsx`'s pattern,
+  e.g. an avatar/person icon + "Switch kid" heading) wrapping the existing `SwitchKidPanel`
+  content — port `SwitchKidPanel.tsx`'s profile-list + add-child-form JSX and logic in as this
+  card's body (same `onCreate`/`onSwitch` props, same validation), styled as a page card rather
+  than a `role="dialog"` popover. Delete `apps/web/src/components/nav/SwitchKidPanel.tsx` and
+  `SwitchKidPanel.test.tsx` once their behavior is fully covered by `SwitchKidCard.test.tsx` (T049)
+  — do not keep both implementations (FR-007's "without duplicating that logic").
+- [ ] T048 [P] [US4] Create `apps/web/src/components/SwitchLanguageCard.tsx`: a `<div
+  id="switch-language" className="card">` with `<h2 className="card-title">` (e.g. a globe icon +
+  "Switch language" heading) wrapping the existing `<LanguageFlagControl>` (full flag list,
+  imported from `apps/web/src/components/nav/LanguageFlagControl.tsx`, unchanged), wired to
+  `useLanguagePreference()` the same way `AppNav` used to.
+- [ ] T049 [P] [US2] Create `apps/web/src/components/SwitchKidCard.test.tsx` covering everything
+  `SwitchKidPanel.test.tsx` covered (profile list rendering, switch-to-existing-child, add-new-child
+  validation and submission) against the new card component, plus asserting the root element has
+  `id="switch-kid"` and `className` includes `"card"`.
+- [ ] T050 [P] [US4] Create `apps/web/src/components/SwitchLanguageCard.test.tsx` asserting both
+  flags render, the currently selected one shows as selected, clicking the other updates the
+  preference (via a mocked/spied `useLanguagePreference`), and the root element has
+  `id="switch-language"` and `className` includes `"card"`.
+- [ ] T051 [US2] In `apps/web/src/App.tsx`'s `HomePage`, render `<SwitchKidCard>` and
+  `<SwitchLanguageCard>` unconditionally alongside `<SubjectsList />` (only `<SubjectsList />` is
+  gated on `activeChildId !== null` today — the two new cards render regardless of whether a child
+  is active yet, since Switch Kid is also how a first child gets added, matching spec Edge Cases'
+  "no child active yet" note), each wired to the same `useProfiles()` /
+  `useLanguagePreference()` instances already used by `AppNav` (avoid two independent `useProfiles`
+  call sites drifting — either lift the hook call to `App.tsx` and pass props down, or confirm
+  `useProfiles`'s `localStorage`-backed state stays consistent across independent call sites; prefer
+  lifting per FR-008/FR-009 "reflect... immediately").
+- [ ] T052 [US2] In `apps/web/src/App.tsx`'s `HomePage` (or a small new hook/effect colocated
+  there), on mount and on `location.hash` change, if `location.hash` is `"#switch-kid"` or
+  `"#switch-language"`, call `document.getElementById(hash.slice(1))?.scrollIntoView({ behavior:
+  "smooth", block: "start" })` so navigating from `AppNav`'s T045/T046 links lands the user on the
+  right card (FR-006/FR-011a "surfaces a dedicated card").
+- [ ] T053 [P] Update `apps/web/src/components/nav/AppNav.css`: remove `.switch-kid-panel` (no
+  longer rendered from `AppNav`) and add layout rules for the new always-visible bar-level child
+  block and flag indicator (e.g. a `.app-nav-status` wrapper around both, `display: flex; gap:
+  0.75rem; align-items: center;`, placed in `.app-nav-bar` outside `.app-nav-details`) for both the
+  `--playful` and `--professional` skins, matching the existing color-token pattern (no new hard-coded colors).
+- [ ] T054 [P] Add `.card`-based styling hooks for `SwitchKidCard`/`SwitchLanguageCard` to
+  `apps/web/src/App.css` only if they need anything beyond the existing `.card`/`.card-title`
+  rules already used by `SubjectsList` — reuse those classes as-is wherever possible (spec
+  Assumptions: "reuse the home page's existing `.card`/`.card-title` visual pattern... not a new
+  card style").
+- [ ] T055 Update `apps/web/src/components/nav/AppNav.test.tsx`: replace assertions that opened
+  the menu and looked for a "Switch kid" button + popover with assertions that the child name/grade
+  and the selected flag are present in the DOM immediately (no menu interaction needed), and that
+  the menu body contains `Link`s to `/#switch-kid` and `/#switch-language` (FR-004/FR-006/FR-011).
+- [ ] T056 Update `apps/web/src/App.test.tsx` (or create it if it doesn't yet cover `HomePage`):
+  assert `SwitchKidCard` and `SwitchLanguageCard` render on the home page alongside `SubjectsList`,
+  and that visiting `/#switch-kid` scrolls/focuses the Switch Kid card (jsdom-appropriate
+  assertion, e.g. spying on `scrollIntoView`).
+- [ ] T057 [P] Update T037/T038's narrow-screen handling and test: confirm (per FR-015) that the
+  child/grade block and language-flag indicator added in T043/T044 sit outside
+  `.app-nav-details-body` and are therefore never hidden by the `@media (max-width: 420px)`
+  collapse — add an explicit assertion for this to `AppNav.test.tsx` (or
+  `AppNav.responsive.test.tsx`) rather than relying on it being incidentally true.
+- [ ] T058 Run the full validation suite again (`npm run lint`, `npm run typecheck`, `npm test`,
+  `npm run coverage`, or `validate-before-commit`) across the whole `app` workspace after Phase 8's
+  changes, fixing any regressions from removing `SwitchKidPanel`/inline `LanguageFlagControl` usage
+  in `AppNav`.
+- [ ] T059 Manually re-execute `specs/023-persistent-nav-menu/quickstart.md`'s child-switching and
+  language-preference scenarios against `npm run dev --workspace=@learncoreskills/web`, updating
+  quickstart.md's steps to describe the card-based flow (visible bar state → "Switch kid"/"Switch
+  language" link → home-page card) in place of the old popover steps, so quickstart.md stays an
+  accurate walkthrough of current behavior.
+- [ ] T060 Per this project's constitution (`Development Workflow`, three-repo sequence) and
+  `specs/CLAUDE.md`, add a short paragraph to today's dated post in the sibling `blog` repo
+  (`../blog/YYYY-MM-DD-<slug>.md`) — or a new day's post if today's post is already published and
+  the day has changed — describing this menu-restructure amendment in story style for a general
+  audience, once implementation and validation above are complete.
+
+**Checkpoint**: Active child/grade and the selected language are visible on every page without
+opening the menu; Switch Kid and Switch Language are home-page cards reachable from any page via
+the menu, matching the Subjects card's look; no in-menu popover remains for either.
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies

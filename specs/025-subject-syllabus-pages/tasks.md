@@ -244,6 +244,47 @@ competency keep showing live Passed/Not-yet status and activity chips exactly as
 
 ---
 
+## Phase 6b: Amendment 2 (2026-09-16) — Syllabus tab opens by default
+
+**Purpose**: Implements the spec.md "Session 2026-09-16 (amendment 2 — default tab)" Clarification
+and new FR-008a: a subject page opens on its Syllabus tab on first arrival, with Practice as the
+second tab — reversing 022-home-subjects-navigation's original "Practice by default" behavior.
+Returning to a subject page after a completed practice session still lands on the Practice tab
+(unchanged from 022's FR-007) — only the *first* arrival changes.
+
+- [ ] T042 [US1] In `apps/web/src/components/SubjectPracticePage.tsx`, change the initial state
+  from `useState<Screen>({ name: "picker" })` to open on Syllabus by default instead: compute the
+  default grade the same way `openSyllabus()` already does (child's current school grade if
+  available in `AVAILABLE_GRADES`, else the lowest available grade) and initialize with `useState<Screen>(() => ({ name: "syllabus", grade: <that default grade> }))`. Since `AVAILABLE_GRADES`
+  and `schoolGrade` are computed after `pageSource`/`activeChildId` resolution in this component
+  today, reorder or restructure as needed so the initializer has what it needs — do not duplicate
+  `openSyllabus()`'s default-grade logic verbatim in two places if it can be shared.
+- [ ] T043 [US1] Confirm no change is needed to `openSyllabus()` itself, to `navigateGrade()`, or to
+  the `screen.name === "session"` → `onComplete` return-to-Practice-tab behavior (`setScreen(screen.returnTo ?? { name: "picker" })`) — the amendment only changes the *initial* `useState` value, not any transition logic (spec FR-008a's "returning... still lands back on Practice").
+- [ ] T044 [P] [US1] Update `apps/web/src/components/SubjectPracticePage.test.tsx`: change any
+  assertion that a freshly-mounted subject page shows the Practice/picker content by default to
+  instead assert it shows the Syllabus tab active (Syllabus button has the `active` class) and the
+  child's grade syllabus content, at the child's own current grade when available; add/keep a
+  separate assertion that completing a practice session still returns to the Practice tab (T043).
+- [ ] T045 [P] [US1] Update `specs/025-subject-syllabus-pages/quickstart.md` (and
+  `specs/022-home-subjects-navigation/spec.md`'s Assumptions or a superseding note there if it
+  asserts "opens showing the activity picker" as current behavior) to describe Syllabus as the
+  landing tab, so these docs don't contradict shipped behavior.
+- [ ] T046 Run the full validation suite (`npm run lint`, `npm run typecheck`, `npm test`, `npm run
+  coverage`, or `validate-before-commit`) across the whole `app` workspace after T042's change,
+  fixing any test that assumed Practice-first as the default.
+- [ ] T047 Per this project's constitution (`Development Workflow`, three-repo sequence) and
+  `specs/CLAUDE.md`, add a short paragraph to today's dated post in the sibling `blog` repo
+  (`../blog/YYYY-MM-DD-<slug>.md`) — or a new day's post if today's post is already published and
+  the day has changed — mentioning that subject pages now open on their Syllabus view first,
+  story-style for a general audience, once implementation and validation above are complete.
+
+**Checkpoint**: Opening any subject from the home page lands on its Syllabus tab at the child's
+current grade; Practice remains one click away as the second tab; finishing a practice session
+still returns to Practice, not Syllabus.
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies
