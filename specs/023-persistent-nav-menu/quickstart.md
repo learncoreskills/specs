@@ -27,21 +27,28 @@ private window) to start from a clean first-run state.
 
 ## Scenario 2 — Active child, grade, and switch-kid (User Story 2, SC-002)
 
-1. From a fresh (no-child) state on `/`, confirm the nav shows an "add or choose a child"
-   invitation (not a blank child/grade area) — Acceptance Scenario 5.
-2. Create a first child via the home page's existing add-child form (still inline pre-first-child,
-   per FR-010's scope). Confirm the nav now shows that child's name and grade.
-3. From any non-home page (e.g. `/docs`), open "switch kid" from the nav. Confirm the existing
-   child appears as a choice, and an "add a new child" path is also offered — Acceptance Scenario
-   2, and the Edge Case for switch-kid with only one existing child.
-4. Add a second child from the switch-kid panel using the same fields/validation as today's
-   children screen (alias required, grade optional). Confirm the new child becomes active
-   everywhere (check another page) and appears in the nav — Acceptance Scenario 4, FR-009.
-5. Open switch-kid again and choose the first (now inactive) child. Confirm it becomes active
-   app-wide immediately, the nav updates, and this took 2 clicks or fewer (open switch-kid, choose
-   child) — Acceptance Scenario 3, SC-002.
-6. Confirm the home page no longer shows the children/add-child screen inline once a child is
-   active (FR-010) — the only add/switch path from here on is the nav's switch-kid control.
+*(Updated by the 2026-09-16 menu-restructure amendment: child/grade now shows directly on the menu
+bar without opening the menu, and "switch kid" is a Switch Kid card on the home page rather than an
+in-menu popover.)*
+
+1. From a fresh (no-child) state on `/`, confirm the menu bar shows an "add or choose a child"
+   invitation directly (no menu-opening needed) — Acceptance Scenario 5 — and confirm the always-
+   rendered Switch Kid card on the home page offers the add-child form.
+2. Create a first child via the home page's Switch Kid card. Confirm the menu bar now shows that
+   child's name and grade, still without opening the menu.
+3. From any non-home page (e.g. `/docs`), open the menu and click "Switch kid." Confirm you land on
+   the home page with the Switch Kid card in view, showing the existing child as a choice plus an
+   "add a new child" path — Acceptance Scenario 2, and the Edge Case for switch-kid with only one
+   existing child.
+4. Add a second child from the Switch Kid card using the same fields/validation as before (alias
+   required, grade optional). Confirm the new child becomes active everywhere (check another page)
+   and appears on the menu bar — Acceptance Scenario 4, FR-009.
+5. On the Switch Kid card, choose the first (now inactive) child. Confirm it becomes active
+   app-wide immediately, the menu bar updates, and this took 2 clicks or fewer (menu → "Switch kid"
+   link, then choose child) — Acceptance Scenario 3, SC-002.
+6. Confirm the home page's Subjects area no longer shows an inline add-child form once a child is
+   active (FR-010) — the Switch Kid card is the one place that flow lives, both before and after a
+   child exists.
 
 ## Scenario 3 — Documentation and Blog reachable from anywhere (User Story 3)
 
@@ -51,19 +58,29 @@ private window) to start from a clean first-run state.
 
 ## Scenario 4 — Language flag preference persists (User Story 4, SC-004)
 
-1. On first load (clean `localStorage`), confirm the nav shows the English flag selected by
-   default — Acceptance Scenario 1.
-2. Select the French flag. Confirm the nav now shows French selected, and confirm no other visible
-   text anywhere in the app changed — Acceptance Scenario 3, FR-013.
-3. Reload the page (full browser refresh, not client-side navigation). Confirm the French flag is
-   still shown as selected — Acceptance Scenario 2, SC-004.
+*(Updated by the 2026-09-16 menu-restructure amendment: the menu bar shows only the single
+selected flag; the full English/French choice list now lives on the Switch Language card.)*
+
+1. On first load (clean `localStorage`), confirm the menu bar shows the English flag selected by
+   default, without opening the menu — Acceptance Scenario 1.
+2. Open the menu and click "Switch language." Confirm you land on the home page with the Switch
+   Language card in view, showing both flags. Select the French flag there. Confirm the menu bar
+   now shows French selected, and confirm no other visible text anywhere in the app changed —
+   Acceptance Scenario 3, FR-013.
+3. Reload the page (full browser refresh, not client-side navigation). Confirm the menu bar still
+   shows the French flag selected — Acceptance Scenario 2, SC-004.
 
 ## Scenario 5 — Narrow screen (Edge Case, FR-015)
 
+*(Updated by the 2026-09-16 menu-restructure amendment: child/grade and the language flag are
+never among the controls collapsed behind the disclosure.)*
+
 1. Resize the browser (or use device emulation) to a narrow/phone width.
-2. Confirm the current-page indicator remains visible, and confirm every other control (doc/blog
-   links, child/grade display, switch kid, language flag) is still reachable — collapsed behind a
-   secondary `<details>` disclosure is acceptable, hidden/unreachable is not.
+2. Confirm the current-page indicator, the active child/grade display, and the selected-language
+   flag all remain directly visible on the menu bar (never collapsed away), and confirm every other
+   control (Documentation/Blog links, "Switch kid," "Switch language") is still reachable —
+   collapsed behind a secondary `<details>` disclosure is acceptable for those, hidden/unreachable
+   is not, and it's never acceptable for child/grade or the language flag.
 
 ## Scenario 6 — Active child removed mid-session (Edge Case)
 
