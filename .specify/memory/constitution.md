@@ -1,5 +1,27 @@
 <!--
 Sync Impact Report
+Version change: 1.7.0 → 1.8.0
+Modified principles: none
+Added sections: none
+Removed sections: none
+Updated sections:
+  - Development Workflow — added a rule that automated implementation work (including
+    /speckit-implement) MUST NOT launch a dev server or drive the app through a browser/GUI
+    automation tool as a validation step; implementation-time validation is the automated suite
+    (unit tests, coverage, typecheck, lint via validate-before-commit/app/scripts/validate.sh)
+    only. Manual/exploratory GUI verification is the user's own responsibility. Prompted by an
+    explicit user correction during 026-web-domain-separation's implementation (an agent had
+    started launching the dev server and driving it with Playwright to "verify" the refactor).
+    MINOR: new workflow rule, not previously stated anywhere in the constitution.
+Templates requiring updates:
+  - .specify/templates/plan-template.md ⚠ pending manual review against these principles
+  - .specify/templates/spec-template.md ⚠ pending manual review against these principles
+  - .specify/templates/tasks-template.md ⚠ pending manual review against these principles
+Follow-up TODOs: none.
+-->
+
+<!--
+Sync Impact Report (previous amendment)
 Version change: 1.6.1 → 1.7.0
 Modified principles:
   - III. Progressive, Non-Linear Difficulty — two wording changes, both prompted by spec 017
@@ -300,6 +322,14 @@ accessible mastery platform; the business model exists to sustain that mission, 
   incomplete, which is treated the same as skipping a spec.
 * Suggested build order and phase sequencing are tracked in `README.md` and
   `docs/product/vision.md` ("Development strategy"), not duplicated here.
+* Automated implementation work (including `/speckit-implement` and any agent executing it) MUST
+  NOT launch a dev server or drive the app through a browser/GUI automation tool (e.g. Playwright)
+  as a validation step. Validation during implementation MUST rely on the automated suite — unit
+  tests, coverage, typecheck, and lint (`app/scripts/validate.sh`, invoked via the
+  `validate-before-commit` skill) — never a manual or scripted GUI run-through. Manual/exploratory
+  verification of the running app is the user's own responsibility, not an implementation task.
+  Rationale: GUI-driving is slow, brittle, and burns tokens for a check the human can do directly
+  and faster; the automated suite is the implementation-time contract, not a substitute for it.
 
 ## Governance
 
@@ -316,4 +346,4 @@ Amending this document requires updating the version and "Last Amended" date bel
 the change in a Sync Impact Report comment at the top of this file at amendment time (the report is
 scratch material for human review and may be removed once reviewed).
 
-**Version**: 1.7.0 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-09-15
+**Version**: 1.8.0 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-09-16

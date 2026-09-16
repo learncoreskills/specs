@@ -39,7 +39,7 @@ plugin packages, 22 total). This feature adds `apps/web/src/domain/{session,curr
 
 **Purpose**: Create the new domain-layer directory skeleton before any file moves begin.
 
-- [ ] T001 Create empty directories `apps/web/src/domain/session/` and
+- [X] T001 Create empty directories `apps/web/src/domain/session/` and
   `apps/web/src/domain/curriculum/` (no files yet — placeholders for Phase 2/3 moves)
 
 **Checkpoint**: Directory skeleton exists; no behavior touched yet.
@@ -56,34 +56,34 @@ no assertion changes), and every user story after it depends on these import pat
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete — Stories 1 and 2 both
 import from `apps/web/src/curriculum.ts`, which this phase relocates.
 
-- [ ] T002 [P] Move `apps/web/src/curriculum.ts` → `apps/web/src/domain/curriculum/curriculum.ts`
+- [X] T002 [P] Move `apps/web/src/curriculum.ts` → `apps/web/src/domain/curriculum/curriculum.ts`
   and `apps/web/src/curriculum.test.ts` → `apps/web/src/domain/curriculum/curriculum.test.ts`
   (FR-001, FR-006), updating the test file's own import path; content/assertions unchanged
-- [ ] T003 [P] Move `apps/web/src/syllabus.ts` → `apps/web/src/domain/curriculum/syllabus.ts` and
+- [X] T003 [P] Move `apps/web/src/syllabus.ts` → `apps/web/src/domain/curriculum/syllabus.ts` and
   `apps/web/src/syllabus.test.ts` → `apps/web/src/domain/curriculum/syllabus.test.ts` (FR-001,
   FR-006), updating internal imports (e.g. from `./curriculum.js`, now a sibling in the same
   directory) and the test file's own import path; content/assertions unchanged
-- [ ] T004 [P] Move `apps/web/src/subjectSyllabus.ts` →
+- [X] T004 [P] Move `apps/web/src/subjectSyllabus.ts` →
   `apps/web/src/domain/curriculum/subjectSyllabus.ts` and
   `apps/web/src/subjectSyllabus.test.ts` →
   `apps/web/src/domain/curriculum/subjectSyllabus.test.ts` (FR-001, FR-006), updating internal
   imports and the test file's own import path; content/assertions unchanged
-- [ ] T005 [P] Move `apps/web/src/skillsFramework.ts` →
+- [X] T005 [P] Move `apps/web/src/skillsFramework.ts` →
   `apps/web/src/domain/curriculum/skillsFramework.ts` (FR-001), updating internal imports
   (no separate test file exists for this one today — confirm during move and leave that way)
-- [ ] T006 [P] Move `apps/web/src/skillsFrameworkSkills.ts` →
+- [X] T006 [P] Move `apps/web/src/skillsFrameworkSkills.ts` →
   `apps/web/src/domain/curriculum/skillsFrameworkSkills.ts` and
   `apps/web/src/skillsFrameworkSkills.test.ts` →
   `apps/web/src/domain/curriculum/skillsFrameworkSkills.test.ts` (FR-001, FR-006), updating
   internal imports and the test file's own import path; content/assertions unchanged
-- [ ] T007 Update every remaining importer of the five files moved in T002–T006 (grep the
+- [X] T007 Update every remaining importer of the five files moved in T002–T006 (grep the
   pre-move paths `../curriculum.js`, `../syllabus.js`, `../subjectSyllabus.js`,
   `../skillsFramework.js`, `../skillsFrameworkSkills.js` — and `./curriculum.js` etc. from
   `apps/web/src/exercises.ts` and `apps/web/src/registry.ts` specifically, since T009/T012 depend
   on these paths already being correct) across `apps/web/src/` to the new
   `domain/curriculum/*.js` paths; run `npm run typecheck --workspace=apps/web` to confirm no
   broken import resolves (FR-006)
-- [ ] T008 Add the new optional `toPresentation?(question: TQuestion): QuestionPresentationResult`
+- [X] T008 Add the new optional `toPresentation?(question: TQuestion): QuestionPresentationResult`
   member (with the exported `QuestionPresentationResult` type, exactly as specified in
   data-model.md §4 and contracts/plugin-presentation.contract.md) to the `Plugin` interface in
   `packages/core/plugin-engine/src/types.ts`, alongside the existing `toPrintable?` member;
@@ -109,27 +109,27 @@ countdown, feedback text, and mastery recording (spec.md User Story 1 Independen
 
 ### Implementation for User Story 1
 
-- [ ] T009 [P] [US1] Move `apps/web/src/mixedSession.ts` →
+- [X] T009 [P] [US1] Move `apps/web/src/mixedSession.ts` →
   `apps/web/src/domain/session/mixedSession.ts` and `apps/web/src/mixedSession.test.ts` →
   `apps/web/src/domain/session/mixedSession.test.ts` (FR-001, FR-006), updating internal imports
   (e.g. from `./exercises.js`, which after T010 is a sibling `exerciseRegistry.js`) and the test
   file's own import path; content/assertions unchanged
-- [ ] T010 [US1] Move+rename `apps/web/src/exercises.ts` →
+- [X] T010 [US1] Move+rename `apps/web/src/exercises.ts` →
   `apps/web/src/domain/session/exerciseRegistry.ts` and `apps/web/src/exercises.test.ts` →
   `apps/web/src/domain/session/exerciseRegistry.test.ts` (research.md #3, FR-001, FR-006),
   updating internal imports (from `./curriculum.js` to the T002 path) and the test file's own
   import path; content/assertions unchanged in this task — the per-exercise presentation
   branches inside `createSession` are NOT touched here (that happens in Phase 4/US2, T024)
-- [ ] T011 [US1] Move+rename `apps/web/src/registry.ts` →
+- [X] T011 [US1] Move+rename `apps/web/src/registry.ts` →
   `apps/web/src/domain/session/pluginRegistry.ts` (research.md #3, FR-001), updating internal
   imports (from `./curriculum.js` to the T002 path); no separate test file exists for this one
   today — confirm during move and leave that way
-- [ ] T012 [US1] Update every importer of `mixedSession`, `exercises`/`exerciseRegistry`, and
+- [X] T012 [US1] Update every importer of `mixedSession`, `exercises`/`exerciseRegistry`, and
   `registry`/`pluginRegistry` across `apps/web/src/` (notably `PracticeSession.tsx`,
   `SubjectPracticePage.tsx`, `GradePicker.tsx`) to the new `domain/session/*.js` paths and
   renamed exports; run `npm run typecheck --workspace=apps/web` to confirm no broken import
   resolves
-- [ ] T013 [US1] Create `apps/web/src/domain/session/practiceSession.ts` (framework-free, no
+- [X] T013 [US1] Create `apps/web/src/domain/session/practiceSession.ts` (framework-free, no
   `react` import — FR-007): extract the pure decision logic from
   `apps/web/src/components/PracticeSession.tsx` (contracts/use-practice-session.hook.md
   behavioral rules 3–6) — given a `NormalizedSession`, current index, and elapsed time, decide:
@@ -144,13 +144,13 @@ countdown, feedback text, and mastery recording (spec.md User Story 1 Independen
   SESSION_LENGTH` (contract rule 5). This module calls `appendMasterySignal` (from
   `storage/masterySignals.ts`) itself — it is the domain layer, the one caller storage boundary
   permits (FR-003)
-- [ ] T014 [US1] Create `apps/web/src/domain/session/practiceSession.test.ts`: move the assertions
+- [X] T014 [US1] Create `apps/web/src/domain/session/practiceSession.test.ts`: move the assertions
   from `apps/web/src/components/PracticeSession.test.tsx` that exercise the extracted decision
   logic (submit-correct, submit-wrong, timeout, session-advance, session-complete,
   mixed-session exercise-attribution-by-id-prefix) into plain Vitest tests (fake timers, no
   React rendering) against `practiceSession.ts` directly, per research.md #2's separation
   rationale; assertions must remain behavior-unchanged (FR-006)
-- [ ] T015 [US1] Create `apps/web/src/hooks/usePracticeSession.ts`: the thin React adapter per
+- [X] T015 [US1] Create `apps/web/src/hooks/usePracticeSession.ts`: the thin React adapter per
   contracts/use-practice-session.hook.md — signature
   `usePracticeSession(props: { childId: string; selections: PracticeSessionSelection[];
   onComplete: () => void; feedbackDelayMs?: number }): UsePracticeSessionResult`, owning only
@@ -160,18 +160,18 @@ countdown, feedback text, and mastery recording (spec.md User Story 1 Independen
   (`question`, `exerciseLabel`, `currentIndex`, `sessionLength`, `secondsRemaining`, `feedback`,
   `correctAnswerDisplay`, `submitAnswer`) — no new field, no dropped field (FR-004); MUST NOT
   import from `apps/web/src/storage/*` directly (FR-003, hook contract "Non-goals")
-- [ ] T016 [US1] Create `apps/web/src/hooks/usePracticeSession.test.tsx`: React-wiring tests
+- [X] T016 [US1] Create `apps/web/src/hooks/usePracticeSession.test.tsx`: React-wiring tests
   (timer ticks advance `secondsRemaining`, `submitAnswer` triggers feedback then advances,
   `onComplete` fires on the last question) using `@testing-library/react`, per research.md #2
-- [ ] T017 [US1] Rewrite `apps/web/src/components/PracticeSession.tsx` to call
+- [X] T017 [US1] Rewrite `apps/web/src/components/PracticeSession.tsx` to call
   `usePracticeSession(...)` only and render markup from its returned state — remove all inline
   `useState`/`useEffect`/`setInterval`/`appendMasterySignal`/`validateAnswer`/session-advance
   logic (FR-002); keep the existing JSX structure and CSS classes unchanged (FR-004/FR-008 — no
   new UI states, wording, or styling)
-- [ ] T018 [US1] Update `apps/web/src/components/PracticeSession.test.tsx`: keep every existing
+- [X] T018 [US1] Update `apps/web/src/components/PracticeSession.test.tsx`: keep every existing
   assertion behavior-unchanged (FR-006) against the now-hook-backed component; remove only the
   assertions relocated to T014/T016, if any were duplicated rather than moved
-- [ ] T019 [US1] Run `npm run typecheck --workspace=apps/web` and
+- [X] T019 [US1] Run `npm run typecheck --workspace=apps/web` and
   `npm run test --workspace=apps/web` to confirm User Story 1's independent test passes: full
   existing `PracticeSession` suite green, no assertion changes attributable to this story
 
@@ -205,25 +205,25 @@ Test).
 > equivalence test *before* the corresponding branch is deleted from `exerciseRegistry.ts`
 > (research.md #4), which happens once, generically, in T042.
 
-- [ ] T020 [P] [US2] Implement `toPresentation` in
+- [X] T020 [P] [US2] Implement `toPresentation` in
   `packages/exercises/mental-addition/src/plugin.ts`: `{ kind: "equation", equation:
   \`${q.operandA} + ${q.operandB}\` }`, `correctAnswer: q.correctSum` (ported from
   `additionExercise.createSession` in exerciseRegistry.ts); add equivalence test in
   `packages/exercises/mental-addition/src/plugin.test.ts` asserting deep-equality against a
   generated question's central-switch output before deletion (FR-009, FR-011, contract AC1)
-- [ ] T021 [P] [US2] Implement `toPresentation` in
+- [X] T021 [P] [US2] Implement `toPresentation` in
   `packages/exercises/mental-subtraction/src/plugin.ts`: `{ kind: "equation", equation:
   \`${q.minuend} - ${q.subtrahend}\` }`, `correctAnswer: q.correctDifference`; add equivalence
   test in `packages/exercises/mental-subtraction/src/plugin.test.ts` (FR-009, FR-011)
-- [ ] T022 [P] [US2] Implement `toPresentation` in
+- [X] T022 [P] [US2] Implement `toPresentation` in
   `packages/exercises/mental-multiplication/src/plugin.ts`: `{ kind: "equation", equation:
   \`${q.factorA} × ${q.factorB}\` }`, `correctAnswer: q.correctProduct`; add equivalence test in
   `packages/exercises/mental-multiplication/src/plugin.test.ts` (FR-009, FR-011)
-- [ ] T023 [P] [US2] Implement `toPresentation` in
+- [X] T023 [P] [US2] Implement `toPresentation` in
   `packages/exercises/mental-division/src/plugin.ts`: `{ kind: "equation", equation:
   \`${q.dividend} ÷ ${q.divisor}\` }`, `correctAnswer: q.correctQuotient`; add equivalence test
   in `packages/exercises/mental-division/src/plugin.test.ts` (FR-009, FR-011)
-- [ ] T024 [P] [US2] Implement `toPresentation` in
+- [X] T024 [P] [US2] Implement `toPresentation` in
   `packages/exercises/baseline-counting-quantities/src/plugin.ts`: branch on `q.kind` —
   `"counting"`/`"subitizing"` → `{ kind: "equation", equation: q.emoji.repeat(q.count) }`,
   `correctAnswer: q.correctAnswer`; `"digit"` → `{ kind: "choice", prompt:
@@ -233,30 +233,30 @@ Test).
   has more?\`, options: q.options }`, `correctAnswer: q.correctOptionId`; add equivalence test in
   `packages/exercises/baseline-counting-quantities/src/plugin.test.ts` covering all three `kind`
   branches (FR-009, FR-011)
-- [ ] T025 [P] [US2] Implement `toPresentation` in
+- [X] T025 [P] [US2] Implement `toPresentation` in
   `packages/exercises/baseline-concrete-addition-subtraction/src/plugin.ts`: `{ kind: "equation",
   equation: \`${q.emoji.repeat(q.leftCount)} ${q.operator} ${q.emoji.repeat(q.rightCount)}\` }`,
   `correctAnswer: q.correctAnswer`; add equivalence test in
   `packages/exercises/baseline-concrete-addition-subtraction/src/plugin.test.ts` (FR-009, FR-011)
-- [ ] T026 [P] [US2] Implement `toPresentation` in
+- [X] T026 [P] [US2] Implement `toPresentation` in
   `packages/exercises/baseline-direct-comparison/src/plugin.ts`: `{ kind: "choice", prompt:
   q.prompt, options: q.options }`, `correctAnswer: q.correctOptionId`; add equivalence test in
   `packages/exercises/baseline-direct-comparison/src/plugin.test.ts` (FR-009, FR-011)
-- [ ] T027 [P] [US2] Implement `toPresentation` in
+- [X] T027 [P] [US2] Implement `toPresentation` in
   `packages/exercises/baseline-calendar-time-basics/src/plugin.ts`: `{ kind: "choice", prompt:
   q.prompt, options: q.options }`, `correctAnswer: q.correctOptionId`; add equivalence test in
   `packages/exercises/baseline-calendar-time-basics/src/plugin.test.ts` (FR-009, FR-011)
-- [ ] T028 [P] [US2] Implement `toPresentation` in
+- [X] T028 [P] [US2] Implement `toPresentation` in
   `packages/exercises/baseline-shape-recognition/src/plugin.ts`: `{ kind: "choice", prompt:
   \`${q.emoji} — what shape is this?\`, options: q.options }`, `correctAnswer:
   q.correctOptionId`; add equivalence test in
   `packages/exercises/baseline-shape-recognition/src/plugin.test.ts` (FR-009, FR-011)
-- [ ] T029 [P] [US2] Implement `toPresentation` in
+- [X] T029 [P] [US2] Implement `toPresentation` in
   `packages/exercises/baseline-positional-language/src/plugin.ts`: `{ kind: "choice", prompt:
   \`${q.scene}\nWhere is ${q.subjectLabel}?\`, options: q.options }`, `correctAnswer:
   q.correctOptionId`; add equivalence test in
   `packages/exercises/baseline-positional-language/src/plugin.test.ts` (FR-009, FR-011)
-- [ ] T030 [P] [US2] Implement `toPresentation` in
+- [X] T030 [P] [US2] Implement `toPresentation` in
   `packages/exercises/number-sense-counting-range/src/plugin.ts`: branch on `q.kind` —
   `"compare"` → `{ kind: "choice", prompt: q.prompt, options: q.options! }`, `correctAnswer:
   q.correctOptionId!`; else (`"next"`/`"previous"`) → compute `n = q.kind === "next" ?
@@ -264,27 +264,27 @@ Test).
   \`${n} - 1\`` → `{ kind: "equation", equation }`, `correctAnswer: q.numericAnswer!`; add
   equivalence test in `packages/exercises/number-sense-counting-range/src/plugin.test.ts`
   covering both branches (FR-009, FR-011)
-- [ ] T031 [P] [US2] Implement `toPresentation` in
+- [X] T031 [P] [US2] Implement `toPresentation` in
   `packages/exercises/number-sense-skip-counting/src/plugin.ts`: `{ kind: "equation", equation:
   \`${q.sequence[0]}, ${q.sequence[1]}, ${q.sequence[2]}\` }`, `correctAnswer: q.correctAnswer`;
   add equivalence test in `packages/exercises/number-sense-skip-counting/src/plugin.test.ts`
   (FR-009, FR-011)
-- [ ] T032 [P] [US2] Implement `toPresentation` in
+- [X] T032 [P] [US2] Implement `toPresentation` in
   `packages/exercises/number-sense-odd-even/src/plugin.ts`: `{ kind: "choice", prompt: q.prompt,
   options: q.options }`, `correctAnswer: q.correctOptionId`; add equivalence test in
   `packages/exercises/number-sense-odd-even/src/plugin.test.ts` (FR-009, FR-011)
-- [ ] T033 [P] [US2] Implement `toPresentation` in
+- [X] T033 [P] [US2] Implement `toPresentation` in
   `packages/exercises/number-sense-ordinals/src/plugin.ts`: `{ kind: "choice", prompt: q.prompt,
   options: q.options }`, `correctAnswer: q.correctOptionId`; add equivalence test in
   `packages/exercises/number-sense-ordinals/src/plugin.test.ts` (FR-009, FR-011)
-- [ ] T034 [P] [US2] Implement `toPresentation` in
+- [X] T034 [P] [US2] Implement `toPresentation` in
   `packages/exercises/number-sense-negative-numbers/src/plugin.ts`: branch on `q.kind` —
   `"compare"` → `{ kind: "choice", prompt: q.prompt, options: q.options! }`, `correctAnswer:
   q.correctOptionId!`; else (`"position"`) → `n = q.numericAnswer! - 1`, `{ kind: "equation",
   equation: \`${n} + 1\` }`, `correctAnswer: q.numericAnswer!`; add equivalence test in
   `packages/exercises/number-sense-negative-numbers/src/plugin.test.ts` covering both branches
   (FR-009, FR-011)
-- [ ] T035 [P] [US2] Implement `toPresentation` in
+- [X] T035 [P] [US2] Implement `toPresentation` in
   `packages/exercises/number-sense-primes-factors/src/plugin.ts`: branch on `q.kind` —
   `"common-multiple"` → match `/of (\d+) and (\d+)/` against `q.prompt`, `equation = match ?
   \`LCM(${match[1]}, ${match[2]})\` : q.prompt`, `{ kind: "equation", equation }`,
@@ -292,34 +292,34 @@ Test).
   q.options! }`, `correctAnswer: q.correctOptionId!`; add equivalence test in
   `packages/exercises/number-sense-primes-factors/src/plugin.test.ts` covering both branches
   (FR-009, FR-011)
-- [ ] T036 [P] [US2] Implement `toPresentation` in
+- [X] T036 [P] [US2] Implement `toPresentation` in
   `packages/exercises/number-sense-squares/src/plugin.ts`: branch on `q.kind` — `"recall"` → `n =
   Math.sqrt(q.numericAnswer!)`, `{ kind: "equation", equation: \`${n} × ${n}\` }`,
   `correctAnswer: q.numericAnswer!`; else → `{ kind: "choice", prompt: q.prompt, options:
   q.options! }`, `correctAnswer: q.correctOptionId!`; add equivalence test in
   `packages/exercises/number-sense-squares/src/plugin.test.ts` covering both branches (FR-009,
   FR-011)
-- [ ] T037 [P] [US2] Implement `toPresentation` in
+- [X] T037 [P] [US2] Implement `toPresentation` in
   `packages/exercises/number-sense-roman-numerals/src/plugin.ts`: `{ kind: "choice", prompt:
   q.prompt, options: q.options }`, `correctAnswer: q.correctOptionId`; add equivalence test in
   `packages/exercises/number-sense-roman-numerals/src/plugin.test.ts` (FR-009, FR-011)
-- [ ] T038 [P] [US2] Implement `toPresentation` in
+- [X] T038 [P] [US2] Implement `toPresentation` in
   `packages/exercises/place-value-understanding/src/plugin.ts`: `{ kind: "choice", prompt:
   q.prompt, options: q.options }`, `correctAnswer: q.correctOptionId`; add equivalence test in
   `packages/exercises/place-value-understanding/src/plugin.test.ts` (FR-009, FR-011)
-- [ ] T039 [P] [US2] Implement `toPresentation` in
+- [X] T039 [P] [US2] Implement `toPresentation` in
   `packages/exercises/place-value-powers-of-ten/src/plugin.ts`: `{ kind: "equation", equation:
   q.equation }`, `correctAnswer: q.correctAnswer`; add equivalence test in
   `packages/exercises/place-value-powers-of-ten/src/plugin.test.ts` (FR-009, FR-011)
-- [ ] T040 [P] [US2] Implement `toPresentation` in
+- [X] T040 [P] [US2] Implement `toPresentation` in
   `packages/exercises/place-value-rounding/src/plugin.ts`: `{ kind: "choice", prompt: q.prompt,
   options: q.options }`, `correctAnswer: q.correctOptionId`; add equivalence test in
   `packages/exercises/place-value-rounding/src/plugin.test.ts` (FR-009, FR-011)
-- [ ] T041 [P] [US2] Implement `toPresentation` in
+- [X] T041 [P] [US2] Implement `toPresentation` in
   `packages/exercises/place-value-multiply-divide-ten/src/plugin.ts`: `{ kind: "equation",
   equation: q.equation }`, `correctAnswer: q.correctAnswer`; add equivalence test in
   `packages/exercises/place-value-multiply-divide-ten/src/plugin.test.ts` (FR-009, FR-011)
-- [ ] T042 [US2] Once T020–T041 all pass, update
+- [X] T042 [US2] Once T020–T041 all pass, update
   `apps/web/src/domain/session/exerciseRegistry.ts`: replace every `createSession`'s per-question
   `.map((q) => ({ raw: q, id: q.id, grade: q.grade, presentation: ..., correctAnswer: ... }))`
   body with a generic call `pluginRegistry.getPlugin(pluginId)!.toPresentation!(q)` (or
@@ -327,11 +327,11 @@ Test).
   `QuestionPresentationResult` — delete every per-exercise branch (by key, id, or kind); zero
   `kind: "equation"`/`kind: "choice"` literals may remain in this file afterward (FR-010,
   contract AC3, quickstart.md §4)
-- [ ] T043 [US2] Run
+- [X] T043 [US2] Run
   `grep -rL "toPresentation" packages/exercises/*/src/plugin.ts` (expect no output) and
   `grep -n "kind: \"equation\"\|kind: \"choice\"" apps/web/src/domain/session/exerciseRegistry.ts`
   (expect no output), per quickstart.md §4 (SC-005)
-- [ ] T044 [US2] Run `npm run test --workspaces --if-present` to confirm every exercise package's
+- [X] T044 [US2] Run `npm run test --workspaces --if-present` to confirm every exercise package's
   suite (including the 22 new equivalence tests) and `apps/web`'s suite (using the now-generic
   `exerciseRegistry.ts`) pass with no behavior change
 
@@ -357,12 +357,12 @@ manually browse syllabus views for at least two subjects and confirm identical d
 
 ### Implementation for User Story 3
 
-- [ ] T045 [US3] Repo-wide search (`grep -rn "from \"\.\./curriculum\|from \"\.\./syllabus\|from
+- [X] T045 [US3] Repo-wide search (`grep -rn "from \"\.\./curriculum\|from \"\.\./syllabus\|from
   \"\.\./subjectSyllabus\|from \"\.\./skillsFramework" apps/web/src/`) confirming zero remaining
   importers of the old top-level paths and zero duplicated/forked copies of
   curriculum/syllabus/subjectSyllabus/skillsFramework logic anywhere outside
   `domain/curriculum/` (spec.md User Story 3 Acceptance Scenario 2)
-- [ ] T046 [US3] Run `npm run test --workspace=apps/web` scoped to
+- [X] T046 [US3] Run `npm run test --workspace=apps/web` scoped to
   `domain/curriculum/*.test.ts` to confirm the curriculum/syllabus suites pass unmodified in
   behavior (FR-006)
 - [ ] T047 [US3] Manual: run `npm run dev --workspace=apps/web`, open the syllabus view for at
@@ -391,25 +391,25 @@ identified as storage importers: `TopicMasteryTags.tsx`, `GradePicker.tsx`,
 
 ### Implementation for User Story 4
 
-- [ ] T048 [US4] Audit `apps/web/src/components/GradePicker.tsx`'s
+- [X] T048 [US4] Audit `apps/web/src/components/GradePicker.tsx`'s
   `readMasterySignals` import against FR-003: if it already reads only via an existing hook
   wrapping `readMasterySignals` (e.g. `useMastery`), no change needed (research.md #5 — confirm
   and document, do not blanket-replace); otherwise, introduce a thin hook in
   `apps/web/src/hooks/` (mirroring `usePracticeSession`'s pattern) that wraps the
   `readMasterySignals` call, and update `GradePicker.tsx` to use it instead of importing
   `storage/masterySignals.js` directly
-- [ ] T049 [US4] Audit `apps/web/src/components/TopicMasteryTags.tsx`'s `readMasterySignals`
+- [X] T049 [US4] Audit `apps/web/src/components/TopicMasteryTags.tsx`'s `readMasterySignals`
   import against FR-003 following the same audit-then-fix approach as T048 — reuse a hook
   introduced in T048 if the same data need applies, or introduce a new thin hook only if
   genuinely distinct
-- [ ] T050 [US4] Audit `apps/web/src/components/SubjectPracticePage.tsx`'s `readMasterySignals`
+- [X] T050 [US4] Audit `apps/web/src/components/SubjectPracticePage.tsx`'s `readMasterySignals`
   import against FR-003 following the same audit-then-fix approach as T048
-- [ ] T051 [US4] Audit `apps/web/src/components/parent/AdvancementReport.tsx`'s
+- [X] T051 [US4] Audit `apps/web/src/components/parent/AdvancementReport.tsx`'s
   `readMasterySignals` import against FR-003 following the same audit-then-fix approach as T048
-- [ ] T052 [US4] Repo-wide search: `grep -rl "storage/masterySignals" apps/web/src/components/`
+- [X] T052 [US4] Repo-wide search: `grep -rl "storage/masterySignals" apps/web/src/components/`
   MUST return no output — every remaining importer is a domain hook/service, not a component
   (spec.md User Story 4 Acceptance Scenario 1, SC-004, quickstart.md §3)
-- [ ] T053 [US4] Run `npm run test --workspace=apps/web` scoped to `storage/masterySignals.test.ts`
+- [X] T053 [US4] Run `npm run test --workspace=apps/web` scoped to `storage/masterySignals.test.ts`
   to confirm the storage-layer tests pass unmodified
 
 **Checkpoint**: SC-004 holds — zero direct component imports of `apps/web/src/storage/*`. All
@@ -422,15 +422,15 @@ four user stories are independently functional.
 **Purpose**: FR-012/SC-006 component boundary audit (spans all stories), plus final repo-wide
 validation.
 
-- [ ] T054 [P] Per FR-012/SC-006, audit every file under `apps/web/src/components/` (run `grep
+- [X] T054 [P] Per FR-012/SC-006, audit every file under `apps/web/src/components/` (run `grep
   -rl "subjectKey\|exerciseKey" apps/web/src/components/ --include=*.tsx | grep -v test`, per
   quickstart.md §5) and confirm each match other than `components/parent/MathematicsRadar.tsx`
   receives `subjectKey`/`exerciseKey` as a prop/argument rather than branching on it internally;
   refactor any violation found to take that data as input instead (FR-012). Document the audit
   result (the confirmed single exception, `MathematicsRadar.tsx`) in the PR description
-- [ ] T055 [P] Confirm `apps/web/src/components/PracticeSession.tsx` contains no `setInterval`,
+- [X] T055 [P] Confirm `apps/web/src/components/PracticeSession.tsx` contains no `setInterval`,
   no `appendMasterySignal` call, and no `validateAnswer` call (quickstart.md §2, SC-001)
-- [ ] T056 Run the full quickstart.md validation suite from the `app` repo root: `npm run test
+- [X] T056 Run the full quickstart.md validation suite from the `app` repo root: `npm run test
   --workspaces --if-present`, `npm run coverage --workspaces --if-present`, `npm run typecheck
   --workspaces --if-present`, `npm run lint` — confirm coverage remains ≥ 70%
   lines/branches/functions/statements and no assertion changes attributable to this feature
@@ -440,7 +440,7 @@ validation.
   answer, one wrong answer, and one timeout; confirm identical timer countdown, feedback text,
   and mastery signal recorded (via the parent area's advancement report) versus pre-refactor
   behavior
-- [ ] T058 Per the project's Development Workflow (specs/CLAUDE.md), write or extend today's
+- [X] T058 Per the project's Development Workflow (specs/CLAUDE.md), write or extend today's
   `blog/YYYY-MM-DD-<slug>.md` post with a short, story-style paragraph covering this feature once
   implementation lands — required before this feature is reported complete
 
