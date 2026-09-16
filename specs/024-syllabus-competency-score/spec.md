@@ -83,10 +83,17 @@ existing practice/session flow scoped to that competency, at the grade currently
 
 **Acceptance Scenarios**:
 
-1. **Given** the syllabus view is open, **When** the child clicks a competency, **Then** the
-   existing practice/session flow opens for that competency at the grade shown.
+1. **Given** the syllabus view is open, **When** the child clicks an activity chip under a
+   competency, **Then** the existing practice/session flow opens for that specific activity at the
+   grade shown.
 2. **Given** the child completes a practice session reached this way, **When** they return to the
    syllabus view, **Then** any status change resulting from that session's answers is reflected.
+3. **Given** a competency has more than one configured activity, **When** the child clicks the
+   "Random" control shown alongside the individual activity chips, **Then** the practice/session
+   flow opens using one of that competency's activities, chosen at random.
+4. **Given** a competency has zero configured activities, **When** it appears in the syllabus view,
+   **Then** its row shows "Coming soon" instead of any clickable activity control, and the
+   competency's label and Pass Status remain visible but not clickable.
 
 ---
 
@@ -165,6 +172,22 @@ existing practice/session flow scoped to that competency, at the grade currently
 - **FR-014**: Each activity's own recent-performance-driven difficulty adjustment (moving a topic's
   practice up or down a grade) MUST continue to function unchanged by this feature, now evaluated
   against the FR-004 threshold and rule rather than the prior threshold.
+- **FR-015** *(2026-09-16 refinement)*: Each row in the syllabus view MUST present the competency
+  itself (its label and Pass Status) as a non-interactive summary — visually and structurally akin
+  to the existing parent-facing "what your child will learn" competency reference — rather than as
+  a single clickable control. Clicking the competency label or its Pass Status MUST NOT trigger any
+  navigation.
+- **FR-016** *(2026-09-16 refinement)*: Beneath each competency's summary, the syllabus view MUST
+  list every activity configured to feed that competency's score (FR-006) as its own separately
+  clickable control ("activity chip"); clicking a specific activity chip MUST enter the existing
+  practice/session flow (FR-008) using that specific activity, at the grade currently being viewed.
+- **FR-017** *(2026-09-16 refinement)*: When a competency has more than one configured activity, the
+  syllabus view MUST also offer a single "Random" control alongside the individual activity chips;
+  activating it MUST enter the practice/session flow (FR-008) using one of that competency's
+  activities chosen at random.
+- **FR-018** *(2026-09-16 refinement)*: When a competency has zero configured activities, the
+  syllabus view MUST show "Coming soon" in place of any activity chip, and MUST NOT show a Random
+  control — the row remains a valid, non-erroring display of the competency and its Pass Status.
 
 ### Key Entities
 

@@ -157,6 +157,38 @@ existing practice/session flow scoped to that competency at the grade currently 
 
 ---
 
+## Phase 7: Row Presentation Refinement (2026-09-16, FR-015–FR-018)
+
+**Purpose**: Rework each syllabus row from a single clickable competency+status button into a
+non-interactive competency summary (matching the parent-facing competency reference's visual
+pattern) with a sub-line of clickable per-activity chips underneath, plus a Random chip when a
+competency has more than one configured activity, and a "Coming soon" label when it has none.
+
+- [X] T034 In `apps/web/src/components/SyllabusView.tsx`: replace the single `<button
+  className="syllabus-entry">` row with a non-interactive `<li className="syllabus-entry">`
+  wrapper containing a `.syllabus-entry-summary` (status icon, label, Pass Status — unchanged
+  content, no longer clickable) and a `.syllabus-entry-activities` sub-line. Add `activitiesFor()`
+  (looks up every `ExerciseDefinition` in `exercises` whose `competencies` includes the row's
+  competency) and `pickRandom()`. Render one `.syllabus-activity-chip` button per matching
+  activity (label via `competencyLabels` fallback to `exercise.label`, per FR-016), a
+  `.syllabus-activity-random` chip when more than one activity matches (FR-017), or a
+  `.syllabus-entry-coming-soon` "Coming soon" label when none match (FR-018). Replace the
+  `onSelectCompetency(competency, grade)` prop with `onSelectActivity(exercise, grade)`.
+- [X] T035 In `apps/web/src/components/SubjectPracticePage.tsx`: rename `selectCompetency` to
+  `selectActivity(exercise, grade)`, taking the clicked `ExerciseDefinition` directly instead of
+  re-deriving it from a competency via `exercises.find(...)`; rewire `<SyllabusView
+  onSelectActivity={selectActivity}>`.
+- [X] T036 Update `SyllabusView.test.tsx`, `SubjectPracticePage.test.tsx`, and `App.test.tsx` for
+  the new DOM shape (`.syllabus-entry-label`/`.syllabus-entry-status` now sit in a `<div>`, not a
+  `<button>`; click an activity chip via `getByRole("button", { name: /<activity label>/ })`
+  instead of the competency label). Add
+  `apps/web/src/components/SyllabusView.multiActivity.test.tsx`, mocking `../exercises.js` and
+  `../curriculum.js` to synthesize a competency with two matching activities (no such case exists
+  in real curriculum data today), covering the Random chip's rendering and click behavior
+  (FR-017) that would otherwise be untested dead code under real data.
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies
