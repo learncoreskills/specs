@@ -126,11 +126,11 @@ user story depends on. No user story's acceptance scenarios can pass until this 
   `exerciseRegistry.ts` no longer imports them directly (T015 is a prerequisite; the packages'
   files themselves are moved out in Phase for US2, T0xx below, to keep this a mechanical,
   independently-revertible step).
-- [ ] T018 [US-shared] Define shared `ContentIndex`/`ContentEntry` types in
+- [x] T018 [US-shared] Define shared `ContentIndex`/`ContentEntry` types in
   `app/apps/web/src/content/contentIndex.ts` exactly per contracts/content-index-contract.md §1:
   `ContentIndex { entries: ContentEntry[]; generatedAt: string }`, `ContentEntry { id: string; date?:
   string; title: string; summary?: string; contentUrl: string }`.
-- [ ] T019 [P] [US-shared] Unit test for `contentIndex.ts` type guards/parsing helpers (if any) in
+- [x] T019 [P] [US-shared] Unit test for `contentIndex.ts` type guards/parsing helpers (if any) in
   `app/apps/web/src/content/contentIndex.test.ts`.
 
 **Checkpoint**: Subject contract, runtime loader, and content-index types exist and are unit
@@ -154,7 +154,7 @@ blocking render.
   [], generatedAt }`, the framework shell (navigation, profile/child switching, parent area)
   renders and becomes usable, and zero subjects is treated as valid (not an error state) — per
   quickstart.md Scenario 1 and data-model.md's explicit "zero entries is valid and expected."
-- [ ] T021 [P] [US1] Integration test asserting the framework shell never blocks its own render on
+- [x] T021 [P] [US1] Integration test asserting the framework shell never blocks its own render on
   the `SubjectsIndex` fetch (fetch pending indefinitely → shell still interactive), in
   `app/apps/web/src/domain/session/subjectsIndex.test.ts`.
 
@@ -165,21 +165,21 @@ blocking render.
   `/subjects/index.json` at shell startup, non-blocking, with states `not-yet-fetched` → `loading`
   → `loaded` (zero or more subjects) | `unavailable` (index fetch failed), per data-model.md's
   SubjectsIndex state-transition table.
-- [ ] T023 [US1] Wire `fetchSubjectsIndex()` into the subjects-listing UI (wherever
+- [x] T023 [US1] Wire `fetchSubjectsIndex()` into the subjects-listing UI (wherever
   `app/apps/web/src/domain/session/exerciseRegistry.ts` today statically enumerates subjects for
   display — e.g. a `HomePage`/subject-picker component) so it renders "no subjects available"
   when `SubjectsIndex.subjects` is empty, without treating that as an error.
-- [ ] T024 [US1] Verify (add assertions if missing) that `app/apps/web/src/App.tsx`'s shell
+- [x] T024 [US1] Verify (add assertions if missing) that `app/apps/web/src/App.tsx`'s shell
   routes (navigation, profile/child switching, parent area) render independently of any subject
   data being present — no import-time dependency remains on `packages/exercises/*` after T015/T017.
-- [ ] T025 [US1] Remove the `learncoreskills/specs` and `learncoreskills/blog` checkout steps from
+- [x] T025 [US1] Remove the `learncoreskills/specs` and `learncoreskills/blog` checkout steps from
   the `quality` job in `app/.github/workflows/ci-cd.yml` (they exist today only for build-time
   content inlining per the existing inline comment, which this feature removes — Decision 6).
-- [ ] T026 [US1] Remove the `learncoreskills/specs` and `learncoreskills/blog` checkout steps from
+- [x] T026 [US1] Remove the `learncoreskills/specs` and `learncoreskills/blog` checkout steps from
   the `deploy` job in `app/.github/workflows/ci-cd.yml`, and remove the now-unused `READ_TOKEN`
   secret reference (framework build/deploy no longer depends on either sibling repo, per
   research.md Decision 5).
-- [ ] T027 [US1] Confirm `app/.github/workflows/ci-cd.yml`'s `deploy` job still publishes to
+- [x] T027 [US1] Confirm `app/.github/workflows/ci-cd.yml`'s `deploy` job still publishes to
   `learncoreskills/distrib`'s existing root paths (`/`, `/en/`, `/fr/`) unchanged, preserving
   FR-012 URL stability, and add an inline comment documenting that this workflow now only builds
   framework code (SC-007/FR-015 documentation requirement).
