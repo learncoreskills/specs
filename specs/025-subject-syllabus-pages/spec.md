@@ -43,6 +43,21 @@ grade/activity picker."
   supersedes FR-007/FR-013's original "Mathematics unchanged, reference rendering is for
   non-Mathematics only" carve-out.
 
+### Session 2026-09-16 (amendment 2 — default tab)
+
+- Q: Every subject page opens on its Practice tab by default (022-home-subjects-navigation
+  FR-005/FR-006, carried unchanged into this spec's FR-008), with Syllabus reachable as the
+  second tab. Now that every subject has a real Syllabus tab (not just Mathematics), and a
+  parent/child typically arrives at a subject page to see what's expected before practicing, which
+  tab should open first? → A: Syllabus opens by default; Practice becomes the second tab. This
+  reorders FR-008's tab presentation (and supersedes 022-home-subjects-navigation's FR-006
+  "activity picker shown by default" for the initial arrival at a subject page) but changes nothing
+  about either tab's own content or behavior — 024-syllabus-competency-score's FR-003 (syllabus
+  opens to the child's current grade) continues to apply once Syllabus is the landing tab.
+  Returning to a subject page after a practice session still lands back on the Practice tab (the
+  screen the session was launched from), consistent with 022's FR-007 — only the *first* arrival at
+  a subject page changes.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Browse any subject's syllabus from its own page (Priority: P1)
@@ -185,6 +200,12 @@ reachable (e.g. via a link list) from the parent page or home page.
   renders as a "Reference" row identical in kind to a non-Mathematics row (FR-013).
 - **FR-008**: Each subject page MUST keep both a Practice tab and a Syllabus tab, for presentation
   consistency across all subjects.
+- **FR-008a** *(added by the 2026-09-16 amendment 2)*: A subject page MUST open on its Syllabus
+  tab by default on first arrival (e.g. from the home page's subject list), with the Practice tab
+  reachable as the second tab — superseding 022-home-subjects-navigation's FR-006 default of
+  opening on the activity picker. Returning to the subject page from a completed practice session
+  MUST still land back on the Practice tab (per 022-home-subjects-navigation's FR-007), not reset
+  to Syllabus.
 - **FR-009**: A subject's Practice tab MUST show a "coming soon" placeholder in place of the
   grade/activity picker when that subject has no real activities defined, rather than rendering an
   empty or non-functional picker.
@@ -249,6 +270,9 @@ reachable (e.g. via a link list) from the parent page or home page.
   render as a syllabus row consistently across sessions without reordering; per the constitution's
   illustrative-only exception, none of this becomes a real `Competency`/`Subject` data-model
   record, and none of it feeds real mastery computation.
+- *(Superseded by the 2026-09-16 amendment 2)* A subject page opens on its Practice tab by
+  default (022-home-subjects-navigation FR-006), with Syllabus as the second tab. Per amendment 2
+  above and FR-008a, this is now reversed: Syllabus opens by default, Practice is second.
 - Where this spec says a non-Mathematics item's activity state is "Coming soon", that reflects the
   current absence of any exercise for any subject other than Mathematics — consistent with the
   constitution's mathematics-only product constraint — and is expected to change only if that
