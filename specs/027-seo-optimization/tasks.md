@@ -36,23 +36,23 @@ All paths are relative to the `app` repo root (sibling checkout to this `specs` 
 **Purpose**: Scaffolding shared by every phase below — new directories, shared types, and the
 `Language` re-export the rest of the feature builds on.
 
-- [ ] T001 Create `apps/web/src/seo/` and `apps/web/src/i18n/` directories with an empty
+- [X] T001 Create `apps/web/src/seo/` and `apps/web/src/i18n/` directories with an empty
   `apps/web/src/seo/types.ts` and `apps/web/src/i18n/strings.ts` placeholder so subsequent tasks
   have a home (no logic yet).
-- [ ] T002 [P] In `apps/web/src/seo/types.ts`, define the `RouteDescriptor` interface per
+- [X] T002 [P] In `apps/web/src/seo/types.ts`, define the `RouteDescriptor` interface per
   data-model.md: `{ path: string; lang: Language; kind: "home" | "subject" | "docsIndex" | "doc" |
   "blogIndex" | "blogPost" | "parent" | "legacyRedirect"; sourceId: string | null }`, importing
   `Language` from `@learncoreskills/preferences` (reused as-is, not redefined, per data-model.md's
   `Language` entity). Note: `"legacyRedirect"` kind added here (beyond data-model.md's listed kinds)
   to give bare/unprefixed paths (research.md Decision 3) their own `RouteDescriptor` kind so
   `routes.ts` (T010) and the sitemap exclusion rule (T014) have something concrete to filter on.
-- [ ] T003 [P] In `apps/web/src/seo/types.ts`, define the `PageMetadata` interface exactly as
+- [X] T003 [P] In `apps/web/src/seo/types.ts`, define the `PageMetadata` interface exactly as
   specified in `contracts/page-metadata.contract.md`'s Interface section (`title`, `description`,
   `canonicalUrl`, `hreflangAlternates: { lang: Language; url: string }[]`, `openGraph: { title,
   description, url, image, type: "website" | "article" }`, `twitter: { card:
   "summary_large_image", title, description, image }`, `structuredData: Record<string, unknown> |
   null`).
-- [ ] T004 [P] In `apps/web/src/seo/types.ts`, define the `SitemapEntry` interface per
+- [X] T004 [P] In `apps/web/src/seo/types.ts`, define the `SitemapEntry` interface per
   `contracts/sitemap-robots.contract.md`: `{ loc: string; lang: Language; lastmod: string | null }`.
 
 **Checkpoint**: Shared types exist; all subsequent phases can import from `apps/web/src/seo/types.ts`.
@@ -68,34 +68,34 @@ exact same `RouteDescriptor[]`.
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T005 In `apps/web/src/seo/routes.ts`, implement route enumeration for the `home` and `parent`
+- [X] T005 In `apps/web/src/seo/routes.ts`, implement route enumeration for the `home` and `parent`
   kinds: import nothing content-specific yet, produce a `RouteDescriptor` pair (`en`+`fr`) for
   `path: "/"` (`kind: "home"`, `sourceId: null`) and `path: "/parent"` (`kind: "parent"`,
   `sourceId: null`). Establish the module's exported shape: `export function allRoutes():
   RouteDescriptor[]`.
-- [ ] T006 [P] In `apps/web/src/seo/routes.ts`, extend `allRoutes()` to enumerate `subject`-kind
+- [X] T006 [P] In `apps/web/src/seo/routes.ts`, extend `allRoutes()` to enumerate `subject`-kind
   routes: import `allSubjects`/tracked subject ids from `apps/web/src/domain/curriculum/curriculum.ts`
   and the ~19 reference-only skills-framework domain ids from
   `apps/web/src/domain/curriculum/skillsFramework.ts`, and produce one `RouteDescriptor` pair
   (`en`+`fr`) per subject/domain id at `path: "/subjects/${id}"`, `kind: "subject"`, `sourceId: id`
   — covering both tracked (Mathematics) and reference-only domains per spec's User Story 1 ("every
   subject's page").
-- [ ] T007 [P] In `apps/web/src/seo/routes.ts`, extend `allRoutes()` to enumerate `docsIndex`/`doc`
+- [X] T007 [P] In `apps/web/src/seo/routes.ts`, extend `allRoutes()` to enumerate `docsIndex`/`doc`
   routes: add one `docsIndex` pair at `path: "/docs"` (`sourceId: null`), plus one `doc` pair per
   entry in `documentationEntries` (from `apps/web/src/content/index.ts`) at `path: "/docs/${entry.id}"`,
   `sourceId: entry.id`.
-- [ ] T008 [P] In `apps/web/src/seo/routes.ts`, extend `allRoutes()` to enumerate `blogIndex`/
+- [X] T008 [P] In `apps/web/src/seo/routes.ts`, extend `allRoutes()` to enumerate `blogIndex`/
   `blogPost` routes: add one `blogIndex` pair at `path: "/blog"` (`sourceId: null`), plus one
   `blogPost` pair per entry in `blogPosts` (from `apps/web/src/content/index.ts`) at `path:
   "/blog/${post.id}"`, `sourceId: post.id`.
-- [ ] T009 In `apps/web/src/seo/routes.ts`, add `legacyRedirect`-kind routes: for every distinct
+- [X] T009 In `apps/web/src/seo/routes.ts`, add `legacyRedirect`-kind routes: for every distinct
   `path` produced by T005–T008 (deduplicated, English-language-agnostic — one `path` regardless of
   how many language pairs reference it), produce a single `RouteDescriptor` with `kind:
   "legacyRedirect"`, `lang: "en"` (the redirect target language), `sourceId` copied from the
   canonical route's `sourceId`. This is the "bare URL" list FR-012/SC-005 needs and MUST NOT be
   emitted by `sitemapEntriesFrom` (T014) or `pageMetadataFor` in its normal per-language form —
   it's consumed only by the prerender script's redirect-page writer (T024).
-- [ ] T010 [US-shared] In `apps/web/src/seo/routes.test.ts`, write unit tests asserting: (a) every
+- [X] T010 [US-shared] In `apps/web/src/seo/routes.test.ts`, write unit tests asserting: (a) every
   `path` produced by non-`legacyRedirect` kinds appears in both an `en` and an `fr`
   `RouteDescriptor` (data-model.md validation rule); (b) the total non-`legacyRedirect` route count
   equals `(1 home + subjectCount + 1 docsIndex + docCount + 1 blogIndex + blogPostCount + 1
@@ -105,17 +105,17 @@ exact same `RouteDescriptor[]`.
   `path` (language-agnostic); (d) the "path after `:lang` is identical across languages for the
   same logical page" invariant from `contracts/language-routing.contract.md` §4 holds for every
   route pair.
-- [ ] T011 In `apps/web/src/i18n/strings.ts`, define `StringKey` (string-literal union) and
+- [X] T011 In `apps/web/src/i18n/strings.ts`, define `StringKey` (string-literal union) and
   `strings: Record<Language, Record<StringKey, string>>` per data-model.md's `TranslationTable`
   entity, seeded with the chrome strings needed by components touched in T029–T031 (nav labels,
   "coming soon", docs/blog index headings, language-switcher labels) — both `en` and `fr` values
   for every key (missing key is a `tsc` compile error by construction, per data-model.md's
   validation rule).
-- [ ] T012 [P] In `apps/web/src/i18n/useTranslation.ts`, implement `useTranslation()`: reads
+- [X] T012 [P] In `apps/web/src/i18n/useTranslation.ts`, implement `useTranslation()`: reads
   `:lang` via `useParams<{ lang: Language }>()` (falling back to `"en"` when no `:lang` param is in
   scope, e.g. legacy bare routes before the redirect fires) and returns `{ lang, t: (key:
   StringKey) => string }` looking up `strings[lang][key]`.
-- [ ] T013 [P] [US-shared] In `apps/web/src/i18n/useTranslation.test.ts`, write unit tests
+- [X] T013 [P] [US-shared] In `apps/web/src/i18n/useTranslation.test.ts`, write unit tests
   asserting: `t(key)` returns the correct string for both `"en"` and `"fr"` `:lang` values, and
   every `StringKey` currently defined resolves (non-empty) for both languages — the runtime smoke
   test `contracts/language-routing.contract.md`'s Test Expectations calls for, on top of the
@@ -139,24 +139,24 @@ each has a distinct, page-accurate `<title>` and meta description.
 
 ### Implementation for User Story 1
 
-- [ ] T014 [US1] In `apps/web/src/seo/sitemap.ts`, implement `sitemapEntriesFrom(routes:
+- [X] T014 [US1] In `apps/web/src/seo/sitemap.ts`, implement `sitemapEntriesFrom(routes:
   RouteDescriptor[]): SitemapEntry[]` per `contracts/sitemap-robots.contract.md` §"Behavioral
   contract — sitemap": one `SitemapEntry` per non-`legacyRedirect` `RouteDescriptor` (excludes
   `legacyRedirect`-kind entries per FR-015/data-model.md's `SitemapEntry` validation rule), `loc`
   computed the same way `pageMetadataFor`'s `canonicalUrl` will be (T017) so the two never drift
   apart, `lastmod` = the blog post's filename-derived date for `blogPost` kind, else the build date
   (reusing the existing `__BUILD_DATE__` Vite define per data-model.md).
-- [ ] T015 [US1] In `apps/web/src/seo/sitemap.ts`, implement `buildSitemapXml(entries:
+- [X] T015 [US1] In `apps/web/src/seo/sitemap.ts`, implement `buildSitemapXml(entries:
   SitemapEntry[]): string` per the contract: valid, parseable `<urlset>` XML with the `xhtml`
   namespace declared, one `<url>` per entry containing `<loc>`, optional `<lastmod>`, and an
   `<xhtml:link rel="alternate" hreflang="{lang}" href="{url}"/>` per language variant of that same
   logical page (including itself, per sitemap-hreflang convention).
-- [ ] T016 [P] [US1] In `apps/web/src/seo/robots.ts`, implement `buildRobotsTxt(sitemapUrl: string,
+- [X] T016 [P] [US1] In `apps/web/src/seo/robots.ts`, implement `buildRobotsTxt(sitemapUrl: string,
   disallowedPaths?: string[]): string` per the contract: `User-agent: *`, `Allow: /` by default (or
   `Disallow:` lines for any `disallowedPaths`, empty array by default per data-model.md's
   `RobotsPolicy`), and a `Sitemap: {sitemapUrl}` line, `sitemapUrl` always absolute
   (`https://learncoreskills.com/sitemap.xml`).
-- [ ] T017 [US1] In `apps/web/src/seo/pageMetadata.ts`, implement the `home` and `parent` kind
+- [X] T017 [US1] In `apps/web/src/seo/pageMetadata.ts`, implement the `home` and `parent` kind
   branches of `pageMetadataFor(route: RouteDescriptor): PageMetadata` per research.md Decision 6:
   fixed, hand-written, language-appropriate (`en`/`fr`) site-level title/description for each (home
   and parent get distinct fixed copy from each other and from every other fixed page).
@@ -167,17 +167,17 @@ each has a distinct, page-accurate `<title>` and meta description.
   (research.md Decision 5 — no schema fits a parent dashboard page). `openGraph.type = "website"`
   for both; `image` falls back to `/social-default.png` (site-wide default, added in T034) since
   neither kind has a dedicated image.
-- [ ] T018 [P] [US1] In `apps/web/src/seo/pageMetadata.ts`, implement the `subject` kind branch:
+- [X] T018 [P] [US1] In `apps/web/src/seo/pageMetadata.ts`, implement the `subject` kind branch:
   `title` = the subject/domain label (from `curriculum.ts`/`skillsFramework.ts`); `description` = a
   one-sentence synthesis built from `subjectSyllabus.ts`/`skillsFramework*.ts` data naming the
   subject and its per-grade syllabus scope (lowest/highest grade covered, competency/skill count)
   per research.md Decision 6 — never a separate hand-written per-subject blurb. `structuredData =
   null` (research.md Decision 5 — no clean schema.org fit for a syllabus page). `openGraph.type =
   "website"`.
-- [ ] T019 [P] [US1] In `apps/web/src/seo/pageMetadata.ts`, implement the `docsIndex`/`blogIndex`
+- [X] T019 [P] [US1] In `apps/web/src/seo/pageMetadata.ts`, implement the `docsIndex`/`blogIndex`
   kind branches: fixed but distinct-from-home/parent/each-other title/description per research.md
   Decision 6 ("legitimate listing pages"). `structuredData = null`, `openGraph.type = "website"`.
-- [ ] T020 [US1] In `apps/web/src/seo/pageMetadata.ts`, implement the `doc`/`blogPost` kind
+- [X] T020 [US1] In `apps/web/src/seo/pageMetadata.ts`, implement the `doc`/`blogPost` kind
   branches: `title` = the entry's own title via the existing `extractTitle` helper
   (`apps/web/src/content/extractTitle.ts`); `description` = the existing `extractSummary` helper's
   (`apps/web/src/content/extractSummary.ts`) first-paragraph excerpt, re-checked/truncated to
@@ -185,11 +185,11 @@ each has a distinct, page-accurate `<title>` and meta description.
   against `extractSummary`'s existing 200-char cap). `structuredData` = `Article`/`BlogPosting`
   JSON-LD (headline, `datePublished` from the filename date for `blogPost`, omitted — not
   fabricated — for `doc`, per research.md Decision 5). `openGraph.type = "article"` per contract §5.
-- [ ] T021 [US1] In `apps/web/src/seo/pageMetadata.ts`, implement the FR-016 fallback: when a
+- [X] T021 [US1] In `apps/web/src/seo/pageMetadata.ts`, implement the FR-016 fallback: when a
   `doc`/`blogPost`'s `extractSummary` result would be empty (near-empty content, no usable first
   paragraph), fall back to `` `${title} — Learn Core Skills` `` per research.md Decision 6 — never
   an empty string, never the home page's description verbatim.
-- [ ] T022 [US1] In `apps/web/src/seo/pageMetadata.test.ts`, write unit tests per
+- [X] T022 [US1] In `apps/web/src/seo/pageMetadata.test.ts`, write unit tests per
   `contracts/page-metadata.contract.md`'s Test Expectations: (a) one test per page `kind` asserting
   the full shape (non-empty title/description, correct `canonicalUrl` format, exactly one
   `hreflangAlternates` entry, correct `openGraph.type`, correct `structuredData` presence/absence
@@ -197,7 +197,7 @@ each has a distinct, page-accurate `<title>` and meta description.
   whole-route-list test iterating `allRoutes()`'s real (non-`legacyRedirect`) output asserting the
   SC-002/FR-005 distinctness invariant — no two routes produce the same `(title, description)`
   pair; (d) purity assertion — two calls with the same route produce byte-identical output.
-- [ ] T023 [US1] In `apps/web/src/seo/sitemap.test.ts` and `apps/web/src/seo/robots.test.ts`, write
+- [X] T023 [US1] In `apps/web/src/seo/sitemap.test.ts` and `apps/web/src/seo/robots.test.ts`, write
   unit tests per `contracts/sitemap-robots.contract.md`'s Test Expectations: `sitemapEntriesFrom`
   given a fixture covering every `kind` asserts 1:1 output length (excluding `legacyRedirect`) and
   correct `lang`/`loc` per entry; `buildSitemapXml` asserts every entry appears, hreflang links are
@@ -205,7 +205,7 @@ each has a distinct, page-accurate `<title>` and meta description.
   default-allow behavior, and the `disallowedPaths`-populated branch; an integration-level test
   asserts `sitemapEntriesFrom(allRoutes())`'s length exactly matches `allRoutes()`'s real
   non-`legacyRedirect` output length (SC-001 against real content).
-- [ ] T024 [US1] Create `apps/web/scripts/prerender.ts`: a Node script (run after `vite build`)
+- [X] T024 [US1] Create `apps/web/scripts/prerender.ts`: a Node script (run after `vite build`)
   that imports `allRoutes()` (T005–T009), `pageMetadataFor()` (T017–T021), `sitemapEntriesFrom()`/
   `buildSitemapXml()` (T014–T015), and `buildRobotsTxt()` (T016). For every non-`legacyRedirect`
   route, writes `dist/<lang>/<path>/index.html`: a real `<html><head>` (title, meta description,
@@ -214,7 +214,7 @@ each has a distinct, page-accurate `<title>` and meta description.
   research.md Decision 1 (SPA JS still boots and re-renders client-side on top). Writes
   `dist/sitemap.xml` and `dist/robots.txt` from the same route list. Preserves the existing
   `dist/index.html → dist/404.html` copy step unchanged.
-- [ ] T025 [US1] In `apps/web/package.json`, change the `"build"` script from `"tsc --noEmit &&
+- [X] T025 [US1] In `apps/web/package.json`, change the `"build"` script from `"tsc --noEmit &&
   vite build"` to `"tsc --noEmit && vite build && node scripts/prerender.ts"` (or equivalent
   chained invocation matching whatever module-loader setup `prerender.ts` needs, e.g. `tsx`/`node
   --experimental-strip-types` — match the existing Node 24 toolchain per plan.md's Technical
@@ -239,39 +239,39 @@ confirm both render the equivalent content in the right language; confirm a bare
 
 ### Implementation for User Story 2
 
-- [ ] T026 [US2] In `apps/web/src/App.tsx`, nest the existing `<Routes>` tree under a `/:lang`
+- [X] T026 [US2] In `apps/web/src/App.tsx`, nest the existing `<Routes>` tree under a `/:lang`
   parent route (route shape exactly per `contracts/language-routing.contract.md`'s Interface
   section: `/:lang(en|fr)/`, `/:lang(en|fr)/subjects/:subjectId`, `/:lang(en|fr)/docs`,
   `/:lang(en|fr)/docs/:id`, `/:lang(en|fr)/blog`, `/:lang(en|fr)/blog/:id`,
   `/:lang(en|fr)/parent`), keeping every existing page component (`HomePage`,
   `SubjectPracticePage`, `DocsIndex`, `DocPage`, `BlogIndex`, `BlogPostPage`, `ParentArea`)
   unchanged in behavior.
-- [ ] T027 [US2] In `apps/web/src/App.tsx`, add legacy bare-path routes (the unprefixed equivalent
+- [X] T027 [US2] In `apps/web/src/App.tsx`, add legacy bare-path routes (the unprefixed equivalent
   of every route in T026) that each render `<Navigate replace to={`/en${path}`} />` per the
   contract's "Legacy bare paths" section — `/` → `/en/`, `/subjects/:subjectId` →
   `/en/subjects/:subjectId`, `/docs` → `/en/docs`, `/docs/:id` → `/en/docs/:id`, `/blog` →
   `/en/blog`, `/blog/:id` → `/en/blog/:id`, `/parent` → `/en/parent` (FR-012).
-- [ ] T028 [US2] In `apps/web/src/components/nav/useLanguagePreference.ts`, keep writing
+- [X] T028 [US2] In `apps/web/src/components/nav/useLanguagePreference.ts`, keep writing
   `localStorage` (`@learncoreskills/preferences`) on every language switch as a *default-remembering*
   convenience only (research.md Decision 4) — it must never override an explicit `:lang` already in
   the URL (`contracts/language-routing.contract.md` §1).
-- [ ] T029 [US2] In `apps/web/src/components/nav/LanguageFlagControl.tsx`, change the language
+- [X] T029 [US2] In `apps/web/src/components/nav/LanguageFlagControl.tsx`, change the language
   switcher to call `navigate()` to the equivalent path with the `:lang` segment substituted (using
   `useParams`/`useLocation` to compute the target path), in addition to (not instead of) calling
   `setLanguage()` for the `localStorage` convenience write (FR-013,
   `contracts/language-routing.contract.md` §2).
-- [ ] T030 [US2] In components that render chrome text needing translation (at minimum `AppNav.tsx`,
+- [X] T030 [US2] In components that render chrome text needing translation (at minimum `AppNav.tsx`,
   `DocsIndex`, `BlogIndex`, and any "coming soon" subject-page copy identified while implementing
   T018), replace hardcoded English chrome strings with `useTranslation()` (T012) lookups against the
   `StringKey`s defined in T011, so `/fr/...` pages are genuinely French chrome, not English text at
   a French URL (research.md Decision 4's scope: chrome/UI text only, not domain content).
-- [ ] T031 [US2] In `apps/web/src/App.test.tsx` (existing file, extended), add assertions per
+- [X] T031 [US2] In `apps/web/src/App.test.tsx` (existing file, extended), add assertions per
   `contracts/language-routing.contract.md`'s Test Expectations: `/en/subjects/mathematics` and
   `/fr/subjects/mathematics` both render `SubjectPracticePage`; a bare `/subjects/mathematics`
   redirects (via `<Navigate>`) to `/en/subjects/mathematics`; `/fr/subjects/mathematics` renders
   successfully even where no French translation of the underlying subject content exists yet (no
   404, per the contract's §5 / spec Edge Case).
-- [ ] T032 [US2] In `apps/web/scripts/prerender.ts` (extends T024), add generation of the legacy
+- [X] T032 [US2] In `apps/web/scripts/prerender.ts` (extends T024), add generation of the legacy
   redirect pages: for every `legacyRedirect`-kind route from `allRoutes()` (T009), write
   `dist/<path>/index.html` containing `<meta http-equiv="refresh" content="0;url=/en<path>">` plus
   `<link rel="canonical" href="https://learncoreskills.com/en<path>">` (research.md Decision 3),
@@ -294,17 +294,17 @@ own values, not placeholder or home-page values.
 
 ### Implementation for User Story 3
 
-- [ ] T033 [US3] [P] Add `apps/web/public/social-default.png` — the fixed site-wide fallback social
+- [X] T033 [US3] [P] Add `apps/web/public/social-default.png` — the fixed site-wide fallback social
   image referenced by `pageMetadataFor`'s `openGraph.image`/`twitter.image` (T017–T020) for page
   kinds with no dedicated image (subjects, docs, blog index, docs index, parent) — a static asset
   addition, copied verbatim into `dist/` by Vite's existing static-asset handling (mirrors
   research.md Decision 7's treatment of the icon set).
-- [ ] T034 [US3] In `apps/web/scripts/prerender.ts`'s HTML-writing logic (extends T024), confirm/
+- [X] T034 [US3] In `apps/web/scripts/prerender.ts`'s HTML-writing logic (extends T024), confirm/
   assert that `og:title`, `og:description`, `og:url`, `og:image`, `og:type`, `twitter:card`,
   `twitter:title`, `twitter:description`, `twitter:image` are all emitted into each generated
   page's `<head>` from that page's own `PageMetadata.openGraph`/`.twitter` values (no hardcoded
   fallback text in the script itself — all values flow from `pageMetadataFor`).
-- [ ] T035 [US3] [P] Add a test in `apps/web/src/seo/pageMetadata.test.ts` (extends T022)
+- [X] T035 [US3] [P] Add a test in `apps/web/src/seo/pageMetadata.test.ts` (extends T022)
   specifically asserting `openGraph.image`/`twitter.image` resolve to `/social-default.png` (an
   absolute URL) for every kind without a dedicated image, and are non-empty absolute URLs for every
   kind.
@@ -325,14 +325,14 @@ asset (not a 404).
 
 ### Implementation for User Story 4
 
-- [ ] T036 [US4] Add the icon asset set to `apps/web/public/`: `favicon.ico`, `favicon-16x16.png`,
+- [X] T036 [US4] Add the icon asset set to `apps/web/public/`: `favicon.ico`, `favicon-16x16.png`,
   `favicon-32x32.png`, `apple-touch-icon.png` (180×180), `icon-192.png`, `icon-512.png` — a small
   fixed set of purpose-made PNG/ICO sizes per research.md Decision 7, generated once and checked
   in (not build-time generated).
-- [ ] T037 [US4] [P] Add `apps/web/public/manifest.webmanifest` declaring `name` ("Learn Core
+- [X] T037 [US4] [P] Add `apps/web/public/manifest.webmanifest` declaring `name` ("Learn Core
   Skills"), `short_name`, `icons` (referencing `icon-192.png`/`icon-512.png` from T036),
   `theme_color`, `background_color`, and `display` per FR-009 and research.md Decision 7.
-- [ ] T038 [US4] In `apps/web/index.html`, replace the single emoji data-URI `<link rel="icon">`
+- [X] T038 [US4] In `apps/web/index.html`, replace the single emoji data-URI `<link rel="icon">`
   with real `<link rel="icon" href="/favicon.ico">`, `<link rel="icon" type="image/png"
   sizes="16x16" href="/favicon-16x16.png">`, `<link rel="icon" type="image/png" sizes="32x32"
   href="/favicon-32x32.png">`, `<link rel="apple-touch-icon" href="/apple-touch-icon.png">`, and
@@ -348,22 +348,22 @@ asset (not a 404).
 
 **Purpose**: Final validation and cleanup spanning all stories.
 
-- [ ] T039 [P] Run `npm run lint`, `npm run typecheck`, `npm run test --workspace apps/web`, and
+- [X] T039 [P] Run `npm run lint`, `npm run typecheck`, `npm run test --workspace apps/web`, and
   `npm run coverage --workspace apps/web` in the `app` repo (or via the `validate-before-commit`
   skill's `app/scripts/validate.sh`) to confirm every new/modified file passes the existing quality
   gates (70% line/branch/function/statement coverage gate on `apps/web` per plan.md's Testing
   section).
-- [ ] T040 Run `npm run build --workspace apps/web` and walk quickstart.md's "Inspect prerendered
+- [X] T040 Run `npm run build --workspace apps/web` and walk quickstart.md's "Inspect prerendered
   output" checklist: confirm `dist/` has the exact shape quickstart.md documents (`en/`, `fr/`,
   bare legacy paths, `sitemap.xml`, `robots.txt`, unchanged `index.html`/`404.html`); spot-check two
   different subject pages' and two different blog posts' `<title>`/description for distinctness
   (SC-002); spot-check one page's `hreflang` round-trip (FR-006/FR-011); spot-check one legacy bare
   path's meta-refresh + canonical (FR-012/SC-005).
-- [ ] T041 [P] Run quickstart.md's step 3 sitemap/robots count check: `cat
+- [X] T041 [P] Run quickstart.md's step 3 sitemap/robots count check: `cat
   apps/web/dist/robots.txt` (expect `Allow` rules + `Sitemap:` line) and `cat
   apps/web/dist/sitemap.xml`, cross-referencing the `<loc>` count against `routes.test.ts`'s (T010)
   real-content count assertion (SC-001).
-- [ ] T042 Confirm no regression to existing SPA behavior for a JS-executing browser per plan.md's
+- [X] T042 Confirm no regression to existing SPA behavior for a JS-executing browser per plan.md's
   Constraints: client-side navigation, `SwitchPanels`, `ProfilesProvider` state all continue working
   once the SPA's JS boots on top of the prerendered HTML shell — verified via the existing
   Vitest/RTL component tests (not a launched dev server or browser automation tool, per the
