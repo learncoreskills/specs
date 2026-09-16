@@ -36,22 +36,22 @@ of each story, per spec.md priorities (US1/US2 both P1, US3/US4 both P2).
 
 **Purpose**: Scaffolding needed before any framework/subject/content work can begin.
 
-- [ ] T001 Create the new sibling repo `learncoreskills/subject-math` locally at
+- [x] T001 Create the new sibling repo `learncoreskills/subject-math` locally at
   `../subject-math/` with `package.json`, `tsconfig.json` (matching `app/tsconfig.base.json`
   target), `.nvmrc` pinned to the same Node version as `app/.nvmrc` (`24`), and `vitest.config.ts`
   at the repo root, mirroring the existing `specs`/`app`/`blog` sibling-repo scaffolding
   conventions.
-- [ ] T002 [P] Create `app/packages/core/subject-contract/` package scaffold: `package.json`
+- [x] T002 [P] Create `app/packages/core/subject-contract/` package scaffold: `package.json`
   (name `@learncoreskills/subject-contract`), `tsconfig.json`, `src/index.ts` (empty export
   barrel), `vitest.config.ts`, matching the existing structure of
   `app/packages/core/plugin-engine/`.
-- [ ] T003 [P] Add `@learncoreskills/subject-contract` as an npm workspace member in
+- [x] T003 [P] Add `@learncoreskills/subject-contract` as an npm workspace member in
   `app/package.json` (`workspaces` array) alongside the other `packages/core/*` entries.
-- [ ] T004 [P] In `subject-math/package.json`, declare `@learncoreskills/subject-contract`,
+- [x] T004 [P] In `subject-math/package.json`, declare `@learncoreskills/subject-contract`,
   `@learncoreskills/competency-model`, `@learncoreskills/plugin-engine`, and
   `@learncoreskills/mastery-engine` as published/versioned dependencies (not workspace-relative
   paths), per research.md Decision 3.
-- [ ] T005 [P] Configure linting/formatting in `subject-math/` (ESLint/Prettier config copied from
+- [x] T005 [P] Configure linting/formatting in `subject-math/` (ESLint/Prettier config copied from
   `app/`'s root config) so `subject-math` has its own independent `npm run lint`.
 
 **Checkpoint**: Both new package/repo skeletons exist and install cleanly; no functional code yet.
@@ -65,37 +65,37 @@ user story depends on. No user story's acceptance scenarios can pass until this 
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T006 [US-shared] Define `SubjectManifest` interface in
+- [x] T006 [US-shared] Define `SubjectManifest` interface in
   `app/packages/core/subject-contract/src/manifest.ts` exactly per contracts/subject-contract.md
   §1: `subjectId: string`, `contractVersion: string`, `entryUrl: string`, `displayName: string`,
   `competencyIds: string[]`, `builtAt: string`.
-- [ ] T007 [US-shared] Define `SubjectModule` and `SubjectEntry` types in
+- [x] T007 [US-shared] Define `SubjectModule` and `SubjectEntry` types in
   `app/packages/core/subject-contract/src/module.ts` exactly per contracts/subject-contract.md §2:
   `SubjectModule` has `subjectId: string`, `competencies: Competency[]` (from
   `@learncoreskills/competency-model`), `plugins: Plugin[]` (from
   `@learncoreskills/plugin-engine`), and `register(): void | Promise<void>`; `SubjectEntry = () =>
   SubjectModule | Promise<SubjectModule>`.
-- [ ] T008 [US-shared] Implement `isCompatible(subjectContractVersion: string, frameworkAcceptsRange:
+- [x] T008 [US-shared] Implement `isCompatible(subjectContractVersion: string, frameworkAcceptsRange:
   string): boolean` in `app/packages/core/subject-contract/src/compatibility.ts` per
   contracts/subject-contract.md §3 and §4 versioning policy (same major required; framework's
   minor/patch must be `>=` subject's within that major; an unparseable `subjectContractVersion`
   MUST return `false`).
-- [ ] T009 [P] [US-shared] Unit tests for `isCompatible` in
+- [x] T009 [P] [US-shared] Unit tests for `isCompatible` in
   `app/packages/core/subject-contract/tests/compatibility.test.ts` covering: same major/compatible
   minor, subject-newer-minor-than-framework (incompatible), different major (incompatible),
   unparseable semver string (incompatible), and exact-version match.
-- [ ] T010 [US-shared] Export `SubjectManifest`, `SubjectModule`, `SubjectEntry`, and `isCompatible`
+- [x] T010 [US-shared] Export `SubjectManifest`, `SubjectModule`, `SubjectEntry`, and `isCompatible`
   from `app/packages/core/subject-contract/src/index.ts` as the package's public API (research.md
   Decision 2: this barrel is the semver-versioned contract surface).
-- [ ] T011 [US-shared] Define `SubjectsIndex` type (`subjects: SubjectManifestSummary[]`,
+- [x] T011 [US-shared] Define `SubjectsIndex` type (`subjects: SubjectManifestSummary[]`,
   `generatedAt: string`, where `SubjectManifestSummary` is the `subjectId`/`displayName`/
   `competencyIds` subset per data-model.md) in
   `app/apps/web/src/domain/session/subjectsIndex.ts`.
-- [ ] T012 [US-shared] Define `SubjectLoadState` union type (`"loading" | "ready" | "unavailable"`)
+- [x] T012 [US-shared] Define `SubjectLoadState` union type (`"loading" | "ready" | "unavailable"`)
   and its transition rules (`loading` → `ready` or `loading` → `unavailable` only; no path back to
   `loading` without a fresh navigation) in `app/apps/web/src/domain/session/subjectLoadState.ts`,
   per data-model.md.
-- [ ] T013 Implement the runtime subject loader in
+- [x] T013 Implement the runtime subject loader in
   `app/apps/web/src/domain/session/subjectLoader.ts`, replacing `exerciseRegistry.ts`'s 22 static
   imports: (a) fetch `SubjectsIndex` from `/subjects/index.json` on shell startup, non-blocking
   (FR-002); (b) on navigation to `/subjects/:subjectId`, fetch that subject's `manifest.json`, run
@@ -107,22 +107,22 @@ user story depends on. No user story's acceptance scenarios can pass until this 
   unresolved; (d) on success, feed the module's `plugins` through the existing
   `createRegistry`/`validatePluginRegistry` (`app/apps/web/src/domain/session/pluginRegistry.ts`)
   unchanged, per contracts/subject-contract.md §3 and constitution Principle V.
-- [ ] T014 [P] Unit/integration tests for the subject loader in
+- [x] T014 [P] Unit/integration tests for the subject loader in
   `app/apps/web/src/domain/session/subjectLoader.test.ts` covering the three states from
   data-model.md (`loading`→`ready`, `loading`→`unavailable` on fetch failure, `loading`→
   `unavailable` on incompatible `contractVersion`, `loading`→`unavailable` on `subjectId`
   mismatch, `loading`→`unavailable` on the 10s timeout) — this is quickstart.md Scenario 3's
   automated checks.
-- [ ] T015 Delete `app/apps/web/src/domain/session/exerciseRegistry.ts`'s 22 static
+- [x] T015 Delete `app/apps/web/src/domain/session/exerciseRegistry.ts`'s 22 static
   `@learncoreskills/<exercise>` imports (baseline-calendar-time-basics through
   place-value-understanding) and replace its public API with calls into the new
   `subjectLoader.ts`, preserving the existing function signatures consumed by
   `mixedSession.ts`/`practiceSession.ts` so those files need no changes (FR-010: no visible
   behavior change).
-- [ ] T016 [P] Update `app/apps/web/src/domain/session/exerciseRegistry.test.ts` to test against
+- [x] T016 [P] Update `app/apps/web/src/domain/session/exerciseRegistry.test.ts` to test against
   the new runtime-loader-backed implementation instead of the 22 statically-imported packages,
   preserving existing assertions' intent (SC-004: no weakened assertions).
-- [ ] T017 Remove `packages/exercises/*` from `app/package.json`'s `workspaces` array now that
+- [x] T017 Remove `packages/exercises/*` from `app/package.json`'s `workspaces` array now that
   `exerciseRegistry.ts` no longer imports them directly (T015 is a prerequisite; the packages'
   files themselves are moved out in Phase for US2, T0xx below, to keep this a mechanical,
   independently-revertible step).
@@ -149,7 +149,7 @@ blocking render.
 
 ### Tests for User Story 1
 
-- [ ] T020 [P] [US1] Integration test in `app/apps/web/src/domain/session/subjectsIndex.test.ts`
+- [x] T020 [P] [US1] Integration test in `app/apps/web/src/domain/session/subjectsIndex.test.ts`
   (or existing shell-render test file) asserting: when `SubjectsIndex` fetch returns `{ subjects:
   [], generatedAt }`, the framework shell (navigation, profile/child switching, parent area)
   renders and becomes usable, and zero subjects is treated as valid (not an error state) — per
@@ -160,7 +160,7 @@ blocking render.
 
 ### Implementation for User Story 1
 
-- [ ] T022 [US1] Implement `fetchSubjectsIndex()` in
+- [x] T022 [US1] Implement `fetchSubjectsIndex()` in
   `app/apps/web/src/domain/session/subjectsIndex.ts` (extends T011's type definitions): fetches
   `/subjects/index.json` at shell startup, non-blocking, with states `not-yet-fetched` → `loading`
   → `loaded` (zero or more subjects) | `unavailable` (index fetch failed), per data-model.md's
@@ -207,11 +207,11 @@ a subsequent `subject-math`-only update again requires no framework rebuild.
   transitions `loading` → `ready`, the loading state is visibly shown first (FR-002a), and
   resulting practice/mastery/syllabus behavior matches pre-restructure `apps/web` expectations
   (quickstart.md Scenario 2, step 3).
-- [ ] T029 [P] [US2] Unit tests in `subject-math/tests/manifest.test.ts` asserting the built
+- [x] T029 [P] [US2] Unit tests in `subject-math/tests/manifest.test.ts` asserting the built
   `manifest.json` conforms to `SubjectManifest` (subjectId `"math"`, valid semver
   `contractVersion`, non-empty `competencyIds` matching the union of all 22 exercise packages'
   competencies).
-- [ ] T030 [P] [US2] Unit test in `subject-math/tests/subjectEntry.test.ts` asserting the subject
+- [x] T030 [P] [US2] Unit test in `subject-math/tests/subjectEntry.test.ts` asserting the subject
   entry module's default export resolves to a `SubjectModule` whose `subjectId` equals
   `"math"`(matching the manifest), whose `competencies` is a superset consistent with the
   manifest's `competencyIds` summary, and whose `register()` is idempotent (calling it twice
@@ -219,7 +219,7 @@ a subsequent `subject-math`-only update again requires no framework rebuild.
 
 ### Implementation for User Story 2
 
-- [ ] T031 [US2] Move all 22 exercise packages (`baseline-calendar-time-basics`,
+- [x] T031 [US2] Move all 22 exercise packages (`baseline-calendar-time-basics`,
   `baseline-concrete-addition-subtraction`, `baseline-counting-quantities`,
   `baseline-direct-comparison`, `baseline-positional-language`, `baseline-shape-recognition`,
   `mental-addition`, `mental-division`, `mental-multiplication`, `mental-subtraction`,
@@ -230,24 +230,24 @@ a subsequent `subject-math`-only update again requires no framework rebuild.
   `app/packages/exercises/*` to `subject-math/packages/*`, preserving each package's internal
   structure (`src/generate.ts`, `src/index.ts`, `src/plugin.ts`, `src/rng.ts`, `src/types.ts`,
   `tests/`, `vitest.config.ts`), per research.md Decision 3.
-- [ ] T032 [US2] Delete `app/packages/exercises/` from the `app` repo once T031's copy is verified
+- [x] T032 [US2] Delete `app/packages/exercises/` from the `app` repo once T031's copy is verified
   (each moved package's tests pass in `subject-math`), and remove any remaining references to
   `packages/exercises/*` from `app/package.json`/`app/tsconfig.base.json` project references.
-- [ ] T033 [US2] Implement the subject entry point in `subject-math/src/index.ts`: a default-
+- [x] T033 [US2] Implement the subject entry point in `subject-math/src/index.ts`: a default-
   exported `SubjectEntry` function that returns a `SubjectModule` with `subjectId: "math"`,
   `competencies` aggregating every competency across the 22 moved packages (mirrors today's
   `curriculum.ts` exports), `plugins` aggregating every exported plugin from the 22 moved packages
   via `createRegistry`/`validatePluginRegistry` (reused unchanged, per Constitution Principle V),
   and a `register()` function that performs this aggregation and is safe to call more than once.
-- [ ] T034 [US2] Configure `subject-math`'s Vite build (`subject-math/vite.config.ts`) in library
+- [x] T034 [US2] Configure `subject-math`'s Vite build (`subject-math/vite.config.ts`) in library
   mode to produce one federated JS bundle (research.md Decision 1) from `src/index.ts`.
-- [ ] T035 [US2] Implement `subject-math`'s manifest-generation step (`subject-math/scripts/
+- [x] T035 [US2] Implement `subject-math`'s manifest-generation step (`subject-math/scripts/
   build-manifest.ts` or equivalent build hook) that emits `manifest.json` with `subjectId: "math"`,
   `contractVersion` set to the installed `@learncoreskills/subject-contract` package version,
   `entryUrl` pointing at the built bundle's published path, `displayName: "Mathematics"`,
   `competencyIds` (every competency id from T033's aggregation), and `builtAt` (ISO timestamp at
   build time).
-- [ ] T036 [US2] Create `subject-math/.github/workflows/ci-cd.yml`: a `quality` job (install, lint,
+- [x] T036 [US2] Create `subject-math/.github/workflows/ci-cd.yml`: a `quality` job (install, lint,
   typecheck, test with coverage, build — mirroring `app`'s existing job shape) and a `deploy` job
   that publishes the built bundle + `manifest.json` to `learncoreskills/distrib`'s
   `subjects/math/` path via its own `peaceiris/actions-gh-pages` step and its own deploy-scoped
@@ -258,7 +258,7 @@ a subsequent `subject-math`-only update again requires no framework rebuild.
   `fetchSubjectsIndex()` reads; regenerate/merge it (rather than overwrite) so a future second
   subject's entry would not be clobbered by a mathematics-only redeploy, per FR-002's "any number
   of independently deployed subjects."
-- [ ] T038 [US2] Update `app/apps/web/src/domain/session/subjectLoader.ts` (or wherever the
+- [x] T038 [US2] Update `app/apps/web/src/domain/session/subjectLoader.ts` (or wherever the
   framework's accepted `contractVersion` range is declared) to declare its accepted range against
   the same `@learncoreskills/subject-contract` version the framework's own `package.json`
   pins, so T008's `isCompatible` check has a concrete range to check against.
@@ -391,7 +391,7 @@ source for build-time inlining.
 **Purpose**: Verification and documentation spanning all four user stories, per quickstart.md's
 "Full acceptance pass" and remaining Success Criteria not covered story-by-story.
 
-- [ ] T057 [P] Verify FR-011/Constitution Principle IV: run existing
+- [x] T057 [P] Verify FR-011/Constitution Principle IV: run existing
   `@learncoreskills/profiles`/mastery/storage unit tests unmodified and confirm no diff touches
   their storage-key shape or location (quickstart.md Scenario 5, automated half).
 - [ ] T058 [P] Add/extend routing tests in `app/apps/web/src/App.tsx`'s test suite sampling
