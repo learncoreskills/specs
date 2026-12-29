@@ -29,13 +29,13 @@ No setup phase: the repositories exist. No shared foundation: each story stands 
 
 **Test**: open a sea, go offline, reload, play and earn a star.
 
-- [ ] T012 [US2] Write `sea-files.json` (`{version, files[]}`) per subject in `app/scripts/assembleSite.mjs`
-- [ ] T013 [US2] Service worker: precache the app as `shell-<build>`, cache a sea as `sea-<subject>-<version>` when first opened, drop old versions, never touch progress storage; `app/apps/web/src/offline/sw.ts` + build entry in `app/apps/web/vite.config.ts`
-- [ ] T014 [US2] Register it and request the sea cache on sea open in `app/apps/web/src/offline/register.ts`, `app/apps/web/src/main.tsx`; storage-full is ignored
-- [ ] T015 [US2] "Needs internet once" message (en + fr) in `app/apps/web/src/components/sea/SeaLoading.tsx`
-- [ ] T016 [P] [US2] Data-loss explanation and export link (en + fr) in `app/apps/web/src/components/parent/BackupPage.tsx`, `app/apps/web/src/i18n/strings.ts`
-- [ ] T017 [US2] Unit tests for cache choice and version cleanup in `app/apps/web/src/offline/sw.test.ts`
-- [ ] T018 [P] [US2] Blog post en + fr in `blog/`
+- [X] T012 [US2] Write `sea-files.json` (`{version, files[]}`) per subject in `app/scripts/assembleSite.mjs`
+- [X] T013 [US2] Service worker: precache the app as `shell-<build>`, cache a sea as `sea-<subject>-<version>` when first opened, drop old versions, never touch progress storage; `app/apps/web/src/offline/sw.ts` + build entry in `app/apps/web/vite.config.ts`
+- [X] T014 [US2] Register it and request the sea cache on sea open in `app/apps/web/src/offline/register.ts`, `app/apps/web/src/main.tsx`; storage-full is ignored
+- [X] T015 [US2] "Needs internet once" message (en + fr) in `app/apps/web/src/components/sea/SeaLoading.tsx`
+- [X] T016 [P] [US2] Data-loss explanation and export link (en + fr) in `app/apps/web/src/components/parent/BackupPage.tsx`, `app/apps/web/src/i18n/strings.ts`
+- [X] T017 [US2] Unit tests for cache choice and version cleanup in `app/apps/web/src/offline/sw.test.ts`
+- [X] T018 [P] [US2] Blog post en + fr in `blog/`
 
 ## Phase 3: US3 Security and privacy (P2)
 
