@@ -17,7 +17,7 @@ A commit on `main` in `app`, `specs`, `blog` or `mathematics` updates the site. 
 | Repo | Secrets |
 |---|---|
 | app | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` |
-| specs, blog, mathematics | `APP_DISPATCH_TOKEN` (actions: write on app) |
+| specs, blog, mathematics | `SITE_DEPLOY_TOKEN` (actions: write on app) |
 
 The repos are public, so no read token is needed. `READ_TOKEN` and `DISTRIB_DEPLOY_TOKEN` are no longer used.
 
