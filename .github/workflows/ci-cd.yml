@@ -36,99 +36,13 @@ jobs:
         run: npm run coverage
 
   deploy:
-    # 029-independent-deployment (US4, T053): this is specs' own independent docs-publish step
-    # (SC-007/FR-007) — publishes only to distrib's docs/ path, using its own deploy-scoped token
-    # (DISTRIB_DEPLOY_TOKEN, switched from DOCS_DISTRIB_DEPLOY_TOKEN which never produced a commit in
-    # distrib — 058 research.md §10; owner-approved 2026-10-07), distinct from blog's
-    # BLOG_DISTRIB_DEPLOY_TOKEN, and subject-math's SUBJECT_MATH_DISTRIB_DEPLOY_TOKEN, so no repo's
-    # CI can publish over another's path. Never triggers, and is never triggered by, app's,
-    # blog's, or subject-math's own workflow — publishing a docs update here requires no
-    # framework/subject/blog rebuild/redeploy. Distinct from, and unrelated to, the specs -> app ->
-    # blog *feature-workflow* sequence in this repo's own CLAUDE.md — this workflow publishes
-    # product/architecture documentation *content*, not spec-kit feature artifacts.
-    name: Publish docs build to learncoreskills/distrib (docs/)
+    # The site is built and deployed as a whole by app's workflow; this only starts it.
+    name: Deploy the site
     needs: quality
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: ".nvmrc"
-          cache: "npm"
-          cache-dependency-path: "package-lock.json"
-
-      - run: npm install
-
-      - run: npm run build
-
-      # Other repos push to distrib too; a push landing between this action's fetch and push is
-      # rejected (non-fast-forward). Concurrency groups cannot span repos, so retry (re-clones distrib).
-      - name: Push build output to learncoreskills/distrib (docs/)
-        id: push1_a
-        continue-on-error: true
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          personal_token: ${{ secrets.DISTRIB_DEPLOY_TOKEN }}
-          external_repository: learncoreskills/distrib
-          publish_branch: main
-          publish_dir: dist
-          destination_dir: docs
-          keep_files: false
-          user_name: "github-actions[bot]"
-          user_email: "github-actions[bot]@users.noreply.github.com"
-          commit_message: "Deploy ${{ github.repository }}@${{ github.sha }}"
-
-      - name: Wait before retry
-        if: steps.push1_a.outcome == 'failure'
-        run: sleep 20
-
-      - name: Push build output to learncoreskills/distrib (docs/) (retry 1)
-        id: push1_b
-        if: steps.push1_a.outcome == 'failure'
-        continue-on-error: true
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          personal_token: ${{ secrets.DISTRIB_DEPLOY_TOKEN }}
-          external_repository: learncoreskills/distrib
-          publish_branch: main
-          publish_dir: dist
-          destination_dir: docs
-          keep_files: false
-          user_name: "github-actions[bot]"
-          user_email: "github-actions[bot]@users.noreply.github.com"
-          commit_message: "Deploy ${{ github.repository }}@${{ github.sha }}"
-
-      - name: Wait before final retry
-        if: steps.push1_a.outcome == 'failure' && steps.push1_b.outcome == 'failure'
-        run: sleep 45
-
-      - name: Push build output to learncoreskills/distrib (docs/) (retry 2)
-        if: steps.push1_a.outcome == 'failure' && steps.push1_b.outcome == 'failure'
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          personal_token: ${{ secrets.DISTRIB_DEPLOY_TOKEN }}
-          external_repository: learncoreskills/distrib
-          publish_branch: main
-          publish_dir: dist
-          destination_dir: docs
-          keep_files: false
-          user_name: "github-actions[bot]"
-          user_email: "github-actions[bot]@users.noreply.github.com"
-          commit_message: "Deploy ${{ github.repository }}@${{ github.sha }}"
-
-      # 058-adsense-compliance T014: live-site check; script lives in the private app repo
-      # (READ_TOKEN gives read access, as in app's and subjects' workflows). Fails the job on non-zero.
-      - name: Checkout app (smoke script only)
-        uses: actions/checkout@v4
-        with:
-          repository: learncoreskills/app
-          path: app
-          token: ${{ secrets.READ_TOKEN }}
-          sparse-checkout: apps/web/scripts
-          sparse-checkout-cone-mode: true
-
-      - name: Post-deploy live-site smoke check
-        working-directory: app
-        run: node apps/web/scripts/smokeLive.mjs
+      - name: Start app's build and deploy
+        env:
+          GH_TOKEN: ${{ secrets.APP_DISPATCH_TOKEN }}
+        run: gh workflow run ci-cd.yml --repo learncoreskills/app --ref main

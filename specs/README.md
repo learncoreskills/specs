@@ -11,7 +11,7 @@ Everything is spec-driven. The folder is split by lifecycle stage:
 Lifecycle: idea (BACKLOG) -> `feature/<NNN-slug>/` (specify, plan, tasks, implement, blog) -> merged into the
 matching `domain/<name>/spec.md` -> feature folder deleted (done by the `spec-consolidator` agent).
 Source ids cited in domain specs (such as `specs/062-pv-maternelle-activities`) are historical labels of folders that
-no longer exist. **The next spec number is 098**; numbers are never reused (`create-new-feature.sh` enforces the floor).
+no longer exist. **The next spec number is 099**; numbers are never reused (`create-new-feature.sh` enforces the floor).
 Work happens on `main`; branches only when genuinely needed and owner-approved.
 
 The app's `/docs` area lists every `domain/*/spec.md` (always "shipped") and every `feature/*/spec.md`
