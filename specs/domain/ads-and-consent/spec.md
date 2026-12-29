@@ -1,8 +1,8 @@
 # No advertisements; analytics
 
-**Status**: implemented (ads removed by spec 099; analytics changes again with spec 099 US3)
-**Merged from**: 058-adsense-compliance, 061-home-marketing-ad, 099 US1
-**Code**: `app/apps/web/src/ads/` (`analytics.ts`, `consent.ts`), `src/config/siteConfig.ts`, `src/components/parent/ParentArea.tsx`, `src/content/legal/{en,fr}`, `src/content/loadBlog.ts`, `src/seo/{thinPages,readableWords}.ts`, `scripts/{prerender,checkProductionConfig,zeroArticleGuard,smokeLive}`, blog `scripts/buildIndex.ts`.
+**Status**: implemented
+**Merged from**: 058-adsense-compliance, 061-home-marketing-ad, 099 US1, US3
+**Code**: `app/apps/web/src/analytics/`, `apps/community-api/src/count.ts`, `apps/web/public/_headers`, `src/config/siteConfig.ts`, `src/components/parent/ParentArea.tsx`, `src/content/legal/{en,fr}`, `src/content/loadBlog.ts`, `src/seo/{thinPages,readableWords}.ts`, `scripts/{prerender,checkProductionConfig,zeroArticleGuard,smokeLive}`, blog `scripts/buildIndex.ts`.
 **Related domains**: `homepage-and-content`, `seo-and-deployment`, `i18n`, `parent-area-and-reports`.
 
 ## 1. No advertisements
@@ -13,16 +13,19 @@ paid feature (constitution VIII). Every public text in en and fr says so. A "sup
 
 ## 2. Analytics
 
-- Google Tag Manager (`siteConfig.gtmId`; empty = never loads) on adult-facing routes only: home while no child is
-  selected, parent area (not the backup page), docs, blog and legal pages. Never on a child's screen; leaving a
-  measured route for one does a full page load.
-- Consent-mode defaults are set before GTM: ad storage, ad user data and personalisation denied everywhere;
-  analytics storage denied in the EEA, UK, Switzerland and Canada/Quebec, granted elsewhere. There is no consent
-  message, so it stays denied in those regions.
+No cookie, no persistent identifier, no consent message; never an alias, birth year or answer.
+
+- **Visits**: Cloudflare Web Analytics (`siteConfig.analyticsToken`; empty = never loads) on adult-facing routes only:
+  home while no child is selected, parent area (not the backup page), docs, blog and legal pages. In-app navigation is
+  not reported; leaving a measured route for a child's screen does a full page load.
+- **Game counts**: `POST /api/count` with exactly `{event: game_start|game_end|error, subject, activity}`, stored in
+  Workers Analytics Engine (`lcs_counts`). Unknown fields are refused.
+- Cookies and stored values left by the former Google tags are removed on the next visit.
+- **Headers**: content policy (report-only for one release), `frame-ancestors 'self'`, `nosniff`, `Referrer-Policy`.
 
 ## 3. Site configuration (`config/siteConfig.ts`)
 
-`publisherName`, `region`, `contactEmail`, `donationUrl`, `gtmId`. `scripts/checkProductionConfig.ts` fails a
+`publisherName`, `region`, `contactEmail`, `donationUrl`, `analyticsToken`. `scripts/checkProductionConfig.ts` fails a
 production build while `region` or `contactEmail` hold placeholders.
 
 ## 4. Content and trust pages

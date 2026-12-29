@@ -42,14 +42,14 @@ No setup phase: the repositories exist. No shared foundation: each story stands 
 **Test**: no tracking cookie; CSP header present; scan reports.
 
 - [ ] T019 [US3] OWNER: confirm analytics choice (research.md: cookieless Cloudflare Web Analytics plus counters)
-- [ ] T020 [US3] Replace GTM and consent (`app/apps/web/src/ads/{analytics,consent}.ts`, footer button in `components/SiteFooter.tsx`, `gtmId` in `config/siteConfig.ts`) with cookieless loader in `app/apps/web/src/analytics/`; delete `app/apps/web/src/ads/`; drop stored consent values
-- [ ] T021 [US3] `/api/count` accepting only `game_start|game_end|error` + subject + activity, no identifiers, in `app/apps/community-api/src/count.ts`; `main`, `run_worker_first` in `app/wrangler.jsonc`
-- [ ] T022 [US3] Send those three events from `app/apps/web/src/activity-engine/GameFrame.tsx` via `app/apps/web/src/analytics/count.ts`; tests
-- [ ] T023 [US3] CSP (report-only first), `frame-ancestors`, `nosniff`, `Referrer-Policy` in `app/apps/web/public/_headers`; then enforce in a later release
-- [ ] T024 [P] [US3] `.github/dependabot.yml` and `npm audit` step in `.github/workflows/daily.yml` of `app`, `specs`, `blog`, `subjects/mathematics`
-- [ ] T025 [P] [US3] Update privacy texts `app/apps/web/src/content/legal/{en,fr}/privacy.md` to match T020-T022
+- [X] T020 [US3] Replace GTM and consent (`app/apps/web/src/ads/{analytics,consent}.ts`, footer button in `components/SiteFooter.tsx`, `gtmId` in `config/siteConfig.ts`) with cookieless loader in `app/apps/web/src/analytics/`; delete `app/apps/web/src/ads/`; drop stored consent values
+- [X] T021 [US3] `/api/count` accepting only `game_start|game_end|error` + subject + activity, no identifiers, in `app/apps/community-api/src/count.ts`; `main`, `run_worker_first` in `app/wrangler.jsonc`
+- [X] T022 [US3] Send those three events from `app/apps/web/src/activity-engine/GameFrame.tsx` via `app/apps/web/src/analytics/count.ts`; tests
+- [X] T023 [US3] CSP (report-only first), `frame-ancestors`, `nosniff`, `Referrer-Policy` in `app/apps/web/public/_headers`; then enforce in a later release
+- [X] T024 [P] [US3] `.github/dependabot.yml` and `npm audit` step in `.github/workflows/daily.yml` of `app`, `specs`, `blog`, `subjects/mathematics` (audit in its new `daily.yml`)
+- [X] T025 [P] [US3] Update privacy texts `app/apps/web/src/content/legal/{en,fr}/privacy.md` to match T020-T022
 - [ ] T026 [US3] OWNER: two-factor authentication on GitHub and Cloudflare; protect `main` (pull request and approval required for everyone but the owner)
-- [ ] T027 [P] [US3] Blog post en + fr in `blog/`
+- [X] T027 [P] [US3] Blog post en + fr in `blog/`
 
 ## Phase 4: US4 Contributors (P3)
 
