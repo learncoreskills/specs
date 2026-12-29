@@ -1,0 +1,43 @@
+# Kindergarten Number Sense batch (K-NS-1..16) - activity-sweep spec input
+
+Format: pluginId | decision | refs | skill | brief. 39 activities. Skipped: KEEP (preschool-count-in-order, preschool-which-has-more), spec 070 (count-the-teens, dot-pattern-snap, ten-frame-flash, grab-a-handful, pop-up-one-more), already specced (preschool-one-to-one -> specs/domain/preschool/spec.md).
+
+- preschool-count-to-thirty | REDESIGN | K.NUM.1 | K-NS-1 | briefs/preschool-count-to-thirty.md
+- preschool-how-many-last-tag | REDESIGN | PK.NUM.3 | K-NS-2 | briefs/preschool-how-many-last-tag.md
+- preschool-how-many-all-together | REDESIGN | PK.NUM.3 | K-NS-2 | briefs/preschool-how-many-all-together.md
+- preschool-flash-dots | REDESIGN | PK.NUM.5 | K-NS-3 | briefs/preschool-flash-dots.md
+- preschool-still-the-same | REDESIGN | K.NUM.4 | K-NS-4 | briefs/preschool-still-the-same.md
+- preschool-which-row-has-more | REDESIGN | K.NUM.4 | K-NS-4 | briefs/preschool-which-row-has-more.md
+- same-in-a-circle | REDESIGN | K.NUM.4 | K-NS-4 | briefs/same-in-a-circle.md
+- preschool-empty-basket | REDESIGN | K.NUM.13 | K-NS-5 | briefs/preschool-empty-basket.md
+- preschool-is-zero-a-number | REDESIGN | K.NUM.13 | K-NS-5 | briefs/preschool-is-zero-a-number.md
+- preschool-same-or-not | REDESIGN | PK.NUM.7 | K-NS-6 | briefs/preschool-same-or-not.md
+- preschool-compare-groups | REDESIGN | K.NUM.10 | K-NS-6 | briefs/preschool-compare-groups.md
+- preschool-give-n | REDESIGN | PK.NUM.4 | K-NS-7 | briefs/preschool-give-n.md
+- preschool-take-n | REDESIGN | K.NUM.5 | K-NS-7 | briefs/preschool-take-n.md
+- preschool-numeral-twins | TWEAK | PK.NUM.6 | K-NS-8 | briefs/preschool-numeral-twins.md
+- preschool-show-the-number | TWEAK | K.NUM.7 | K-NS-8 | briefs/preschool-show-the-number.md
+- preschool-number-hunt | TWEAK | PK.NUM.6,K.NUM.7 | K-NS-8 | briefs/preschool-number-hunt.md
+- preschool-neighbour-houses | REDESIGN | PK.NUM.8 | K-NS-9 | briefs/preschool-neighbour-houses.md
+- preschool-one-more-less | REDESIGN | K.NUM.9 | K-NS-9 | briefs/preschool-one-more-less.md
+- preschool-count-on-from | REDESIGN | K.NUM.2 | K-NS-10 | briefs/preschool-count-on-from.md
+- preschool-count-backward | REDESIGN | K.NUM.3 | K-NS-10 | briefs/preschool-count-backward.md
+- rocket-countdown | REDESIGN | K.NUM.3 | K-NS-10 | briefs/rocket-countdown.md
+- preschool-hidden-bag | REDESIGN | K.NUM.2 | K-NS-10 | briefs/preschool-hidden-bag.md
+- preschool-number-track | REDESIGN | K.NUM.12 | K-NS-11 | briefs/preschool-number-track.md
+- line-up-the-cards | REDESIGN | K.NUM.12 | K-NS-11 | briefs/line-up-the-cards.md
+- missing-card-hard | REDESIGN | K.NUM.12 | K-NS-11 | briefs/missing-card-hard.md
+- preschool-bigger-number | REDESIGN | K.NUM.11 | K-NS-12 | briefs/preschool-bigger-number.md
+- preschool-bigger-smaller-same | REDESIGN | K.NUM.11 | K-NS-12 | briefs/preschool-bigger-smaller-same.md
+- number-showdown | REDESIGN | K.NUM.11 | K-NS-12 | briefs/number-showdown.md
+- preschool-two-hands | REDESIGN | K.AS.3 | K-NS-13 | briefs/preschool-two-hands.md
+- preschool-another-way | REDESIGN | K.AS.3 | K-NS-13 | briefs/preschool-another-way.md
+- decompose-to-ten | REDESIGN | K.AS.3 | K-NS-13 | briefs/decompose-to-ten.md
+- preschool-who-is-nth | TWEAK | K.NUM.14 | K-NS-14 | briefs/preschool-who-is-nth.md
+- preschool-ordinal-or-count | REDESIGN | K.NUM.14 | K-NS-14 | briefs/preschool-ordinal-or-count.md
+- preschool-colour-the-nth | REDESIGN | K.NUM.14 | K-NS-14 | briefs/preschool-colour-the-nth.md
+- preschool-pick-the-right-way | TWEAK | K.NUM.8 | K-NS-15 | briefs/preschool-pick-the-right-way.md
+- trace-the-numeral | REDESIGN | K.NUM.8 | K-NS-15 | briefs/trace-the-numeral.md
+- trace-the-teens | REDESIGN | K.NUM.8 | K-NS-15 | briefs/trace-the-teens.md
+- tens-staircase | REDESIGN | K.NUM.1 | K-NS-16 | briefs/tens-staircase.md
+- skip-count-hops | REDESIGN | K.NUM.1 | K-NS-16 | briefs/skip-count-hops.md

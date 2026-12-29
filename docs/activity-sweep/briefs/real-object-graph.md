@@ -1,0 +1,4 @@
+# real-object-graph (grade p)
+Refs: K.DAT.2 (makes a graph; says which has more). Coverage: PARTIAL (build half solid; the read half is missing). Same build-only design as preschool-picture-graph.
+Decision: REDESIGN (auto, 2026-10-11; designer REDESIGN, UX TWEAK, QA IMPROVE). Scope: add a read step, keep the build step.
+Changes: after the build, a single-select read question on the same columns: L1 "Which colour has the most?" (tap the tallest column); L2 most/fewest; L3 "How many more red than blue?" (difference up to 3). Include equal columns at an L4 "same?" level. Colour swatch header per column so the answer depends on colour (currently unlabelled trays). Per-error teaching hints ("Look at the tops of the columns", "red has 2 more"). Same change to sibling preschool-picture-graph. Remove the stale comment at k071DataPsr.ts:134-135. en+fr.

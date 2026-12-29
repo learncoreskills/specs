@@ -1,0 +1,18 @@
+{
+  "model": "haiku",
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(npm test *)",
+      "Bash(npx vitest *)",
+      "Bash(source ~/.nvm/nvm.sh)",
+      "Bash(.specify/scripts/bash/check-prerequisites.sh --json*)",
+      "Bash(.specify/scripts/bash/setup-tasks.sh --json*)",
+      "Bash(.specify/scripts/bash/setup-plan.sh --json*)",
+      "Bash(../app/scripts/validate.sh)",
+      "Bash(../app/scripts/validate.sh *)",
+      "PowerShell(scripts/validate.ps1*)",
+      "PowerShell(../app/scripts/build.ps1*)"
+    ]
+  }
+}

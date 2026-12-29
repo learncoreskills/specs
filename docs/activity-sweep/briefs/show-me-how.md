@@ -1,0 +1,4 @@
+# show-me-how (grade p)
+Refs: K.PSR.1 (explains an answer; file labels say K-PSR-2). Coverage: PARTIAL; shares the row with how-do-you-know (text quiz).
+Decision: TWEAK (auto, 2026-10-11; designer TWEAK, UX TWEAK, QA IMPROVE). Keep both activities, make them complementary: show-me-how is the "do it, then prove it" build scene; how-do-you-know becomes the recognise-a-reason quiz. Owner: spoken explanation is not checkable client-only; tap-the-reason is the current design.
+Changes: correct answer replays the proof (counted objects light up 1, 2, 3; matched pairs draw lines); wrong answer shows why the other tray fails; a real task before the proof (mark the group with more); vary the correct proof by level so "I counted" is not always right; L3 uses larger or mixed sets (currently 3-5, inverted ladder); picture proof cards plus spoken tray labels; read-aloud; en+fr; reduced-motion shows the final state.

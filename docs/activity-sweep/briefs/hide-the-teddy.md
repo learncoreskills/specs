@@ -1,0 +1,4 @@
+# hide-the-teddy (grade p)
+Refs: K.POS.1. Coverage: PARTIAL (follow-side only; the child never says or picks a position word). Sibling banks not read.
+Decision: TWEAK (auto, 2026-10-11; designer TWEAK, UX TWEAK, QA IMPROVE). OWNER DECISION: designer and UX propose a NEW describe-the-spot activity (child picks the position word for a placed toy). NOT added to the tracker yet; add a row if wanted.
+Changes: clue visible as picture or ghost teddy on first wrong tap, auto-play prompt; show a visible text prompt and replay even without speechSynthesis; room or shelf perspective so above and behind read differently; in/on/under clues (K.POS.1 words); concrete hints (point at the named thing) instead of definition sentences; wrong two-clue taps report every failing clue; reduced-motion for reveal. en+fr.

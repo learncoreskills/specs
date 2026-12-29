@@ -1,0 +1,4 @@
+# treasure-map-route (grade p)
+Refs: K.POS.2 (follow). Coverage: PARTIAL alone; FULL across the three K.POS.2 plugins. Keep separate from tell-the-robot (decoding spoken legs vs encoding a seen goal).
+Decision: TWEAK (auto, 2026-10-11; designer TWEAK, UX TWEAK, QA IMPROVE).
+Changes: spoken prompt needs a replay button that works without speechSynthesis (and a pictorial alternative for pre-readers); L1 currently only "forward N" on a 5-cell track (add up/down/left variants); swapped-leg-order distractor (hint treasureMapRoute.hint.order) and wrong-count-within-leg distractor; map skin with treasure-chest goal and explorer, gap-to-treasure highlight on a wrong run; forward/turn cards or facing walker at L2-L3; fix French phrasing at k071GeoPos.ts:695 ("à gauche de 2" reads wrong); move inline prompt to a key; scene test for route mode.

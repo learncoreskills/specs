@@ -1,0 +1,4 @@
+# copy-my-layout (grade p)
+Refs: K.POS.3 (tile layout). Coverage: PARTIAL alone; FULL across competency with preschool-copy-build (which covers paint and 2x2 to 3x2 grids). Block construction (3D) is not covered anywhere; open question for the owner whether the row means on-screen bricks.
+Decision: TWEAK (auto, 2026-10-11; designer KEEP/TWEAK, UX TWEAK, QA IMPROVE). Keep: copy-my-layout reaches 3x3 with more tile kinds.
+Changes: distinct hint keys per wrong type (swapped neighbours, wrong kind, one tile missing) instead of one generic "differs" hint, naming the first mismatched cell; a Peek/hide-model option at L3 (design promised it, comment says the scene lacks it); reward on correct (confetti, static under reduced motion); add distinct tile pop; confirm the wobble has a non-motion fallback; confirm gm-* CSS exists (no gm-* rules found in app source; check built CSS); audio prompt. en+fr.

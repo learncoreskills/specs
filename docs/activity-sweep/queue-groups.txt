@@ -1,0 +1,2 @@
+group 1 [g5]: syllabus-g5-finds-factors-common-multiples|FillInBlank|items=2|syllabus-content-g5/src/content.ts:105; syllabus-g5-extends-place-value-right-of-decimal|MultipleChoice|items=2|syllabus-content-g5/src/content.ts:131
+unreviewed: 2 activities; stubs (<=3 items): 2; groups: 1

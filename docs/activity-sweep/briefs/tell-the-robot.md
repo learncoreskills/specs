@@ -1,0 +1,4 @@
+# tell-the-robot (grade p)
+Refs: K.POS.2 (ID labels disagree: K-POS-6a in content.ts, K-POS-6 in syllabus docs). Coverage: PARTIAL alone; FULL across family with treasure-map-route and follow-the-route.
+Decision: TWEAK (auto, 2026-10-11; designer TWEAK, UX TWEAK, QA IMPROVE). Keep: the child composes the route with absolute arrows.
+Changes: L1 widen to 1-3 straight steps (currently only 2); robot walks step by step with a short pause per card and highlights the card being run; wrong run resets so the child can retry the same puzzle (currently locked); spoken word on each card; optional L4 "forward 2, turn, forward 1" with relative turns (only if scene vocabulary supports a facing indicator — architect check); set `misses` in gridEntry so hint mapping is deterministic; resolve the ID label. Scene test for correct and wrong routes. en+fr.
