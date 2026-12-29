@@ -7,6 +7,13 @@ Summary: a feature isn't done until spec.md (here), the implementation (`../app`
 write-up (`../blog`) all exist. No `/speckit-*` skill checks the blog step — verify it yourself
 before reporting a feature finished.
 
+## Fast delivery (constitution IX)
+
+A normal commit is live in under 5 minutes. Lint and type check run locally in the pre-push hook
+(`.githooks/`, enabled by `npm install`), not on the deploy path. Deploys test core behaviour plus what changed;
+all tests and coverage run daily and gaps are fixed afterwards. Unit tests stay fast and simple.
+Activities never import from each other.
+
 ## Orchestrator protocol (Haiku main session)
 
 This project's main session runs on **Haiku** (`.claude/settings.json`). Haiku routes and does

@@ -1,4 +1,7 @@
 <!--
+Version change: 1.10.0 → 1.11.0
+Added principle IX (Fast Delivery). Coverage gates now run daily and no longer block a deploy.
+
 Sync Impact Report
 Version change: 1.9.0 → 1.10.0
 Modified principles: none
@@ -297,6 +300,21 @@ worksheets, advanced parent/teacher controls, ads) MUST layer on top of the core
 NEVER gate access to the core practice/mastery loop itself. Rationale: the mission is a free,
 accessible mastery platform; the business model exists to sustain that mission, not to constrain it.
 
+### IX. Fast Delivery
+
+A normal commit MUST be live within 5 minutes. To keep that true:
+
+- **Fast pipeline**: the deploy path runs only what decides whether a change is safe to publish. A step that
+  slows it down is moved after the deploy or to the daily run.
+- **Local checks first**: lint and type check run in each repository's pre-push hook, not in the deploy path
+  (pull requests from others still run them).
+- **Tests before deploy**: core behaviour plus what changed since the last successful deploy. When shared
+  code changed, one activity per type before the deploy and all of them after it.
+- **Daily safety net**: all tests and coverage run daily; failures and coverage gaps are reported (Discord,
+  with activity and commit) and fixed afterwards. They do not block a deploy.
+- **Simple unit tests**: unit tests are fast and simple; slow end-to-end style tests are the exception.
+- **Standalone activities**: an activity never imports from another activity (boundary check).
+
 ## Product Constraints
 
 * Initial target platform is a responsive web app/PWA covering phone, tablet, and desktop — not
@@ -386,4 +404,4 @@ Amending this document requires updating the version and "Last Amended" date bel
 the change in a Sync Impact Report comment at the top of this file at amendment time (the report is
 scratch material for human review and may be removed once reviewed).
 
-**Version**: 1.10.0 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-10-13
+**Version**: 1.11.0 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-12-29
