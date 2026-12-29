@@ -1,4 +1,12 @@
 <!--
+Sync Impact Report
+Version change: 1.11.0 → 1.12.0
+Modified principles: VIII "Free Core, Paid Convenience" → "Free for Everyone" (no advertisements, no paid
+features, donations allowed; spec 099). IV and Product Constraints: "premium" wording removed.
+Templates requiring updates: none
+-->
+
+<!--
 Version change: 1.10.0 → 1.11.0
 Added principle IX (Fast Delivery). Coverage gates now run daily and no longer block a deploy.
 
@@ -263,7 +271,7 @@ Free-tier usage MUST work with both progress **storage** and the core practice l
 dependency for the core loop (per ADR-0006). Data collected MUST be minimized (optional alias,
 country, age band only — no unnecessary personal data). Export, backup, and restore of a child's
 progress MUST be supported. Cloud sync and other server-backed accounts MAY be offered as opt-in
-premium additions layered on top, but MUST NEVER be a requirement to use the core product. Any
+additions layered on top, but MUST NEVER be a requirement to use the core product. Any
 public-facing profile or future leaderboard MUST use aliases or generated identifiers, never a
 child's real name. Rationale: minimizing personal data collected from children, and keeping both
 storage and computation on-device, is both a GDPR-alignment strategy and a trust requirement for
@@ -293,12 +301,11 @@ though mathematics is the only subject built first and the initial UI ships in o
 Rationale: the long-term goal spans multiple subjects and languages; retrofitting i18n or
 multi-subject support later is far more expensive than designing for it from the start.
 
-### VIII. Free Core, Paid Convenience
-The core practice/mastery loop and support for multiple children per family account MUST remain
-free indefinitely. Monetization (cloud sync, advanced analytics, extended history, printable
-worksheets, advanced parent/teacher controls, ads) MUST layer on top of the core product and MUST
-NEVER gate access to the core practice/mastery loop itself. Rationale: the mission is a free,
-accessible mastery platform; the business model exists to sustain that mission, not to constrain it.
+### VIII. Free for Everyone
+The whole product MUST be free. It MUST NOT show advertisements, contact advertising services, or offer paid
+features. Donations MAY be accepted: a plain support link shown to adults only, never to a child, never gating
+anything, and never claimed to be tax-deductible. Rationale: the product serves children; its mission is free,
+accessible mastery without selling their attention.
 
 ### IX. Fast Delivery
 
@@ -327,7 +334,7 @@ A normal commit MUST be live within 5 minutes. To keep that true:
 * No backend, API, or database is required for V1 (per ADR-0006) — competency model, plugin
   engine, mastery engine, and the exercise itself all run client-side as independent TypeScript
   packages within the React app. See `specs/006-accounts-privacy/spec.md` Decisions for the
-  local-profile approach this enables; a premium, persistence-backed feature (e.g. cloud sync)
+  local-profile approach this enables; a persistence-backed feature (e.g. cloud sync)
   remains a later addition, not a V1 requirement.
 * Child-facing UI (the practice loop) MUST use a playful, game-like visual language appropriate
   for tier K through G6 (non-gating bridge); parent/teacher-facing UI (dashboards, account/profile
@@ -404,4 +411,4 @@ Amending this document requires updating the version and "Last Amended" date bel
 the change in a Sync Impact Report comment at the top of this file at amendment time (the report is
 scratch material for human review and may be removed once reviewed).
 
-**Version**: 1.11.0 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-12-29
+**Version**: 1.12.0 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-12-29

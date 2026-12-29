@@ -31,7 +31,7 @@ The app's `/docs` area lists every `domain/*/spec.md` (always "shipped") and eve
 | [i18n](domain/i18n/spec.md) | English/French chrome and content, language in the URL, fallback rules | 028 |
 | [seo-and-deployment](domain/seo-and-deployment/spec.md) | Language routing, prerendered SEO, sitemap, independent deployment, subject contract, build footer | 027, 029, 042 |
 | [homepage-and-content](domain/homepage-and-content/spec.md) | First-visit homepage and home marketing, help centre and guides, documentation area, blog area | 010, 040, 061, 075 |
-| [ads-and-consent](domain/ads-and-consent/spec.md) | Ad placement (content screens only, never inside activities), consent and child-directed ads, AdSense publisher content and compliance | 058 |
+| [ads-and-consent](domain/ads-and-consent/spec.md) | No advertisements; analytics, trust pages and publisher content | 058, 099 |
 | [parent-area-and-reports](domain/parent-area-and-reports/spec.md) | Parent area, radar charts, progress report and drill-down, skill table, export/import/delete UI | 011, 012, 013, 016, 056 |
 | [preschool](domain/preschool/spec.md) | Pre-school (K) tier, laddered activities, merged number skills, second release, K number sense, Maternelle core activities, scene redesigns and Touch Once | 017, 045, 050, 051, 055, 059, 070, preschool-second-release |
 | [mental-math](domain/mental-math/spec.md) | Printable daily mental-math sheets per level and the technique trainer (lessons, reviews, drill, print) | 073, 086, 089, 091, 092 |
