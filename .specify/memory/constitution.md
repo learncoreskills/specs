@@ -1,5 +1,13 @@
 <!--
 Sync Impact Report
+Version change: 1.12.0 → 1.13.0
+Modified principles: none. Product Constraints: the mathematics-only constraint now also allows early French
+and English (maternelle to grade 2, spec 099 US5).
+Templates requiring updates: none
+-->
+
+<!--
+Sync Impact Report
 Version change: 1.11.0 → 1.12.0
 Modified principles: VIII "Free Core, Paid Convenience" → "Free for Everyone" (no advertisements, no paid
 features, donations allowed; spec 099). IV and Product Constraints: "premium" wording removed.
@@ -326,9 +334,9 @@ A normal commit MUST be live within 5 minutes. To keep that true:
 
 * Initial target platform is a responsive web app/PWA covering phone, tablet, and desktop — not
   native mobile apps.
-* The first public product covers primary-school mathematics only; other subjects (French,
-  Science, History, Geography, Reading, ...) are explicitly out of scope until the mathematics
-  product is proven (see `docs/product/vision.md`, "What is NOT part of the first MVP").
+* The product covers primary-school mathematics (tier K through G6) and early French and English
+  (maternelle to grade 2, spec 099). Each subject is a sea published on its own, with its own competency
+  list in `docs/product/`. Any further subject needs an amendment.
 * No AI tutor/chatbot, free-form AI teaching, handwriting OCR, or automatic worksheet scanning in
   the first implementation — these are explicitly deferred future capabilities.
 * No backend, API, or database is required for V1 (per ADR-0006) — competency model, plugin
@@ -341,22 +349,20 @@ A normal commit MUST be live within 5 minutes. To keep that true:
   management, reports) MUST
   use a calm, professional visual language — see `docs/product/vision.md` ("Look & feel") for the
   full intent. Concrete design tokens remain a UI implementation detail, not fixed here.
-* **Exception to the mathematics-only constraint (illustrative/reference only):** the parent area
+* **Subjects without a sea (illustrative/reference only):** the parent area
   MAY render, read-only, content spanning every domain in `docs/product/PRIMARY-SKILLS-FRAMEWORK.md`,
   not only mathematics, in two forms:
   1. A purely illustrative "whole-child skill map" visualization (e.g. the radar/spider chart in
-     the advancement report), where domains other than mathematics are shown as explicit "not
+     the advancement report), where domains without a published sea are shown as explicit "not
      tracked yet" placeholders with no underlying skill text.
   2. A textual "what your child will learn" competency reference that displays the actual
      grade-by-grade (P/G1–G5) skill text from `docs/product/PRIMARY-SKILLS-FRAMEWORK.md` for every
      domain, sourced verbatim as static reference content.
-  This exception is strictly limited to read-only display: for any domain other than mathematics,
+  This exception is strictly limited to read-only display: for any domain without a published sea,
   it MUST be backed by no real mastery data, no mastery computation, no new competency/subject data
   model entries, and no exercises — form (2) may show the framework's own skill text and grade
   tags, but that text is presented as reference/context, never as this child's tracked progress. It
-  MUST NOT be read as lifting the mathematics-only constraint for any actual product functionality
-  in another subject — only mathematics gets real tracked data until the mathematics product is
-  proven and another subject is deliberately brought into scope.
+  MUST NOT be read as adding any subject to the product: only a subject named above gets tracked data.
 
 ## Development Workflow
 
@@ -411,4 +417,4 @@ Amending this document requires updating the version and "Last Amended" date bel
 the change in a Sync Impact Report comment at the top of this file at amendment time (the report is
 scratch material for human review and may be removed once reviewed).
 
-**Version**: 1.12.0 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-12-29
+**Version**: 1.13.0 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-12-30

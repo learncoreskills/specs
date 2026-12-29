@@ -11,7 +11,8 @@ The long-term goal is broader than primary school or mathematics: the platform
 should eventually provide structured mastery-based learning across multiple
 subjects and potentially multiple age levels.
 
-The first public product will focus exclusively on **primary-school mathematics**.
+The first public product focused on **primary-school mathematics**. Early **French** and **English** (maternelle
+to grade 2) follow as two more seas (spec 099).
 
 ---
 
@@ -171,14 +172,13 @@ exercise.
 
 The application should be designed for multilingual use from the beginning.
 
-The initial content is mathematics.
+The content is mathematics, then early French and English.
 
 The UI should be internationalized so that languages can be added without
 rewriting the application.
 
 Future subjects may include:
 
-* French
 * Science
 * History
 * Geography
@@ -261,8 +261,8 @@ Add simple one-shot classroom sessions.
 
 Release the complete mathematics product.
 
-Only after the mathematics product is working well should additional subjects be
-developed.
+Early French and English are the first additional subjects (see
+`FRENCH-COMPETENCY-REFERENCE.md` and `ENGLISH-COMPETENCY-REFERENCE.md`).
 
 ---
 
@@ -270,7 +270,7 @@ developed.
 
 Do not build these unless explicitly added to the roadmap:
 
-* French
+* French or English (added later, spec 099)
 * Science
 * History
 * AI tutor/chatbot

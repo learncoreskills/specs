@@ -69,22 +69,22 @@ No setup phase: the repositories exist. No shared foundation: each story stands 
 
 **Needs**: 078, 096 T024, 097 deployed. **Test**: finish a topic in each new sea, in both interface languages.
 
-- [ ] T037 [US5] Amend the mathematics-only product constraint in `specs/.specify/memory/constitution.md` and `specs/docs/product/vision.md`
-- [ ] T038 [P] [US5] French competency list and syllabus, maternelle to grade 2, in `specs/docs/product/FRENCH-COMPETENCY-REFERENCE.md`
-- [ ] T039 [P] [US5] Same for English in `specs/docs/product/ENGLISH-COMPETENCY-REFERENCE.md`
-- [ ] T040 [US5] OWNER: approve both lists, 3+ island names, one friend per island and its visual sheet
-- [ ] T041 [US5] Remove maths-only assumptions found by a second-subject check: friends and drawings read from the subject (`app/packages/core/subject-contract/src/sea.ts`, `app/apps/web/src/domain/sea/creatures.ts`, `components/sea/drawings`); subject list in `app/scripts/assembleSite.mjs`; extend `app/apps/web/src/App.secondSubject.test.tsx`
-- [ ] T042 [US5] Subject template (096 T024): `subjects/_template/` with island, game, friend and tests
-- [ ] T043 [US5] Listening scene using device speech in the sea's language, playable without a voice, in `app/packages/core/activity-ui/src/scenes/`; tests
-- [ ] T044 [US5] Create `subjects/french` (repo, CI deploy trigger, `sea.json`, `catalogue/`, 3 islands, 3 topics each)
-- [ ] T045 [US5] 18 French games in `subjects/french/islands/*/activities/` (one folder each; split per island when delegating)
-- [ ] T046 [US5] French friends and drawings in `subjects/french/`
-- [ ] T047 [US5] Create `subjects/english` as T044
-- [ ] T048 [US5] 18 English games in `subjects/english/islands/*/activities/`
-- [ ] T049 [US5] English friends and drawings in `subjects/english/`
-- [ ] T050 [US5] Parent area shows progress per subject in `app/apps/web/src/components/parent/ProgressReport.tsx`; tests
+- [X] T037 [US5] Amend the mathematics-only product constraint in `specs/.specify/memory/constitution.md` and `specs/docs/product/vision.md`
+- [X] T038 [P] [US5] French competency list and syllabus, maternelle to grade 2, in `specs/docs/product/FRENCH-COMPETENCY-REFERENCE.md`
+- [X] T039 [P] [US5] Same for English in `specs/docs/product/ENGLISH-COMPETENCY-REFERENCE.md`
+- [X] T040 [US5] OWNER: approve both lists, 3+ island names, one friend per island and its visual sheet (approved 2026-12-30: school-language scope; Sound/Letter/Story Isle with Rimo, Bibi, Lulu; Echo Bay, Letter Cove, Story Peak with Ding, Inky, Mimo)
+- [X] T041 [US5] Remove maths-only assumptions found by a second-subject check: friends and drawings read from the subject (`app/packages/core/subject-contract/src/sea.ts`, `app/apps/web/src/domain/sea/creatures.ts`, `components/sea/drawings`); subject list in `app/scripts/assembleSite.mjs`; extend `app/apps/web/src/App.secondSubject.test.tsx`
+- [X] T042 [US5] Subject template (096 T024): `subjects/_template/` with island, game, friend and tests
+- [X] T043 [US5] Listening scene using device speech in the sea's language, playable without a voice, in `app/packages/core/activity-ui/src/scenes/`; tests
+- [X] T044 [US5] Create `subjects/french` (repo, CI deploy trigger, `sea.json`, `catalogue/`, 3 islands, 3 topics each) (repo `learncoreskills/french`)
+- [X] T045 [US5] 18 French games in `subjects/french/islands/*/activities/` (one folder each; split per island when delegating)
+- [X] T046 [US5] French friends and drawings in `subjects/french/`
+- [X] T047 [US5] Create `subjects/english` as T044 (repo `learncoreskills/english`)
+- [X] T048 [US5] 18 English games in `subjects/english/islands/*/activities/`
+- [X] T049 [US5] English friends and drawings in `subjects/english/`
+- [X] T050 [US5] Parent area shows progress per subject in `app/apps/web/src/components/parent/ProgressReport.tsx`; tests (already per sea in `SeaReport.tsx`; test added there, `ProgressReport.tsx` stays the maths competency summary)
 - [ ] T051 [US5] OWNER: test with children; native-speaker read-through
-- [ ] T052 [P] [US5] Blog post en + fr in `blog/`
+- [X] T052 [P] [US5] Blog post en + fr in `blog/`
 
 ## Phase 6: US6 Community (P4)
 
