@@ -48,22 +48,22 @@ No setup phase: the repositories exist. No shared foundation: each story stands 
 - [X] T023 [US3] CSP (report-only first), `frame-ancestors`, `nosniff`, `Referrer-Policy` in `app/apps/web/public/_headers`; then enforce in a later release
 - [X] T024 [P] [US3] `.github/dependabot.yml` and `npm audit` step in `.github/workflows/daily.yml` of `app`, `specs`, `blog`, `subjects/mathematics` (audit in its new `daily.yml`)
 - [X] T025 [P] [US3] Update privacy texts `app/apps/web/src/content/legal/{en,fr}/privacy.md` to match T020-T022
-- [ ] T026 [US3] OWNER: two-factor authentication on GitHub and Cloudflare; protect `main` (pull request and approval required for everyone but the owner)
+- [X] T026 [US3] OWNER: two-factor authentication on GitHub and Cloudflare; protect `main` (pull request and approval required for everyone but the owner)
 - [X] T027 [P] [US3] Blog post en + fr in `blog/`
 
 ## Phase 4: US4 Contributors (P3)
 
 **Test**: a newcomer follows the guide and gets a new game passing.
 
-- [ ] T028 [US4] Verify outside pull requests run without secrets in `.github/workflows/ci-cd.yml` of the four repos
-- [ ] T029 [P] [US4] `specs/docs/contributing/getting-started.md`: clone layout, preview, add a game, validate, open a pull request, contribution terms (licence per content type, right to publish assets)
-- [ ] T030 [P] [US4] `specs/docs/contributing/schemas-and-contracts.md`: catalogue and manifest schemas, activity contract, collection and star rules, design system (link existing docs)
-- [ ] T031 [P] [US4] Refresh `specs/docs/architecture/ARCHITECTURE.md`; add `specs/docs/privacy-and-security.md`
-- [ ] T032 [P] [US4] `specs/docs/contributing/content-pipeline.md`: curriculum goals -> outline -> generation -> independent checks (correctness, age, translation) -> character visual sheet -> human approval; no child data to any tool
-- [ ] T033 [US4] `CONTRIBUTING.md`, `AGENTS.md`, `SECURITY.md` (short, linking to the above) in `app`, `specs`, `blog`, `subjects/mathematics`
-- [ ] T034 [US4] Check third-party licences (fonts, libraries, images, sounds) and list them in `app/THIRD-PARTY.md`
+- [X] T028 [US4] Verify outside pull requests run without secrets in `.github/workflows/ci-cd.yml` of the four repos
+- [X] T029 [P] [US4] `specs/docs/contributing/getting-started.md`: clone layout, preview, add a game, validate, open a pull request, contribution terms (licence per content type, right to publish assets)
+- [X] T030 [P] [US4] `specs/docs/contributing/schemas-and-contracts.md`: catalogue and manifest schemas, activity contract, collection and star rules, design system (link existing docs)
+- [X] T031 [P] [US4] Refresh `specs/docs/architecture/ARCHITECTURE.md`; add `specs/docs/privacy-and-security.md`
+- [X] T032 [P] [US4] `specs/docs/contributing/content-pipeline.md`: curriculum goals -> outline -> generation -> independent checks (correctness, age, translation) -> character visual sheet -> human approval; no child data to any tool
+- [X] T033 [US4] `CONTRIBUTING.md`, `AGENTS.md`, `SECURITY.md` (short, linking to the above) in `app`, `specs`, `blog`, `subjects/mathematics`
+- [X] T034 [US4] Check third-party licences (fonts, libraries, images, sounds) and list them in `app/THIRD-PARTY.md`
 - [ ] T035 [US4] OWNER: have one person follow the guide; fix what blocks them
-- [ ] T036 [P] [US4] Blog post en + fr in `blog/`
+- [X] T036 [P] [US4] Blog post en + fr in `blog/`
 
 ## Phase 5: US5 French and English seas (P3)
 
