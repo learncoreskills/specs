@@ -1,5 +1,13 @@
 <!--
 Sync Impact Report
+Version change: 1.13.0 → 1.14.0
+Modified principles: IV "Local-First Privacy" now allows one server-side record, the optional community of
+spec 099 US6 (ADR-0010). Product Constraints: the no-backend line names that exception.
+Templates requiring updates: none
+-->
+
+<!--
+Sync Impact Report
 Version change: 1.12.0 → 1.13.0
 Modified principles: none. Product Constraints: the mathematics-only constraint now also allows early French
 and English (maternelle to grade 2, spec 099 US5).
@@ -287,6 +295,12 @@ the product. This does not permanently rule out a server-side component for some
 (e.g. cross-device teacher-mode aggregation) — but introducing one requires its own ADR and an
 explicit amendment to this principle, not a silent exception.
 
+One such component is allowed: the **optional community** (ADR-0010). It MUST be off by default, joined only by an
+adult who agreed, and send nothing for a child who has not joined. It MUST store only a random player id, a
+generated nickname, an optional chosen country, unlocked card ids and the day of joining; MUST delete them on
+request; MUST never be needed to learn or collect; and MUST NOT open to the public before a legal review of
+children's-data rules is recorded.
+
 ### V. Plugin Architecture for Exercises
 Every exercise/game MUST be an independent plugin implementing one stable, shared contract.
 Adding a new exercise MUST NOT require modifying the core engine, the mastery engine, or any other
@@ -417,4 +431,4 @@ Amending this document requires updating the version and "Last Amended" date bel
 the change in a Sync Impact Report comment at the top of this file at amendment time (the report is
 scratch material for human review and may be removed once reviewed).
 
-**Version**: 1.13.0 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-12-30
+**Version**: 1.14.0 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-12-30

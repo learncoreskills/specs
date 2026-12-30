@@ -90,18 +90,18 @@ No setup phase: the repositories exist. No shared foundation: each story stands 
 
 **Needs**: US3, 097 deployed. **Test**: join, earn, see counts, leave; block `/api` and play.
 
-- [ ] T053 [US6] ADR `specs/docs/architecture/decisions/0010-community-service.md` and amend principle IV in `specs/.specify/memory/constitution.md`
-- [ ] T054 [US6] D1 schema (`player(id, nickname, country NULL, created_day)`, `player_card(player_id, card_id)` primary key on both, cascade delete) in `app/apps/community-api/migrations/`; binding in `app/wrangler.jsonc`
-- [ ] T055 [US6] Endpoints of contracts/community-api.md in `app/apps/community-api/src/`: unknown fields refused, card ids from the published list only, max 500 per call, rate limit without storing IP; publish the card list from `app/scripts/assembleSite.mjs`
-- [ ] T056 [US6] API tests (once-per-player count, delete, 400/401/413/429) in `app/apps/community-api/tests/`
-- [ ] T057 [US6] Nickname word lists (safe in en and fr) in `app/apps/community-api/src/nickname.ts`
-- [ ] T058 [US6] Client: off by default, `lcs.community.<childId>`, send earned card ids, fail silently; `app/apps/web/src/community/`; tests
-- [ ] T059 [US6] Adult-gated join, country list, leave and delete (reuse `components/parent/AdultCheck.tsx`), explanation for parents, en + fr, in `app/apps/web/src/components/parent/CommunityPage.tsx`
-- [ ] T060 [US6] Card popularity in `app/apps/web/src/components/sea/SeaCollection.tsx` (joined only) and world/country ranking on the community page
-- [ ] T061 [US6] Delete the local join when a child is deleted and delete the server profile; D1 backup export in `.github/workflows/daily.yml` of `app`, stored privately
-- [ ] T062 [US6] Privacy text: what is sent, retention, deletion, in `app/apps/web/src/content/legal/{en,fr}/privacy.md`
+- [X] T053 [US6] ADR `specs/docs/architecture/decisions/0010-community-service.md` and amend principle IV in `specs/.specify/memory/constitution.md`
+- [X] T054 [US6] D1 schema (`player(id, nickname, country NULL, created_day)`, `player_card(player_id, card_id)` primary key on both, cascade delete) in `app/apps/community-api/migrations/`; binding in `app/wrangler.jsonc` (written but commented out until T063: the database is created at switch-on)
+- [X] T055 [US6] Endpoints of contracts/community-api.md in `app/apps/community-api/src/`: unknown fields refused, card ids from the published list only, max 500 per call, rate limit without storing IP; publish the card list from `app/scripts/assembleSite.mjs`
+- [X] T056 [US6] API tests (once-per-player count, delete, 400/401/413/429) in `app/apps/community-api/tests/`
+- [X] T057 [US6] Nickname word lists (safe in en and fr) in `app/apps/community-api/src/nickname.ts`
+- [X] T058 [US6] Client: off by default, `lcs.community.<childId>`, send earned card ids, fail silently; `app/apps/web/src/community/`; tests
+- [X] T059 [US6] Adult-gated join, country list, leave and delete (reuse `components/parent/AdultCheck.tsx`), explanation for parents, en + fr, in `app/apps/web/src/components/parent/CommunityPage.tsx`
+- [X] T060 [US6] Card popularity in `app/apps/web/src/components/sea/SeaCollection.tsx` (joined only) and world/country ranking on the community page
+- [X] T061 [US6] Delete the local join when a child is deleted and delete the server profile; D1 backup export in `.github/workflows/daily.yml` of `app`, stored privately
+- [X] T062 [US6] Privacy text: what is sent, retention, deletion, in `app/apps/web/src/content/legal/{en,fr}/privacy.md`
 - [ ] T063 [US6] OWNER: legal review (GDPR, French child-data rules), record it in ADR-0010, then switch the feature on
-- [ ] T064 [P] [US6] Blog post en + fr in `blog/`
+- [X] T064 [P] [US6] Blog post en + fr in `blog/`
 
 ## Phase 7: US7 Two-device sync (P4)
 

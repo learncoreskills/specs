@@ -31,7 +31,7 @@ and deploys it.
 | `app/apps/web` | React app: seas, islands, games, collection, parent area, i18n (en, fr) |
 | `app/packages/core/*` | plain TypeScript packages: competency model, plugin and mastery engines, activity kit, subject contract, profiles, progress store |
 | `app/packages/core/activity-ui` | shared scenes and art used by the games |
-| `app/apps/community-api` | the only server code: anonymous game counts on `/api/count` |
+| `app/apps/community-api` | the only server code: anonymous game counts on `/api/count`, and the optional community on `/api/community` (switched off, ADR-0010) |
 | `subjects/<subject>` | one repository per subject, loaded at runtime through the subject contract |
 
 The app ships with no subject content compiled in. It reads `/subjects/index.json`, checks each subject's contract

@@ -11,9 +11,10 @@ What the site does with data, and what protects it. The public wording is the pr
 | Optional practice notes (off by default) | browser storage | only if the parent exports and sends them |
 | Optional encrypted backup | parent's own private GitHub gist | encrypted in the browser; token and passphrase are never stored |
 | Visit statistics (Cloudflare Web Analytics) | Cloudflare | adult-facing pages only; no cookie, no identifier |
+| Optional community (**not open yet**, ADR-0010) | Cloudflare D1 | only for a child an adult has joined: random id, generated nickname, optional country, card ids, day of joining |
 | Game counts (`POST /api/count`) | Cloudflare Analytics Engine | event (`game_start`, `game_end`, `error`), subject, game id; nothing else |
 
-No accounts, no advertising, no tracking cookie. The counting service refuses any other field
+No accounts with a name, email or password, no advertising, no tracking cookie. The counting service refuses any other field
 (`app/apps/community-api/src/count.ts`).
 
 ## Protections
