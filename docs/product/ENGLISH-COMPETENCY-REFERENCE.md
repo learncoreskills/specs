@@ -1,6 +1,6 @@
 # English Competency Reference — maternelle to Grade 2
 
-> **Draft, waiting for owner approval (spec 099, T040).** What a child should master in early English by the end of
+> **Approved by the owner on 2026-12-30.** What a child should master in early English by the end of
 > grade 2. Games, islands and progress cite rows by **ID**.
 >
 > Scope assumed: English as the language the child is learning to read and write at school (England, EYFS and Key Stage 1; US K–2 reading standards). A child using

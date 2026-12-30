@@ -24,7 +24,7 @@ first server-side data about players (ADR-0006 and constitution IV require a dec
 Both are off. The server answers 404 while the `DB` and `LIMITER` bindings are commented out in `app/wrangler.jsonc`;
 the site shows no link and sends nothing while `communityEnabled` is false in `config/siteConfig.ts`.
 
-## Legal review (owner, task T063, required before opening: FR-020)
+## Legal review (owner, `specs/BACKLOG.md` item 7, required before opening)
 To cover: GDPR basis and parental consent for children under 15 (French rule), whether a nickname with a country is
 personal data here, information notice, retention, data-subject requests, Cloudflare as processor and data location,
 and Quebec Law 25.

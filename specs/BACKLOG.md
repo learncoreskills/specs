@@ -11,6 +11,10 @@ Unspecced ideas and open follow-ups. Work that has a spec lives in `specs/featur
 | 2 | Mathematics depends on hand-packed `vendor/*.tgz` copies of the `app` core packages | Claude drafts, owner picks the publishing route | CI needs the `app` checkout and version skew goes undetected. Proposed: publish the packages to a registry (GitHub Packages) with semver and depend on versions; no change to the subject contract |
 | 3 | Rewrite `docs/product/MATH-COMPETENCY-REFERENCE.md` from the detailed syllabus | `syllabus-research` (paused) | Singapore 2021 rows rest on secondary summaries and only the 2008 Japan guide was read: verify against the official documents then |
 | 4 | Privacy-respecting audience measurement (baseline, returning learners) | Owner decision | See 077 O5 |
+| 5 | Have one person follow the contributor guide and fix what blocks them (099 T035) | Owner | `docs/contributing/getting-started.md`. `subjects/_template` has no remote yet, so they cannot fetch it |
+| 6 | Test the French and English seas with children; native-speaker read-through (099 T051) | Owner | |
+| 7 | Legal review of the community, record it in ADR-0010, then switch it on (099 T063) | Owner | Must not open before the review. Steps in ADR-0010 |
+| 8 | Enforce the content security policy (report-only today) | Claude, after a browser check | `app/apps/web/public/_headers` |
 
 ## P3 backlog entries (specs removed; substance kept here)
 

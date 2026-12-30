@@ -1,6 +1,6 @@
 # French Competency Reference — maternelle to Grade 2
 
-> **Draft, waiting for owner approval (spec 099, T040).** What a child should master in early French by the end of
+> **Approved by the owner on 2026-12-30.** What a child should master in early French by the end of
 > grade 2. Games, islands and progress cite rows by **ID**.
 >
 > Scope assumed: French as the language the child is learning to read and write at school (France, cycles 1 and 2). A child using
