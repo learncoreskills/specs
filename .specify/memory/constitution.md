@@ -339,8 +339,8 @@ A normal commit MUST be live within 5 minutes. To keep that true:
   (pull requests from others still run them).
 - **Tests before deploy**: core behaviour plus what changed since the last successful deploy. When shared
   code changed, one activity per type before the deploy and all of them after it.
-- **Daily safety net**: all tests and coverage run daily; failures and coverage gaps are reported (Discord,
-  with activity and commit) and fixed afterwards. They do not block a deploy.
+- **Daily safety net**: all tests and coverage run daily; failures and coverage gaps are reported in the GitHub run
+  (a failed run, or a warning for coverage) and fixed afterwards. They do not block a deploy.
 - **Simple unit tests**: unit tests are fast and simple; slow end-to-end style tests are the exception.
 - **Standalone activities**: an activity never imports from another activity (boundary check).
 
