@@ -41,7 +41,7 @@ No setup phase: the repositories exist. No shared foundation: each story stands 
 
 **Test**: no tracking cookie; CSP header present; scan reports.
 
-- [ ] T019 [US3] OWNER: confirm analytics choice (research.md: cookieless Cloudflare Web Analytics plus counters)
+- [X] T019 [US3] OWNER: confirm analytics choice (research.md: cookieless Cloudflare Web Analytics plus counters) (accepted 2026-12-30)
 - [X] T020 [US3] Replace GTM and consent (`app/apps/web/src/ads/{analytics,consent}.ts`, footer button in `components/SiteFooter.tsx`, `gtmId` in `config/siteConfig.ts`) with cookieless loader in `app/apps/web/src/analytics/`; delete `app/apps/web/src/ads/`; drop stored consent values
 - [X] T021 [US3] `/api/count` accepting only `game_start|game_end|error` + subject + activity, no identifiers, in `app/apps/community-api/src/count.ts`; `main`, `run_worker_first` in `app/wrangler.jsonc`
 - [X] T022 [US3] Send those three events from `app/apps/web/src/activity-engine/GameFrame.tsx` via `app/apps/web/src/analytics/count.ts`; tests
@@ -107,16 +107,16 @@ No setup phase: the repositories exist. No shared foundation: each story stands 
 
 **Test**: two devices, sync in either order, same result, nothing lost.
 
-- [ ] T065 [US7] Merge function (best stars, union of friends and reviews, highest looks, newest settings, `deletedAt` asks before restoring) with order-independence tests in `app/apps/web/src/backup/merge.ts`, `merge.test.ts`
-- [ ] T066 [US7] Add `savedAt`/`deletedAt` to `app/apps/web/src/backup/payload.ts`, reading old backups
-- [ ] T067 [US7] "Sync" action (pull, decrypt, merge, push; wrong passphrase changes nothing) and "delete remote copy" in `app/apps/web/src/backup/gistClient.ts` and `components/parent/BackupPage.tsx`, en + fr; tests
-- [ ] T068 [P] [US7] Blog post en + fr in `blog/`
+- [X] T065 [US7] Merge function (best stars, union of friends and reviews, highest looks, newest settings) with order-independence tests in `app/apps/web/src/backup/merge.ts`, `merge.test.ts`. No `deletedAt`: a child removed here and still in the saved copy is offered back for confirmation instead (see spec edge case)
+- [X] T066 [US7] `savedAt` added to `app/apps/web/src/backup/payload.ts` (payload version kept at 1); an older payload without it reads as 0
+- [X] T067 [US7] "Sync now" action in `components/parent/BackupPage.tsx` (pull, decrypt, merge, push; wrong passphrase changes nothing; saved-copy-only children need confirmation), en + fr; tests in `merge.test.ts`. "Delete remote copy" already existed (090)
+- [X] T068 [P] [US7] Blog post en + fr in `blog/` (`2026-12-30-two-devices-in-step`)
 
 ## Phase 8: Close
 
-- [ ] T070 [P] Percentage of friends found per sea (FR-022), en + fr, in `app/apps/web/src/components/sea/SeaCollection.tsx`; test. Independent: may be done at any time
+- [X] T070 [P] Percentage of friends found per sea (FR-022), en + fr, in `app/apps/web/src/components/sea/SeaCollection.tsx`; `friendsFoundPercent` in `domain/sea/creatures.ts`, tests in `creatures.test.ts`. Independent: may be done at any time
 
-- [ ] T069 Merge each shipped story into its domain spec in `specs/specs/domain/`; delete this folder when all are done
+- [ ] T069 Merge each shipped story into its domain spec in `specs/specs/domain/`; delete this folder when all are done. **Blocked**: stories still have open owner tasks (T035, T051, T063), so the folder stays for now
 
 ## Dependencies and parallel work
 
