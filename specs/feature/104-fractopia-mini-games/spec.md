@@ -1,6 +1,7 @@
 # 104 — Fractopia mini-games
 
-Status: **prepared, not built** (2026-12-31). No code has been written.
+Status: **built and pushed** (2026-12-31), awaiting the owner's review. The 127 games assemble and validate; no full
+conformance run over all of them. No blog write-up yet.
 
 ## What
 - 127 activities of island `fractions` (K 7, G1 16, G2 29, G3 16, G4 20, G5 22, G6 17) become standalone games
