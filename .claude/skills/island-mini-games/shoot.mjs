@@ -16,7 +16,7 @@ const root = path.resolve(maths, "islands", island, "activities");
     page.on("pageerror", onError);
     await page.goto("file:///" + path.join(root, id, "game.html").replace(/\\/g, "/"));
     await page.evaluate(() => window.postMessage({ v: 1, type: "init", lang: "fr", seed: 7, tier: 3, reducedMotion: false, sound: false }, "*"));
-    await page.click("button.primary");
+    await page.click("button.primary", { force: true });
     await page.waitForTimeout(150);
     const size = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight]);
     await page.screenshot({ path: path.join(out, id + ".png"), fullPage: true });
