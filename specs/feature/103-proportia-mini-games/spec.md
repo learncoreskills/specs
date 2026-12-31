@@ -1,6 +1,7 @@
 # 103 — Proportia mini-games
 
-Status: **prepared, not built** (2026-12-31). No code has been written.
+Status: **built and pushed** (2026-12-31), awaiting the owner's review. All 67 assemble and validate; the full
+conformance run was skipped at the owner's request. No blog write-up yet.
 
 ## What
 - All 67 activities of island `decimals-percent-ratio` (G3 13, G4 13, G5 23, G6 18) become standalone games (spec 094)

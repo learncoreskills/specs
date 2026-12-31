@@ -1,6 +1,6 @@
 # Island mini-games: index
 
-Chancery (101) and Chartlands (102) are built and committed. The 14 islands below are **prepared, not built**
+Chancery (101), Chartlands (102) and Proportia (103) are built. The 13 other islands below are **prepared, not built**
 (2026-12-31). Each has a scene doc here and `spec.md` + `implementation.md` in `specs/feature/`.
 
 | Spec | Island | World | Scene doc | Activities |
