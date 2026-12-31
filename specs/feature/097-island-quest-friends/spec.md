@@ -44,6 +44,7 @@ Each island has two moments: **explore** (open every topic with 1 star per game)
 
 - **FR-1** Each island has exactly one friend, different from all the others.
 - **FR-2** The friend is found when **every game of one grade on that island has 3 stars**, which is the same as holding all its keepsakes.
+- **FR-2b** On an island with no maternelle games, finishing one game already gives the friend, at the step of its first grade (never the grown one). An island with maternelle games gives no such gift.
 - **FR-3** The grade that counts first is the child's own. Finishing a grade counts every lower grade of that island as done. A grade 2 child who finishes grade 2 gets the friend already at its grade 2 step.
 - **FR-4** The friend's step is the highest grade finished on its island. It never goes down. Each island grows on its own; the single look shared by all creatures is removed.
 - **FR-5** Steps follow the grades the island has: seven from maternelle to grade 6, fewer for islands that start later or stop earlier (Proportia has four). The last grade of an island always gives the fully grown friend.
