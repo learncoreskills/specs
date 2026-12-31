@@ -1,8 +1,13 @@
 // usage: node shoot.cjs <mathematics dir> <island> <outDir> — phone screenshot of each game's first round, then contact sheets.
-const fs = require("fs"), path = require("path"), { chromium } = require("playwright");
-const [maths, island, out] = process.argv.slice(2).map((a) => a);
+/* global process, console, window, document */
+import fs from "node:fs";
+import path from "node:path";
+
+import { chromium } from "playwright";
+
+const [maths, island, out] = process.argv.slice(2);
 const root = path.resolve(maths, "islands", island, "activities");
-(async () => {
+{
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: 390, height: 760 } }), shots = [];
   for (const id of fs.readdirSync(root)) {
@@ -26,4 +31,4 @@ const root = path.resolve(maths, "islands", island, "activities");
     await page.screenshot({ path: path.join(out, `sheet${i / 12}.png`), fullPage: true });
   }
   await browser.close();
-})();
+}

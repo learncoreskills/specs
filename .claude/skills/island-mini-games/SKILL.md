@@ -34,7 +34,7 @@ Brief each agent with `builder-brief.md` (this folder) plus: island folder, worl
 - New activities: add to `catalogue/<grade>.json` under their skill (`role` reuse, `status` built).
 - Assemble + validate every game of the island; `npm run lint`, `typecheck`, `catalogue:check`, `activities:versions`.
 - PowerShell: `npx vitest run engine/gameConformance.test.ts src scripts` (over 10 minutes: run in background).
-- Look at them: `node <this folder>/shoot.cjs <mathematics dir> <island> <outDir>` (needs `npm i playwright` next to
+- Look at them: `node <this folder>/shoot.mjs <mathematics dir> <island> <outDir>` (needs `npm i playwright` next to
   a copy of the script in a temp folder), then read the `sheet*.png` images. Check clipped text and games that do not
   fit a 390px phone.
 - `node engine/play/serve.mjs 3100` → `http://localhost:3100/?game=<id>` for the owner's review.
