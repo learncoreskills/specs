@@ -1,6 +1,6 @@
 # 106 — Zoomia mini-games
 
-Status: **prepared, not built** (2026-12-31). No code has been written.
+Status: **built and pushed** (2026-12-31, c6beea5), awaiting review. 108 games; the 4 unlisted mental drills were not converted. Screens not checked by screenshot. No blog write-up yet.
 
 ## What
 - The activities of island `mental-fluency` become standalone games (spec 094) in a new world `zoomia`, hosted by Zwip:
