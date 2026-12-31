@@ -1,6 +1,6 @@
 # 105 — Metrovia mini-games
 
-Status: **built and pushed** (2027-01-01), awaiting the owner's review. 136 games; `baseline-direct-comparison` (unlisted)
+Status: **built and pushed** (2026-12-31), awaiting the owner's review. 136 games; `baseline-direct-comparison` (unlisted)
 was not converted. No full conformance run over all of them. No blog write-up yet.
 
 ## What
