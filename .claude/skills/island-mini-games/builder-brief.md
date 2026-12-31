@@ -9,7 +9,7 @@ Reference implementation, copy its shape: islands/chance/activities/sure-maybe-n
 ## Per game, in islands/<island>/activities/<id>/
 - game.html: same skeleton. Keep the empty `<script id="world-shell"></script>`, `<style id="world-theme" data-world="<world>" data-variant="<V>"></style>`, `<script type="application/json" id="strings">{}</script>` (assemble fills all three), and a code comment containing the word reducedMotion. Call `Fair.play({competency, make(tier, roundIndex)})`; competency is the FIRST id in the existing activity.json competencyIds.
 - make() returns {id, goal, example, solution?, praise?, show(board, say), answer(), judge(string), explain?(string), celebrate?(ok)}.
-  - id: unique per question content. 5 rounds per session must be different questions.
+  - id: unique per question content. 10 rounds per session must be different questions: make sure each rule or level has enough variety.
   - answer(): the child's current answer as a string, or null if not finished. example: a correct answer as a string; when judge(v) is false, v must differ from example.
   - explain: called on a wrong try (after the 3rd too). SHOW the maths (redraw/animate on the board) and may return a sentence.
   - Use F.int / F.pick / F.shuffle only (never Math.random or Date). A random draw inside a game may be animated but never decides right/wrong.
@@ -18,7 +18,7 @@ Reference implementation, copy its shape: islands/chance/activities/sure-maybe-n
 - All interaction must work through real `<button>` elements (an automated test only clicks enabled buttons; SVG taps alone are not enough). A random clicker must be able to finish a round within ~100 clicks, so avoid answers needing a very long exact sequence before Check can be pressed (make answer() non-null as soon as something is chosen).
 - No colour literals (no #hex, rgb(), hsl()) — use var(--ink,--paper,--accent,--hot,--night,--glow,--soft,--wood,--frog,--red,--blue,--green,--yellow,--purple,--bg-top,--bg-mid,--ground). Every colour also gets a shape (F.MARK). No network, storage, external URLs, imports, `top.`, `new Date`.
 - strings.en.json + strings.fr.json: same keys, "label" (game name from the design), "intro", "goal"... Child wording, correct French with accents, say "guess" never "bet". F.t(key,{n}) replaces {n}. Shell already has red/blue/green/yellow/purple, check, next etc.
-- activity.json: keep id, grade, competencyIds, icon; set "version" to the next MAJOR (e.g. 2.0.0 -> 3.0.0), "format":"game", "tiers":[1,2,3], "defaults":{"questionCount":5}, "estimatedMinutes":4, "game":{"protocol":1,"world":"<world>","variant":"<V>","languages":["en","fr"]}.
+- activity.json: keep id, grade, competencyIds, icon; set "version" to the next MAJOR (e.g. 2.0.0 -> 3.0.0), "format":"game", "tiers":[1,2,3], "defaults":{"questionCount":10}, "estimatedMinutes":7, "game":{"protocol":1,"world":"<world>","variant":"<V>","languages":["en","fr"]}.
 - Delete index.ts and generate.test.ts. Read index.ts first: its maths intent/range may help.
 - Keep code compact (aim 80-180 lines per game.html).
 

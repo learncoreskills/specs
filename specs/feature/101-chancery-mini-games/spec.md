@@ -11,7 +11,7 @@ first island done this way.
   Design: `docs/activity-sweep/scenes/chancery.md`. Two games are new: Fill the Wizard's Bag (G1) and Prize Machine (G3).
 - A world may own a shared frame, `worlds/<id>/shell.js`, copied into its games by `npm run game:assemble`.
   After changing a frame or theme, reassemble every game of that world.
-- Each session is 5 rounds, 3 tries a round; a random result never decides whether the child was right.
+- Each session is 10 rounds (every activity has 10 questions), 3 tries a round; a random result never decides whether the child was right.
 - No Chancery content at grade K.
 
 ## Welcome card (amends 097, every island)

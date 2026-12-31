@@ -40,6 +40,7 @@ Brief each agent with `builder-brief.md` (this folder) plus: island folder, worl
 - `node engine/play/serve.mjs 3100` → `http://localhost:3100/?game=<id>` for the owner's review.
 
 ## 5. Finish
+- The builder brief asks for 10 rounds. Check variety: every game must give 10 different questions.
 - Short spec `specs/feature/<next>-<island>-mini-games/spec.md`, naming what was simplified from the design.
 - Blog write-up (`../blog/CLAUDE.md`) before calling it finished.
 - The welcome card (first finished game on an island wins its friend) is already in the app for every island.
