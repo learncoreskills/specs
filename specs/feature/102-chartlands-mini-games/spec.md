@@ -1,6 +1,6 @@
 # 102 — Chartlands mini-games
 
-Status: built, awaiting the owner's review (2026-12-31). Not committed, not deployed.
+Status: built, committed and deployed (2026-12-31); awaiting the owner's review of the play.
 
 ## What
 - All 98 data activities (K–G6) are standalone games (spec 094), in the survey-town world `chartlands`, hosted by
@@ -20,4 +20,4 @@ question than designed (line graphs with two series, misleading graphs, same dat
 - A few number buttons are narrower than the usual touch size (the two line-plot games of G2).
 - The older shared engine (`shared/world-games/chartlands.ts` and its two helpers) no longer has a user.
 - Design notes to confirm: three games of G4 skills are played in G3 and one G4-marked game sits in G5.
-- Blog write-up, commit and deploy wait for the owner's review.
+- Blog write-up is published.
