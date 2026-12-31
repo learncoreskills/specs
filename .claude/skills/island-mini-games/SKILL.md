@@ -39,6 +39,25 @@ Brief each agent with `builder-brief.md` (this folder) plus: island folder, worl
   fit a 390px phone.
 - `node engine/play/serve.mjs 3100` → `http://localhost:3100/?game=<id>` for the owner's review.
 
+## Owner's expectations (from the Chancery review: build them in from the start)
+- **10 questions** in every activity, all different (`TOTAL` in the shell, `defaults.questionCount` in activity.json).
+  A game with few rules repeats itself: check 10 rounds over many seeds and tiers, and widen it.
+- **Opening and closing screens are a lively scene of the island**, not a friend on a plain background: draw a new
+  `fairScene` for the island in its shell (animated scenery, friend hopping, wooden title sign, big pulsing Play).
+  Animations only under `body:not(.rm)`.
+- **Phone first**: a game fills the screen (the app already hides its empty bottom bar); check 390×700, no clipped
+  words, little or no scrolling.
+- Keep the island's quiz descriptions: each game needs `description` in both strings files (`tests/resolve.test.ts`
+  counts them).
+
+## Before pushing
+- Run the tests CI runs: `node --experimental-strip-types scripts/testDeploy.ts <last deployed sha>` in the maths
+  repo. It includes `tests/`, which `src` and `engine` runs miss. An island made only of games has no bundle.
+- The specs repo lints its skill folders: scripts there are `.mjs` with `/* global ... */`.
+- If the friend's shape is new, look at its card in the collection and on its page (app: `scripts/build.ps1` then
+  `scripts/serve.ps1`). Already in the app for every island: the welcome card, won cards in the collection, grey
+  cards for the steps still to win, the "Imki" name under the robot.
+
 ## 5. Finish
 - The builder brief asks for 10 rounds. Check variety: every game must give 10 different questions.
 - Short spec `specs/feature/<next>-<island>-mini-games/spec.md`, naming what was simplified from the design.

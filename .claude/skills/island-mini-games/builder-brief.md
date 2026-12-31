@@ -18,6 +18,7 @@ Reference implementation, copy its shape: islands/chance/activities/sure-maybe-n
 - All interaction must work through real `<button>` elements (an automated test only clicks enabled buttons; SVG taps alone are not enough). A random clicker must be able to finish a round within ~100 clicks, so avoid answers needing a very long exact sequence before Check can be pressed (make answer() non-null as soon as something is chosen).
 - No colour literals (no #hex, rgb(), hsl()) — use var(--ink,--paper,--accent,--hot,--night,--glow,--soft,--wood,--frog,--red,--blue,--green,--yellow,--purple,--bg-top,--bg-mid,--ground). Every colour also gets a shape (F.MARK). No network, storage, external URLs, imports, `top.`, `new Date`.
 - strings.en.json + strings.fr.json: same keys, "label" (game name from the design), "intro", "goal"... Child wording, correct French with accents, say "guess" never "bet". F.t(key,{n}) replaces {n}. Shell already has red/blue/green/yellow/purple, check, next etc.
+- Both strings files need "description" (one child sentence, can equal "intro").
 - activity.json: keep id, grade, competencyIds, icon; set "version" to the next MAJOR (e.g. 2.0.0 -> 3.0.0), "format":"game", "tiers":[1,2,3], "defaults":{"questionCount":10}, "estimatedMinutes":7, "game":{"protocol":1,"world":"<world>","variant":"<V>","languages":["en","fr"]}.
 - Delete index.ts and generate.test.ts. Read index.ts first: its maths intent/range may help.
 - Keep code compact (aim 80-180 lines per game.html).
