@@ -5,9 +5,9 @@
 - [x] T002 Move guest progress to the first profile (FR-002)
 - [x] T003 Remove the paid-sync sentence (FR-003)
 ## Phase 2: search basics
-- [ ] T004 Sitemap, canonical, hreflang (FR-004, FR-006)
-- [ ] T005 Content on skill and activity pages, ages on grades (FR-005, FR-007)
-- [ ] T006 Preview images (FR-010)
+- [x] T004 Sitemap, canonical, hreflang (FR-004, FR-006)
+- [x] T005 Content on skill and activity pages, ages on grades (FR-005, FR-007)
+- [x] T006 Preview images (FR-010)
 ## Phase 3: things worth finding
 - [ ] T007 Worksheet pages (FR-008)
 - [ ] T008 Teacher page (FR-009)

@@ -30,3 +30,10 @@ Source: site review of 2026-12-31 (education + acquisition).
 - Create the Cloudflare Web Analytics site and give its token (public) for `siteConfig.analyticsToken`.
 - Register the domain in Google Search Console and Bing Webmaster Tools; submit the sitemap.
 - Share with teacher groups and resource directories once phases 1 to 4 are live.
+
+## Decisions (phase 2)
+
+- A skill page with a playable game is indexed whatever its length; this replaces the 300-word rule of 058 FR-020
+  for those pages (there are no ads left for the rule to serve). Activity pages stay out of the index.
+- The site shows no advertising anywhere (constitution VIII).
+- Seas other than mathematics are marked "Preview" on the main page and on their map until they have enough games (2026-12-31). Mention it in the T014 blog post.
