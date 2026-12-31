@@ -1,0 +1,6 @@
+Certain Odd One|Gate Spinner Forge|Before the castle gate closes, the child paints a blank spinner so that the guard's card ("certain red", "impossible blue") becomes true, then spins to prove it.|was tapping one of three cards
+Which Bag Grants the Wish|Wish Bag Mender|The child moves counters in and out of the wishing bag until the wished colour is certain or impossible, then pulls to test it.|was picking a bag
+Forecast Flags|Storm Watch Wheel|Weather arrives from the fair's mast and the child builds the forecast wheel, sizing its sun, rain and snow slices to match the words certain, likely, unlikely and impossible.|overlapped Chance Word Bridge
+Why Unfair?|Unfair Booth Repair|A booth's spinner keeps favouring one colour; the child predicts the winner, spins to check, then moves the one divider that causes it until results even out.|was picking a reason card
+Whose Spot Is This?|Ruler Event Builder|A pointer sits at a spot such as 0.2 on the chance ruler and the child fills a bag or spinner whose chance lands exactly on the pointer.|was picking one of three events
+Pick the Fair Booth|Booth Inspector|The child drags each booth's winning sectors onto two balance pans, sees which booths tip, and repairs the unfair ones.|was picking one of three booths

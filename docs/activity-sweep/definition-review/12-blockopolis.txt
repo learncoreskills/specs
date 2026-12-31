@@ -1,0 +1,9 @@
+Which Frame Is Right?|Window Builder|The child lights windows in a ten-storey frame until full and empty parts both match the sign.|was tapping one of three frames
+Digit Spotlight|Digit Payroll|A lit digit wants its wages and the child pays it in unit, ten or hundred blocks equal to its worth.|was picking a worth card
+Digit Worth Cards|Crane Weigh-In|The child lifts each highlighted digit's blocks onto a crane balance and tips it toward the greater worth.|was tapping a card
+Zero Placeholder Spot|Collapsing Floor|The child removes the zero and sees the floors collapse, then puts it back to hold the empty place.|was choosing what zero does
+Zero Count Forecast|Extension Forecast|The child orders scaffold floors for the answer before the crane shifts the digits, with no spare or missing floor.|was picking a digit count
+Pick the Multiplier|Power Switchboard|The child wires ×10 and ×100 switches so several buildings reach their ordered heights.|was tapping a button
+Because Landmark|Landmark Tram|The child drives a tram along the line, marking the halfway post that decides which landmark it rolls to.|was picking a sentence
+Decimal Duel|Tower Stretch Duel|The child builds both decimals from wholes, strips and tiles side by side and crowns the taller.|was tapping the bigger one
+Which Place Was Rounded?|Rounding Drill|The child sets a drill to the place that turns the original number into the rounded one.|was tapping a place

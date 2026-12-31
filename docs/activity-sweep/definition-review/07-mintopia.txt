@@ -1,0 +1,2 @@
+Which Purse Pays?|Purse Packer|The child moves coins between three purses until exactly one can pay the toy's price with nothing left over.|was tapping one of three purses
+Estimate Detective|Till Fixer|A faulty till prints impossible change and the child resets its round-number levers until the estimate and the change agree.|was tapping the wrong receipt

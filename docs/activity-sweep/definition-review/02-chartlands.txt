@@ -1,0 +1,4 @@
+Graph Twins|Table to Towers|A vote table arrives and the child repairs a half-built graph by stretching or shrinking the wrong bars until it matches the table.|was picking one of three graphs
+Ask the Right Question|Question Machine|The child assembles a survey question from word tiles, sends villagers through it, and rebuilds it until their answers fall into a few tally bins.|was picking a question
+Pick the Typical|Fair Share Stall|Each market stall shows a data set and the child drags a price sign along the values to the typical one, seeing the mean, median and mode markers move apart.|was picking mean, median or mode
+Graph Doctor|Graph Doctor|The child operates on a misleading graph, pulling the axis to zero, restoring the missing scale and relabelling, until the story it tells matches the data.|tapping parts became repairing them

@@ -1,0 +1,6 @@
+Which Scale Shows It?|Set Three Scales|A card gives one reading and the child makes a thermometer, a ruler and a jug all show it, each with a different step size.|was tapping one of three scales
+Missing Unit|Sign Fitter|The child stretches a ruler up the lamp post in cm and then in m, and bolts onto the sign the number and unit plates that match.|was tapping cm or m
+Potion Orders|Potion Pourer|Customers order an amount in ml and the child pours from a flask into a marked jug, stopping at the level.|was tapping the right jug
+Whose Guess Is Closer?|Guess Gap Judge|The child stretches a tape from each character's guess to the true length and hands the ribbon to the shorter gap.|was tapping a character
+Dial Duel|Dial Match|The child loads weights on a second scale with different tick steps until its pointer shows the same mass as the first.|was tapping the heavier dial
+Heavier Parcel|Cart Balancer|The child loads kilogram blocks until the cart balances a parcel labelled in pounds, then sorts it onto the right truck.|was tapping the heavier parcel

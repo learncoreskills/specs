@@ -1,0 +1,3 @@
+Mystery Number|Clue Sieve|The child applies each clue as a sieve over a crystal grid, shaking away numbers until one gem remains.|was tapping one grid number
+Pattern Rule Pick|Rule Forge|The child sets a forge's start and step so it strikes exactly the glowing strip of table answers, then stamps the ending digits it always makes.|was picking a rule card
+Crystal Rectangles|Cave Wall Partners|The child stretches a light beam from one factor to its partner along a crystal row, lighting every pair until none is missing.|repeated the tile-rectangle game

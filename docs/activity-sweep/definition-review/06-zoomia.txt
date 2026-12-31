@@ -1,0 +1,6 @@
+Catch the Answer|Answer Lasso|The child builds the product by swinging a lasso round rows of a star array until it matches the flashed table fact.|was tapping one answer bubble
+Whole From the Parts|Reassemble the Ship|The child drags the two sides of a split rectangle until its parts hold exactly the two partial products, naming the multiplication.|was picking a candidate
+Right Size Door|Docking Gauge|The child stretches a docking arm to the estimated size of the product before the exact ship arrives.|was choosing one of three doors
+Friendly Fit|Friendly Fuel|The child tunes the dividend dial to the nearest value that shares evenly among the engines, then fires them.|was tapping a bubble
+Which Tank Holds More?|Tank Fill Race|The child sets each tank's gauge to its rounded total and opens the valves to see which fills higher.|was tapping a tank
+Three Way Check|Broken Robot Repair|Three solver robots disagree; the child reruns one calculation a second way and rebuilds the faulty robot's wrong step.|was tapping the wrong robot

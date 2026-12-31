@@ -1,0 +1,5 @@
+Twin Spotter|Morph Match|The child stretches a rectangle into a square and pins the properties that never changed.|was tapping from a list
+Why Not Regular?|Regular Forge|The child drags corners until all sides and angles match, watching which gauge was failing.|was picking a reason card
+Which Solid Fits?|View Sculptor|The child carves a clay block until its top, front and side views match the three cards.|was picking one of three solids
+Will It Fold?|Net Surgeon|The child moves one face of a failing net until it folds into the solid.|was yes or no
+Opposite Detector|Mirror Angle Lever|The child turns crossing roads so a chosen pair becomes vertically opposite and equal.|was flipping yes or no

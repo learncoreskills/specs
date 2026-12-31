@@ -1,0 +1,2 @@
+Which Program?|Program Repair Bay|Three half-working robot programs; the child swaps blocks until one robot reaches the flag.|was picking one of three programs
+Shape Forecast|Constellation Forecast|The child sketches the expected outline on a blank sky, then plots the coordinates to overlay it.|was picking a shape name

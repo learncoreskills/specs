@@ -1,0 +1,5 @@
+Who Comes After?|Story Path|The child places event cards along the village path around the lit card to make before and after true.|was tapping one of three pictures
+Who Read It Wrong?|Town Crier Repair|The child moves clock hands to show what each crier said and fixes the call that does not match.|was tapping a character
+Which Clock Is Later?|Catch the Later Bell|The child winds the earlier clock forward to the later one, counting the five-minute chimes.|was tapping a clock
+Which Lasts Longer?|Overlay Lanterns|The child drags two duration ribbons to a common start and trims the difference.|was tapping the longer
+Which Takes Longer?|Sand Timer Test|The child fills a sand timer for each activity and compares what is left.|was tapping one of two (built: keep until replaced)
