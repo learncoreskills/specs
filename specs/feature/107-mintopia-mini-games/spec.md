@@ -1,6 +1,6 @@
 # 107 — Mintopia mini-games
 
-Status: **prepared, not built** (2026-12-31). No code has been written.
+Status: **built and pushed** (2027-01-01, 0e4a7c0), awaiting review. 56 games. Screens not checked by screenshot. The old shared coin logic and scenes are left in place. No blog write-up yet.
 
 ## What
 - All 56 activities of island `money` (K 4, G1 12, G2 13, G3 9, G4 9, G5 9) become standalone games (spec 094) in a
