@@ -1,6 +1,7 @@
 # 105 — Metrovia mini-games
 
-Status: **prepared, not built** (2026-12-31). No code has been written.
+Status: **built and pushed** (2027-01-01), awaiting the owner's review. 136 games; `baseline-direct-comparison` (unlisted)
+was not converted. No full conformance run over all of them. No blog write-up yet.
 
 ## What
 - All 137 activities of island `measurement` (K 17, G1 17, G2 25, G3 19, G4 19, G5 21, G6 19) become standalone games
