@@ -39,7 +39,13 @@ Brief each agent with `builder-brief.md` (this folder) plus: island folder, worl
   fit a 390px phone.
 - `node engine/play/serve.mjs 3100` → `http://localhost:3100/?game=<id>` for the owner's review.
 
+## Prepared islands
+Scene docs and implementation notes may already exist: see `docs/activity-sweep/scenes/README.md` and skip step 1.
+
 ## Owner's expectations (from the Chancery review: build them in from the start)
+- **Right and wrong are seen and heard without reading** (tick, fireworks, chime; shake on wrong): copy it with the
+  Chartlands frame and theme (`party`, `chime`, `.party`), never leave it to each game.
+- The app starts every game at **tier 3**: a game must ramp with the round number, not only with the tier.
 - **10 questions** in every activity, all different (`TOTAL` in the shell, `defaults.questionCount` in activity.json).
   A game with few rules repeats itself: check 10 rounds over many seeds and tiers, and widen it.
 - **Opening and closing screens are a lively scene of the island**, not a friend on a plain background: draw a new
