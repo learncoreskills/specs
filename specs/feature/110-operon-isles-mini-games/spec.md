@@ -1,6 +1,6 @@
 # 110 — Operon Isles mini-games
 
-Status: **prepared, not built** (2026-12-31). No code has been written.
+Status: **partly built** (2027-01-01): kindergarten to grade 2 pushed (a178baa0, 91 games), awaiting review. Grades 3-6 next. The unlisted baseline activity was not converted. Screens not checked island-wide. No blog write-up yet.
 
 ## What
 - All 168 activities of island `operations` (K 25 with the two ungraded, G1 28, G2 39, G3 20, G4 28, G5 18, G6 10; see the scene
