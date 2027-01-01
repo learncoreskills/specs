@@ -1,6 +1,6 @@
 # 111 — Patternia mini-games
 
-Status: **prepared, not built** (2026-12-31). No code has been written.
+Status: **built and pushed** (2027-01-01, 018dde7b), awaiting review. 103 games. Old shared tests of converted activities were removed. Screens not checked island-wide. No blog write-up yet.
 
 ## What
 - All 103 activities of island `patterns-algebra` (K 12, G1 13, G2 17, G3 10, G4 13, G5 18, G6 20) become standalone
