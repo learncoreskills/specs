@@ -1,6 +1,6 @@
 # Island mini-games: index
 
-Chancery (101), Chartlands (102), Proportia (103), Fractopia (104), Metrovia (105), Zoomia (106), Mintopia (107), Numeria (108) and Primoria (109) are built. The 7 other islands below are **prepared, not built**
+Chancery (101), Chartlands (102), Proportia (103), Fractopia (104), Metrovia (105), Zoomia (106), Mintopia (107), Numeria (108), Primoria (109) and Operon Isles (110) are built. The 6 other islands below are **prepared, not built**
 (2026-12-31). Each has a scene doc here and `spec.md` + `implementation.md` in `specs/feature/`.
 
 | Spec | Island | World | Scene doc | Activities |
