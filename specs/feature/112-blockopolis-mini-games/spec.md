@@ -1,6 +1,6 @@
 # 112 — Blockopolis mini-games
 
-Status: **prepared, not built** (2026-12-31). No code has been written.
+Status: **built and pushed** (2027-01-01, 2b981957), awaiting review. 92 games; the 4 unlisted activities were not converted. Screens not checked island-wide. No blog write-up yet.
 
 ## What
 - All 96 activities of island `place-value` (K 4, G1 11, G2 18, G3 19, G4 13, G5 14, G6 13, unlisted 4) become
