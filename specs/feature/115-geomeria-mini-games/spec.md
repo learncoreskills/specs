@@ -1,6 +1,6 @@
 # 115 — Geomeria mini-games
 
-Status: **prepared, not built** (2026-12-31). No code has been written.
+Status: **partly built** (2027-01-01): kindergarten to grade 2 pushed (f2b4e995, 72 games), awaiting review. Grades 3-6 next. The unlisted baseline activity was not converted. Screens not checked island-wide. No blog write-up yet.
 
 ## What
 - All 159 activities of island `shapes-angles` (K 26, G1 18, G2 28, G3 19, G4 27, G5 22, G6 18, plus
