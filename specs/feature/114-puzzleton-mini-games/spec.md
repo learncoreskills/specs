@@ -1,6 +1,6 @@
 # 114 — Puzzleton mini-games
 
-Status: **prepared, not built** (2026-12-31). No code has been written.
+Status: **built and pushed** (2027-01-01, 15b387bc), awaiting review. 104 games. Screens not checked island-wide. No blog write-up yet.
 
 ## What
 - All 104 activities of island `problem-solving` (K 10, G1 13, G2 22, G3 15, G4 14, G5 18, G6 12) become standalone
