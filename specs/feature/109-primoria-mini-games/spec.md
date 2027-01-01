@@ -1,6 +1,6 @@
 # 109 — Primoria mini-games
 
-Status: **prepared, not built** (2026-12-31). No code has been written.
+Status: **built and pushed** (2027-01-01, 7823363), awaiting review. 72 games. Screens not checked island-wide. Known weakness: sweeping everything always wins sieve-sweep. No blog write-up yet.
 
 ## What
 - The 72 catalogued activities of island `number-theory` (K 4, G1 6, G2 6, G3 5, G4 15, G5 17, G6 19) become
