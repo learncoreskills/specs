@@ -1,6 +1,6 @@
 # 108 — Numeria mini-games
 
-Status: **partly built** (2027-01-01): kindergarten and grade 1 pushed (d217fec, 68 games), awaiting review. Grades 2-6 next. Screens not checked island-wide. No blog write-up yet.
+Status: **built and pushed** (2027-01-01, d217fec + 1415461), awaiting review. 155 games; the 10 unlisted activities were not converted. Screens not checked island-wide. No blog write-up yet.
 
 ## What
 - The 165 activities of island `number-sense` (K 46, G1 22, G2 24, G3 16, G4 14, G5 17, G6 16, unlisted 10) become standalone
