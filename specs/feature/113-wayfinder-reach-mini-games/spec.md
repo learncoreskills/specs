@@ -1,6 +1,6 @@
 # 113 — Wayfinder Reach mini-games
 
-Status: **prepared, not built** (2026-12-31). No code has been written.
+Status: **built and pushed** (2027-01-01, 4fb76293), awaiting review. 83 games; the unlisted baseline activity was not converted. Screens not checked island-wide. No blog write-up yet.
 
 ## What
 - All 84 activities of island `position-movement` (K 15, G1 9, G2 15, G3 9, G4 14, G5 16, G6 6) become standalone games
